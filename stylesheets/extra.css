@@ -196,3 +196,44 @@
   height: 1.6rem;
   width: auto;
 }
+
+/* Header order, left to right: logo and title, GitHub, search, dark-mode toggle (far right) */
+.md-header__source { order: 1; margin-left: auto; }
+.md-header__button[for="__search"], .md-search { order: 2; }
+.md-header__option { order: 3; }
+.md-header__title { flex-grow: 1; }
+@media screen and (min-width: 60em) {
+  .md-header__source { margin-left: 0; margin-right: 0.8rem; }
+}
+
+/* Keep the left navigation on screen down to tablet width (the theme turns it into a drawer
+   below 76.25em): a sticky column, not a slide-out panel */
+@media screen and (min-width: 60em) and (max-width: 76.234375em) {
+  .md-header__button[for="__drawer"] { display: none; }
+  .md-header__button.md-logo { display: block; }
+  .md-sidebar--primary {
+    position: sticky; top: 2.4rem; left: auto; transform: none; z-index: auto;
+    width: 11.5rem; height: calc(100vh - 2.4rem); align-self: flex-start;
+    background: transparent; box-shadow: none;
+  }
+  .md-sidebar--primary .md-sidebar__scrollwrap { position: static; transform: none; overflow-y: auto; height: 100%; }
+  .md-nav--primary, .md-nav--primary .md-nav { background: transparent; position: static; transform: none; }
+  .md-nav--primary > .md-nav__title { display: none; }
+  .md-nav--primary .md-nav__title { background: transparent; box-shadow: none; padding: 0; height: auto; line-height: 1.4; }
+  .md-nav--primary .md-nav__title .md-nav__icon { display: none; }
+  .md-nav--primary .md-nav__link { padding: 0; margin-top: 0.625em; }
+  .md-nav--primary .md-nav__item { padding: 0 0.6rem; border: 0; }
+  .md-nav--primary .md-nav__item .md-nav__item { padding-right: 0; }
+  .md-nav--primary .md-nav__link .md-nav__icon { display: none; }
+  .md-nav--primary .md-nav__toggle ~ .md-nav { display: block; visibility: visible; opacity: 1; max-height: none; }
+  .md-nav__source { display: none; }
+  [data-md-toggle="drawer"]:checked ~ .md-overlay { display: none; }
+  .md-nav--primary .md-nav .md-nav__title { display: none; }          /* the drawer's pane titles */
+  .md-nav--primary { font-size: 0.7rem; }
+  .md-nav--primary .md-nav__item--section { margin: 1.25em 0; }
+  .md-nav--primary .md-nav__item--section > .md-nav__link {
+    font-weight: 700; color: var(--md-default-fg-color--light); pointer-events: none;
+  }
+  .md-nav--primary .md-nav__item--section > .md-nav > .md-nav__list > .md-nav__item { padding: 0; }
+  .md-nav--primary .md-nav--secondary { border-left: 0.05rem solid var(--md-primary-fg-color); margin-left: 0.6rem; }
+}
