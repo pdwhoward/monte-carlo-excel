@@ -53,8 +53,6 @@
       
     
     
-      <link rel="stylesheet" href="../stylesheets/wfu.css">
-    
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -71,7 +69,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="green">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -129,7 +127,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="green"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
     
       <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
@@ -139,7 +137,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="green"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
     
       <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
@@ -604,6 +602,56 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Charts menu">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#scatter-charts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scatter charts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#correlation-heatmap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Correlation heatmap
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sensitivity-change-in-mean" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sensitivity: change in mean
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#forest-and-ridgeline-charts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Forest and ridgeline charts
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -622,6 +670,39 @@
     <span class="md-ellipsis">
       
         Tools menu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fitting-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fitting options
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bootstrap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bootstrap
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#optimize" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Optimize
       
     </span>
   </a>
@@ -998,6 +1079,56 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Charts menu">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#scatter-charts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scatter charts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#correlation-heatmap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Correlation heatmap
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sensitivity-change-in-mean" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sensitivity: change in mean
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#forest-and-ridgeline-charts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Forest and ridgeline charts
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1016,6 +1147,39 @@
     <span class="md-ellipsis">
       
         Tools menu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fitting-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fitting options
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bootstrap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bootstrap
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#optimize" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Optimize
       
     </span>
   </a>
@@ -1097,11 +1261,31 @@ could do on average if you could pick the best option after seeing the uncertain
 </tr>
 <tr>
 <td><strong>Trend (Fan) Chart</strong></td>
-<td>percentile bands (5th, 25th, median, 75th, 95th) across a series of forecasts, such as years 1 to 10 or months 1 to 12</td>
+<td>percentile bands (5th, 25th, median, 75th, 95th) across a series of forecasts, such as years 1 to 10 or months 1 to 12, with 15 of the simulated trials drawn as thin lines</td>
 </tr>
 <tr>
 <td><strong>Scatter Chart</strong></td>
-<td>a forecast against each chosen assumption, one dot per trial</td>
+<td>a forecast against each chosen assumption, one dot per trial. The worst 5% of the forecast's trials are red, a straight line shows the trend, and the corners give the share of trials in each quarter.</td>
+</tr>
+<tr>
+<td><strong>Scatter Matrix</strong></td>
+<td>every pair of 2 to 8 forecasts and assumptions in a grid of small scatter charts, with each one's histogram on the diagonal</td>
+</tr>
+<tr>
+<td><strong>Correlation Heatmap</strong></td>
+<td>the rank correlation between every pair of forecasts and assumptions, coloured from red (−1) to blue (+1), and the strongest pairs listed</td>
+</tr>
+<tr>
+<td><strong>Sensitivity: Change in Mean</strong></td>
+<td>how far a forecast's mean moves, in its own units, when each assumption is in its lowest or highest 10% of trials</td>
+</tr>
+<tr>
+<td><strong>Forest (Interval) Chart</strong></td>
+<td>several forecasts side by side: each one's mean, middle 50% and middle 90%</td>
+</tr>
+<tr>
+<td><strong>Ridgeline Chart</strong></td>
+<td>the smoothed distributions of 2 to 12 forecasts, one above the other</td>
 </tr>
 <tr>
 <td><strong>Convergence Chart</strong></td>
@@ -1114,6 +1298,46 @@ could do on average if you could pick the best option after seeing the uncertain
 </tbody>
 </table>
 <p><img alt="Trend chart" src="../img/price-trend.png" /></p>
+<h3 id="scatter-charts">Scatter charts<a class="headerlink" href="#scatter-charts" title="Permanent link">&para;</a></h3>
+<p>Each <strong>scatter chart</strong> is one forecast against one input, one dot per trial. The red dots are the
+trials with the lowest 5% of the forecast: if they bunch in one corner, that input drives the
+losses. The grey dashed lines split the trials at 0, or at the means when the values do not cross 0.
+Each corner gives the share of <em>all</em> trials in that quarter, e.g. "18% of trials have both assets
+negative".</p>
+<p><img alt="Scatter chart" src="../img/portfolio-scatter.png" /></p>
+<p>The <strong>scatter matrix</strong> shows every pair at once. Each small chart's title gives the rank
+correlation <em>r</em>, in red when it is 0.5 or more either way.</p>
+<p><img alt="Scatter matrix" src="../img/portfolio-scatter-matrix.png" /></p>
+<h3 id="correlation-heatmap">Correlation heatmap<a class="headerlink" href="#correlation-heatmap" title="Permanent link">&para;</a></h3>
+<p>Rank correlations between every forecast and assumption of the last run ([a] = assumption, [f] =
+forecast). Use it to check that <code>MC_Correlate</code> did what you meant, and to see which inputs move a
+forecast. It lists all the series up to 60. The colours are Excel conditional formatting, so they
+work the same on a Mac.</p>
+<p><img alt="Correlation heatmap" src="../img/portfolio-heatmap.png" /></p>
+<h3 id="sensitivity-change-in-mean">Sensitivity: change in mean<a class="headerlink" href="#sensitivity-change-in-mean" title="Permanent link">&para;</a></h3>
+<p>The tornado chart moves one assumption at a time with the rest at base values. The change-in-mean
+chart instead uses the trials of the last run. It takes the trials where an assumption fell in its
+lowest 10% and the trials where it fell in its highest 10%, and compares the forecast's mean in each
+group with its overall mean. The answer is in the forecast's own units, such as dollars of NPV,
+and correlations between assumptions are kept.</p>
+<p><img alt="Change in mean" src="../img/npv-mean-tornado.png" /></p>
+<h3 id="forest-and-ridgeline-charts">Forest and ridgeline charts<a class="headerlink" href="#forest-and-ridgeline-charts" title="Permanent link">&para;</a></h3>
+<p>Both compare several forecasts measured in the same units. In the <strong>forest chart</strong>, the diamond is
+the mean, the thick bar the middle 50% of trials (25th to 75th percentile) and the thin line the
+middle 90%. A dashed line marks 0 when the values cross it.</p>
+<p><img alt="Forest chart" src="../img/price-forest.png" /></p>
+<p>The <strong>ridgeline chart</strong> draws each forecast's smoothed distribution (a kernel density) on its own
+baseline, on a common scale. A taller, narrower ridge is a more concentrated distribution.</p>
+<p><img alt="Ridgeline chart" src="../img/price-ridgeline.png" /></p>
+<p>From VBA, each chart takes its series as numbers of <code>MC_Data</code> columns (forecasts come first):</p>
+<div class="highlight"><pre><span></span><code>Application.Run &quot;MonteCarlo.xlam!MC_Trend&quot;, &quot;1-12&quot;, True, 20               &#39; 20 sample paths
+Application.Run &quot;MonteCarlo.xlam!MC_Scatter&quot;, &quot;1&quot;, &quot;3,4&quot;, True, 0.1        &#39; lowest 10% in red
+Application.Run &quot;MonteCarlo.xlam!MC_ScatterMatrix&quot;, &quot;1-4&quot;, True
+Application.Run &quot;MonteCarlo.xlam!MC_CorrHeatmap&quot;, &quot;&quot;, True                 &#39; &quot;&quot; = every series
+Application.Run &quot;MonteCarlo.xlam!MC_MeanTornado&quot;, &quot;1&quot;, 0.1, True
+Application.Run &quot;MonteCarlo.xlam!MC_Forest&quot;, &quot;1-6&quot;, 0, True                &#39; reference line at 0
+Application.Run &quot;MonteCarlo.xlam!MC_Ridgeline&quot;, &quot;1-6&quot;, True
+</code></pre></div>
 <h2 id="compare-runs">Compare Runs<a class="headerlink" href="#compare-runs" title="Permanent link">&para;</a></h2>
 <p><strong>Save Current Run…</strong> keeps a copy of the last run under a name. <strong>Compare Two Runs…</strong> compares the
 same forecast in two saved runs, for example before and after a change to the model. When both
@@ -1131,11 +1355,19 @@ for two independent runs.</p>
 <tbody>
 <tr>
 <td><strong>Fit Distribution to Data…</strong></td>
-<td>fits about 13 distributions to a column of data, ranks them (Anderson-Darling and Kolmogorov-Smirnov), shows each one's <code>MC_</code> formula and a histogram with the best fits, and can write the best formula into a cell</td>
+<td>fits up to 17 distributions (12 continuous, 5 discrete) to a column of data, ranks them (Anderson-Darling, Kolmogorov-Smirnov or AIC; see <a href="#fitting-options">Fitting options</a>), shows each one's <code>MC_</code> formula, a histogram with the best fits and a Q-Q plot of the best one (points on the line = a good fit, including in the tails), and can write the best formula into a cell</td>
 </tr>
 <tr>
 <td><strong>Batch Fit (several columns)…</strong></td>
 <td>fits every column of a table, measures the rank correlations between the columns, and writes an <code>MC_Correlate</code> formula with that matrix</td>
+</tr>
+<tr>
+<td><strong>Optimize…</strong></td>
+<td>the best values of up to 3 decision variables for a forecast statistic, with requirements such as "P(loss) at most 5%" (see <a href="#optimize">Optimize</a>)</td>
+</tr>
+<tr>
+<td><strong>Bootstrap…</strong></td>
+<td>how precise are the last run's statistics? Standard errors and confidence intervals for each forecast's mean, median, standard deviation, 5th and 95th percentiles, CVaR and P(below), on the sheet MC_Bootstrap (see <a href="#bootstrap">Bootstrap</a>)</td>
 </tr>
 <tr>
 <td><strong>Distribution Explorer</strong></td>
@@ -1151,6 +1383,92 @@ for two independent runs.</p>
 </tr>
 </tbody>
 </table>
+<h2 id="fitting-options">Fitting options<a class="headerlink" href="#fitting-options" title="Permanent link">&para;</a></h2>
+<p>Both fit dialogs have three drop-downs:</p>
+<ul>
+<li><strong>Rank by</strong>: <em>Automatic</em> ranks by Anderson-Darling, or by AIC when every value is a whole number;
+  <em>Anderson-Darling</em> or <em>Kolmogorov-Smirnov</em> use that statistic for any data.</li>
+<li><strong>Distributions</strong>: <em>All</em>, <em>Continuous only</em> or <em>Discrete only</em>. For whole numbers of 0 or more, the
+  discrete candidates are Poisson, Geometric, Negative binomial, Binomial and Discrete uniform.</li>
+<li><strong>Header row</strong> (Batch Fit only): <em>Automatic</em> treats the first row as names when it has text;
+  <em>Yes</em> or <em>No</em> decide for it.</li>
+</ul>
+<p>From VBA: <code>MC_Fit Data, Target, Quiet, Criterion, Families</code> and
+<code>MC_BatchFit Data, Target, Quiet, Header, Criterion, Families</code>, with <code>Criterion</code> <code>"auto"</code>, <code>"AD"</code> or
+<code>"KS"</code>, <code>Families</code> <code>"auto"</code>, <code>"continuous"</code> or <code>"discrete"</code>, and <code>Header</code> <code>"auto"</code>, <code>"yes"</code> or <code>"no"</code>:</p>
+<div class="highlight"><pre><span></span><code>Application.Run &quot;MonteCarlo.xlam!MC_BatchFit&quot;, &quot;History!A1:D61&quot;, &quot;Model!B5&quot;, True, &quot;yes&quot;, &quot;KS&quot;
+</code></pre></div>
+<h2 id="bootstrap">Bootstrap<a class="headerlink" href="#bootstrap" title="Permanent link">&para;</a></h2>
+<p>A simulation of 1,000 trials gives a mean, but a second run with another seed would give a slightly
+different one. <strong>Tools &gt; Bootstrap…</strong> shows by how much. Run the simulation first, then choose the
+forecasts and a method:</p>
+<ul>
+<li><strong>Resample the trials</strong> (fast, the default): draws 200 samples, with replacement, from the trials in
+  <code>MC_Data</code> and works out the statistics of each. Whole trials are drawn, so with two or more
+  forecasts the statistics stay paired.</li>
+<li><strong>Re-run the simulation</strong>: runs the model again, 200 times by default, each run with the same number
+  of trials and its own seed (seed 1, 2, 3, …). It uses Latin hypercube sampling if the run did. This
+  is slower but is the honest check for Latin hypercube runs, where resampling overstates the error.</li>
+</ul>
+<p>For each forecast and statistic, the sheet <code>MC_Bootstrap</code> shows:</p>
+<ul>
+<li>the run's own value;</li>
+<li>the bootstrap mean;</li>
+<li>the <strong>standard error</strong>: how much the statistic would change from one run to the next;</li>
+<li>the bias (bootstrap mean − this run);</li>
+<li>an interval holding the middle 95% (or your chosen level) of the bootstrap values.</li>
+</ul>
+<p>Below the table are a histogram of the first forecast's bootstrapped mean, the correlations between
+the statistics, and every sample's statistics. The standard error of the mean should be close to
+<code>MC_StdError</code>, which is the standard deviation divided by the square root of the number of trials.</p>
+<p>From VBA: <code>MC_Bootstrap Forecasts, Samples, Method, Confidence, Threshold, Seed, Quiet</code>, for example</p>
+<div class="highlight"><pre><span></span><code>Application.Run &quot;MonteCarlo.xlam!MC_Bootstrap&quot;, &quot;NPV|IRR&quot;, 500, &quot;resample&quot;, 0.9, 0, 42, True
+</code></pre></div>
+<h2 id="optimize">Optimize<a class="headerlink" href="#optimize" title="Permanent link">&para;</a></h2>
+<p>The Decision Table tries every value of one or two decisions. <strong>Tools &gt; Optimize…</strong> searches for the
+best values of up to three, which suits continuous decisions such as portfolio weights. Choose:</p>
+<ul>
+<li>the <strong>forecast</strong> and <strong>statistic</strong> to optimize, and whether to maximize or minimize it. The
+  statistics are <code>Mean</code>, <code>Median</code>, <code>SD</code>, a percentile such as <code>P5</code> or <code>P95</code>, <code>CVaR 5</code> (the mean of the
+  worst 5%), <code>P(&lt;0)</code> (the share of trials below 0) and <code>P(&gt;100)</code>;</li>
+<li>the <strong>decision variables</strong> (<code>MC_Decision</code> cells), 1 to 3. Their lower and upper limits bound the
+  search, and a step such as 1 or 0.05 keeps it to multiples of the step;</li>
+<li>optional <strong>requirements</strong>, separated by <code>;</code>:<ul>
+<li><code>SD &lt;= 15</code>: a statistic of the same forecast;</li>
+<li><code>P(&lt;0) of NPV &lt;= 0.05</code> or <code>P5 of Cash &gt;= 0</code>: a statistic of another forecast;</li>
+<li><code>Model!B9 &lt;= 1</code>: a worksheet cell, checked at base values before simulating, which is
+  quick. Write the sheet name, so the cell is not read as a statistic (<code>P5</code> is both).</li>
+</ul>
+</li>
+</ul>
+<p><strong>How it searches.</strong> Every candidate is simulated with the same random numbers, so two candidates
+differ because of the decisions, not luck. When every decision has a step and there are few enough
+combinations, it tries them all. Otherwise it tries the model's current values, the centre and
+corners of the box and a spread of other points. It then moves one decision at a time from the best
+three, halving the moves until nothing improves. A candidate that meets every requirement beats one
+that does not. Between two that both fail, the one that misses by less wins.</p>
+<p><strong>Confirmation.</strong> The best result of any search is a little lucky. So the best three candidates are
+run again with more trials (2,000 by default) and new random numbers, and the best of those is the
+answer.</p>
+<p>The sheet <code>MC_Optimize</code> has:</p>
+<ul>
+<li>the best decision values, the confirmed statistic, and whether each requirement is met;</li>
+<li>the confirmed candidates;</li>
+<li>every candidate tried, with a chart of the best value found so far.</li>
+</ul>
+<p>Tick <strong>Put the best values into the decision cells</strong> to write them into the <code>MC_Decision</code> formulas.
+Otherwise the model is not changed.</p>
+<div class="admonition tip">
+<p class="admonition-title">A budget that must add up</p>
+<p>For weights that must sum to 1, make the last weight a formula, e.g. <code>=1-B1-B2</code>, and require it
+to be at least 0 (<code>Model!B3 &gt;= 0</code>). An <code>=</code> requirement on a continuous decision is rarely met
+exactly.</p>
+</div>
+<p>From VBA: <code>MC_Optimize Forecast, Statistic, Goal, Decisions, Requirements, Trials, ConfirmTrials,
+MaxEvals, Seed, Apply, Quiet</code>, for example</p>
+<div class="highlight"><pre><span></span><code>Application.Run &quot;MonteCarlo.xlam!MC_Optimize&quot;, &quot;Return&quot;, &quot;Mean&quot;, &quot;max&quot;, &quot;&quot;, _
+    &quot;SD &lt;= 0.12; Model!B3 &gt;= 0&quot;, 1000, 4000, 120, 42, True, True
+</code></pre></div>
 <h2 id="running-the-tools-from-vba">Running the tools from VBA<a class="headerlink" href="#running-the-tools-from-vba" title="Permanent link">&para;</a></h2>
 <p>Every tool can also be run from a macro, with its settings as arguments and no dialogs:</p>
 <div class="highlight"><pre><span></span><code>Application.Run &quot;MonteCarlo.xlam!MC_Run&quot;, 5000, 42             &#39; 5,000 trials, seed 42
