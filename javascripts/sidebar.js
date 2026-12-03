@@ -1,6 +1,8 @@
-// A button in the header that collapses the left sidebar (open by default; remembered)
+// A button in the header that collapses the left sidebar. It is open whenever a page is first
+// opened; a collapsed sidebar stays collapsed while you move between pages.
 (function () {
-  var KEY = "mc-nav-collapsed";
+  var collapsed = false;
+  try { localStorage.removeItem("mc-nav-collapsed"); } catch (e) {}   // (an earlier version remembered it)
   function apply(collapsed) {
     document.body.classList.toggle("mc-nav-collapsed", collapsed);
     var b = document.querySelector(".mc-nav-toggle");
@@ -18,15 +20,12 @@
       b.setAttribute("aria-label", "Show or hide the sidebar");
       b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v2H3V4m0 7h12v2H3v-2m0 7h18v2H3v-2"/></svg>';
       b.addEventListener("click", function () {
-        var c = !document.body.classList.contains("mc-nav-collapsed");
-        try { localStorage.setItem(KEY, c ? "1" : "0"); } catch (e) {}
-        apply(c);
+        collapsed = !collapsed;
+        apply(collapsed);
       });
       inner.insertBefore(b, inner.firstChild);
     }
-    var saved = null;
-    try { saved = localStorage.getItem(KEY); } catch (e) {}
-    apply(saved === "1");
+    apply(collapsed);
   }
   if (typeof document$ !== "undefined") document$.subscribe(setup);   // (instant navigation)
   else document.addEventListener("DOMContentLoaded", setup);

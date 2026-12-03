@@ -278,3 +278,10 @@
   .mc-nav-toggle { display: inline-block; margin-right: 0.2rem; }
   .mc-nav-collapsed .md-sidebar--primary { display: none; }
 }
+
+/* When the header slides away (header.js), the sidebar slides up with it */
+@media screen and (min-width: 60em) {
+  .md-sidebar { transition: transform 0.25s cubic-bezier(0.1, 0.7, 0.1, 1); }
+  .mc-header-hidden .md-sidebar,
+  .mc-header-hidden .md-sidebar--primary { transform: translateY(-2.4rem); }
+}

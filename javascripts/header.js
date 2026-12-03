@@ -9,12 +9,16 @@
     var s = document.getElementById("__search"), d = document.getElementById("__drawer");
     return (s && s.checked) || (d && d.checked);
   }
+  function show(h, hide) {   // the body class moves the sidebar up into the header's space (extra.css)
+    h.hidden = hide;
+    document.body.classList.toggle("mc-header-hidden", hide);
+  }
   function update() {
     var h = header(), y = window.scrollY;
     if (!h) return;
-    if (y < START || busy()) { h.hidden = false; last = y; return; }
-    if (y - last > STEP) { h.hidden = true; last = y; }
-    else if (last - y > STEP) { h.hidden = false; last = y; }
+    if (y < START || busy()) { show(h, false); last = y; return; }
+    if (y - last > STEP) { show(h, true); last = y; }
+    else if (last - y > STEP) { show(h, false); last = y; }
   }
   window.addEventListener("scroll", update, { passive: true });
 })();
