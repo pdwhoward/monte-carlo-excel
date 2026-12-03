@@ -1,0 +1,99 @@
+/* Wake Forest University brand palette: Black (#000000) and Old Gold (#9E7E38) */
+
+:root,
+[data-md-color-scheme="default"] {
+  --wfu-black: #000000;
+  --wfu-gold: #9E7E38;
+  --wfu-gold-dark: #7A5F24;
+  --wfu-gold-light: #C5A352;
+
+  --md-primary-fg-color: var(--wfu-black);
+  --md-primary-fg-color--light: #262626;
+  --md-primary-fg-color--dark: var(--wfu-black);
+  --md-primary-bg-color: #FFFFFF;
+  --md-primary-bg-color--light: rgba(255, 255, 255, 0.78);
+
+  --md-accent-fg-color: var(--wfu-gold);
+  --md-accent-fg-color--transparent: rgba(158, 126, 56, 0.12);
+  --md-accent-bg-color: #FFFFFF;
+  --md-accent-bg-color--light: rgba(255, 255, 255, 0.7);
+
+  /* Darkened Old Gold for WCAG AA link contrast on white */
+  --md-typeset-a-color: var(--wfu-gold-dark);
+}
+
+[data-md-color-scheme="slate"] {
+  --wfu-black: #000000;
+  --wfu-gold: #9E7E38;
+  --wfu-gold-light: #CEAE5F;
+  --wfu-gold-hover: #DFC37B;
+
+  --md-primary-fg-color: var(--wfu-black);
+  --md-primary-fg-color--light: #1F1F1F;
+  --md-primary-fg-color--dark: var(--wfu-black);
+  --md-primary-bg-color: #FFFFFF;
+  --md-primary-bg-color--light: rgba(255, 255, 255, 0.78);
+
+  --md-accent-fg-color: var(--wfu-gold-light);
+  --md-accent-fg-color--transparent: rgba(206, 174, 95, 0.16);
+  --md-accent-bg-color: var(--wfu-black);
+  --md-accent-bg-color--light: rgba(0, 0, 0, 0.7);
+
+  --md-typeset-a-color: var(--wfu-gold-light);
+}
+
+/* Signature Old Gold accent bar under the black header */
+.md-header {
+  border-bottom: 3px solid #9E7E38;
+}
+
+/* Primary download/action buttons in WFU Old Gold */
+[data-md-color-scheme="default"] .md-typeset .md-button--primary {
+  background-color: #9E7E38;
+  border-color: #9E7E38;
+  color: #FFFFFF;
+}
+
+[data-md-color-scheme="default"] .md-typeset .md-button--primary:hover,
+[data-md-color-scheme="default"] .md-typeset .md-button--primary:focus {
+  background-color: #7A5F24;
+  border-color: #7A5F24;
+  color: #FFFFFF;
+}
+
+[data-md-color-scheme="default"] .md-typeset .md-button:not(.md-button--primary) {
+  border-color: #9E7E38;
+  color: #7A5F24;
+}
+
+[data-md-color-scheme="default"] .md-typeset .md-button:not(.md-button--primary):hover,
+[data-md-color-scheme="default"] .md-typeset .md-button:not(.md-button--primary):focus {
+  background-color: #9E7E38;
+  border-color: #9E7E38;
+  color: #FFFFFF;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .md-button--primary {
+  background-color: #CEAE5F;
+  border-color: #CEAE5F;
+  color: #000000;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .md-button--primary:hover,
+[data-md-color-scheme="slate"] .md-typeset .md-button--primary:focus {
+  background-color: #DFC37B;
+  border-color: #DFC37B;
+  color: #000000;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .md-button:not(.md-button--primary) {
+  border-color: #CEAE5F;
+  color: #CEAE5F;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .md-button:not(.md-button--primary):hover,
+[data-md-color-scheme="slate"] .md-typeset .md-button:not(.md-button--primary):focus {
+  background-color: #CEAE5F;
+  border-color: #CEAE5F;
+  color: #000000;
+}
