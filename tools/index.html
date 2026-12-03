@@ -22,7 +22,7 @@
         
       
       
-      <link rel="icon" href="../assets/images/favicon.png">
+      <link rel="icon" href="../assets/logo.svg">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
@@ -48,10 +48,14 @@
         
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
-        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
       
     
+    
+      <link rel="stylesheet" href="../stylesheets/wfu.css">
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
     
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -69,7 +73,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="green">
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -96,8 +100,7 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href=".." title="Monte Carlo for Excel" class="md-header__button md-logo" aria-label="Monte Carlo for Excel" data-md-component="logo">
       
-  
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+  <img src="../assets/logo.svg" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -127,7 +130,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="green"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
     
       <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
@@ -137,7 +140,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="green"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
     
       <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
@@ -176,6 +179,8 @@
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
       </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
       
     </form>
     <div class="md-search__output">
@@ -232,8 +237,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href=".." title="Monte Carlo for Excel" class="md-nav__button md-logo" aria-label="Monte Carlo for Excel" data-md-component="logo">
       
-  
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+  <img src="../assets/logo.svg" alt="logo">
 
     </a>
     Monte Carlo for Excel
@@ -1226,10 +1230,18 @@ assumptions show a tick list.</p>
 time, from a low percentile to a high one (10th to 90th by default) with every other assumption at
 its base value, and records the forecast.</p>
 <p>The <strong>tornado chart</strong> sorts the assumptions by how far they swing the forecast:</p>
-<p><img alt="Tornado chart" src="../img/npv-tornado.png" /></p>
+<figure>
+  <img alt="Tornado chart" src="../img/npv-tornado.png" />
+<br />
+<figcaption>Tornado: each assumption moved from its 10th to its 90th percentile, the others at their base values.</figcaption>
+</figure>
 <p>The <strong>spider chart</strong> shows the forecast across five percentiles of each assumption. Steep lines
 mean strong effects; curved lines mean the effect is not linear:</p>
-<p><img alt="Spider chart" src="../img/npv-spider.png" /></p>
+<figure>
+  <img alt="Spider chart" src="../img/npv-spider.png" />
+<br />
+<figcaption>Spider: the forecast at five percentiles of each assumption. Steeper = stronger, curved = not linear.</figcaption>
+</figure>
 <p>The tornado moves assumptions only (not other inputs) and ignores correlations.</p>
 <h2 id="decision-table">Decision table<a class="headerlink" href="#decision-table" title="Permanent link">&para;</a></h2>
 <p><strong>Decision Table</strong> (Decide group) needs at least one <code>MC_Decision</code> cell
@@ -1239,10 +1251,18 @@ come from the decision, not from luck.</p>
 <p>The <code>MC_Decision</code> sheet has, for each option, the forecast's mean, standard deviation and
 percentiles, a chart, and the best option highlighted. The dialog asks whether <strong>higher</strong> (profit)
 or <strong>lower</strong> (cost) is better.</p>
-<p><img alt="Decision table chart" src="../img/newsvendor-decision.png" /></p>
+<figure>
+  <img alt="Decision table chart" src="../img/newsvendor-decision.png" />
+<br />
+<figcaption>Decision table for the newsvendor: mean profit and its spread for each order quantity, the best highlighted.</figcaption>
+</figure>
 <p>It also draws a <strong>risk-return chart</strong>. The <em>efficient</em> options are those that no other option beats
 on both mean and risk:</p>
-<p><img alt="Risk-return chart" src="../img/newsvendor-risk-return.png" /></p>
+<figure>
+  <img alt="Risk-return chart" src="../img/newsvendor-risk-return.png" />
+<br />
+<figcaption>Risk against return for each option; the efficient ones are joined.</figcaption>
+</figure>
 <p>The sheet also reports the <strong>expected value of perfect information</strong> (EVPI): how much better you
 could do on average if you could pick the best option after seeing the uncertainty.</p>
 <h2 id="charts-menu">Charts menu<a class="headerlink" href="#charts-menu" title="Permanent link">&para;</a></h2>
@@ -1297,46 +1317,74 @@ could do on average if you could pick the best option after seeing the uncertain
 </tr>
 </tbody>
 </table>
-<p><img alt="Trend chart" src="../img/price-trend.png" /></p>
+<figure>
+  <img alt="Trend chart" src="../img/price-trend.png" />
+<br />
+<figcaption>Trend chart of a price path: the middle 50% (dark) and 90% (light) of trials each month, the median, and 15 simulated paths.</figcaption>
+</figure>
 <h3 id="scatter-charts">Scatter charts<a class="headerlink" href="#scatter-charts" title="Permanent link">&para;</a></h3>
 <p>Each <strong>scatter chart</strong> is one forecast against one input, one dot per trial. The red dots are the
 trials with the lowest 5% of the forecast: if they bunch in one corner, that input drives the
 losses. The grey dashed lines split the trials at 0, or at the means when the values do not cross 0.
 Each corner gives the share of <em>all</em> trials in that quarter, e.g. "18% of trials have both assets
 negative".</p>
-<p><img alt="Scatter chart" src="../img/portfolio-scatter.png" /></p>
+<figure>
+  <img alt="Scatter chart" src="../img/portfolio-scatter.png" />
+<br />
+<figcaption>Portfolio return against US stocks. Red: the worst 5% of returns. Corners: the share of all trials in each quarter.</figcaption>
+</figure>
 <p>The <strong>scatter matrix</strong> shows every pair at once. Each small chart's title gives the rank
 correlation <em>r</em>, in red when it is 0.5 or more either way.</p>
-<p><img alt="Scatter matrix" src="../img/portfolio-scatter-matrix.png" /></p>
+<figure>
+  <img alt="Scatter matrix" src="../img/portfolio-scatter-matrix.png" />
+<br />
+<figcaption>Scatter matrix of a portfolio and three of its assets. r is the rank correlation (red when 0.5 or more either way).</figcaption>
+</figure>
 <h3 id="correlation-heatmap">Correlation heatmap<a class="headerlink" href="#correlation-heatmap" title="Permanent link">&para;</a></h3>
 <p>Rank correlations between every forecast and assumption of the last run ([a] = assumption, [f] =
 forecast). Use it to check that <code>MC_Correlate</code> did what you meant, and to see which inputs move a
 forecast. It lists all the series up to 60. The colours are Excel conditional formatting, so they
 work the same on a Mac.</p>
-<p><img alt="Correlation heatmap" src="../img/portfolio-heatmap.png" /></p>
+<figure>
+  <img alt="Correlation heatmap" src="../img/portfolio-heatmap.png" />
+<br />
+<figcaption>Correlation heatmap: blue = rise together, red = move in opposite directions.</figcaption>
+</figure>
 <h3 id="sensitivity-change-in-mean">Sensitivity: change in mean<a class="headerlink" href="#sensitivity-change-in-mean" title="Permanent link">&para;</a></h3>
 <p>The tornado chart moves one assumption at a time with the rest at base values. The change-in-mean
 chart instead uses the trials of the last run. It takes the trials where an assumption fell in its
 lowest 10% and the trials where it fell in its highest 10%, and compares the forecast's mean in each
 group with its overall mean. The answer is in the forecast's own units, such as dollars of NPV,
 and correlations between assumptions are kept.</p>
-<p><img alt="Change in mean" src="../img/npv-mean-tornado.png" /></p>
+<figure>
+  <img alt="Change in mean" src="../img/npv-mean-tornado.png" />
+<br />
+<figcaption>Change in mean NPV when each assumption is in its lowest (orange) or highest (blue) 10% of trials.</figcaption>
+</figure>
 <h3 id="forest-and-ridgeline-charts">Forest and ridgeline charts<a class="headerlink" href="#forest-and-ridgeline-charts" title="Permanent link">&para;</a></h3>
 <p>Both compare several forecasts measured in the same units. In the <strong>forest chart</strong>, the diamond is
 the mean, the thick bar the middle 50% of trials (25th to 75th percentile) and the thin line the
 middle 90%. A dashed line marks 0 when the values cross it.</p>
-<p><img alt="Forest chart" src="../img/price-forest.png" /></p>
+<figure>
+  <img alt="Forest chart" src="../img/price-forest.png" />
+<br />
+<figcaption>Forest chart: mean (diamond), middle 50% (thick bar) and middle 90% (line) of the price in four months.</figcaption>
+</figure>
 <p>The <strong>ridgeline chart</strong> draws each forecast's smoothed distribution (a kernel density) on its own
 baseline, on a common scale. A taller, narrower ridge is a more concentrated distribution.</p>
-<p><img alt="Ridgeline chart" src="../img/price-ridgeline.png" /></p>
+<figure>
+  <img alt="Ridgeline chart" src="../img/price-ridgeline.png" />
+<br />
+<figcaption>Ridgeline chart: the same four months' distributions, one above the other, on a common scale.</figcaption>
+</figure>
 <p>From VBA, each chart takes its series as numbers of <code>MC_Data</code> columns (forecasts come first):</p>
-<div class="highlight"><pre><span></span><code>Application.Run &quot;MonteCarlo.xlam!MC_Trend&quot;, &quot;1-12&quot;, True, 20               &#39; 20 sample paths
-Application.Run &quot;MonteCarlo.xlam!MC_Scatter&quot;, &quot;1&quot;, &quot;3,4&quot;, True, 0.1        &#39; lowest 10% in red
-Application.Run &quot;MonteCarlo.xlam!MC_ScatterMatrix&quot;, &quot;1-4&quot;, True
-Application.Run &quot;MonteCarlo.xlam!MC_CorrHeatmap&quot;, &quot;&quot;, True                 &#39; &quot;&quot; = every series
-Application.Run &quot;MonteCarlo.xlam!MC_MeanTornado&quot;, &quot;1&quot;, 0.1, True
-Application.Run &quot;MonteCarlo.xlam!MC_Forest&quot;, &quot;1-6&quot;, 0, True                &#39; reference line at 0
-Application.Run &quot;MonteCarlo.xlam!MC_Ridgeline&quot;, &quot;1-6&quot;, True
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Application.Run &quot;MonteCarlo.xlam!MC_Trend&quot;, &quot;1-12&quot;, True, 20               &#39; 20 sample paths
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>Application.Run &quot;MonteCarlo.xlam!MC_Scatter&quot;, &quot;1&quot;, &quot;3,4&quot;, True, 0.1        &#39; lowest 10% in red
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>Application.Run &quot;MonteCarlo.xlam!MC_ScatterMatrix&quot;, &quot;1-4&quot;, True
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>Application.Run &quot;MonteCarlo.xlam!MC_CorrHeatmap&quot;, &quot;&quot;, True                 &#39; &quot;&quot; = every series
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>Application.Run &quot;MonteCarlo.xlam!MC_MeanTornado&quot;, &quot;1&quot;, 0.1, True
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>Application.Run &quot;MonteCarlo.xlam!MC_Forest&quot;, &quot;1-6&quot;, 0, True                &#39; reference line at 0
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>Application.Run &quot;MonteCarlo.xlam!MC_Ridgeline&quot;, &quot;1-6&quot;, True
 </code></pre></div>
 <h2 id="compare-runs">Compare Runs<a class="headerlink" href="#compare-runs" title="Permanent link">&para;</a></h2>
 <p><strong>Save Current Run…</strong> keeps a copy of the last run under a name. <strong>Compare Two Runs…</strong> compares the
@@ -1392,7 +1440,7 @@ for two independent runs.</p>
 <p>From VBA: <code>MC_Fit Data, Target, Quiet, Criterion, Families</code> and
 <code>MC_BatchFit Data, Target, Quiet, Header, Criterion, Families</code>, with <code>Criterion</code> <code>"auto"</code>, <code>"AD"</code> or
 <code>"KS"</code>, <code>Families</code> <code>"auto"</code>, <code>"continuous"</code> or <code>"discrete"</code>, and <code>Header</code> <code>"auto"</code>, <code>"yes"</code> or <code>"no"</code>:</p>
-<div class="highlight"><pre><span></span><code>Application.Run &quot;MonteCarlo.xlam!MC_BatchFit&quot;, &quot;History!A1:D61&quot;, &quot;Model!B5&quot;, True, &quot;yes&quot;, &quot;KS&quot;
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Application.Run &quot;MonteCarlo.xlam!MC_BatchFit&quot;, &quot;History!A1:D61&quot;, &quot;Model!B5&quot;, True, &quot;yes&quot;, &quot;KS&quot;
 </code></pre></div>
 <h2 id="bootstrap">Bootstrap<a class="headerlink" href="#bootstrap" title="Permanent link">&para;</a></h2>
 <p>A simulation of 1,000 trials gives a mean, but a second run with another seed would give a slightly
@@ -1418,7 +1466,7 @@ forecasts and a method:</p>
 the statistics, and every sample's statistics. The standard error of the mean should be close to
 <code>MC_StdError</code>, which is the standard deviation divided by the square root of the number of trials.</p>
 <p>From VBA: <code>MC_Bootstrap Forecasts, Samples, Method, Confidence, Threshold, Seed, Quiet</code>, for example</p>
-<div class="highlight"><pre><span></span><code>Application.Run &quot;MonteCarlo.xlam!MC_Bootstrap&quot;, &quot;NPV|IRR&quot;, 500, &quot;resample&quot;, 0.9, 0, 42, True
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Application.Run &quot;MonteCarlo.xlam!MC_Bootstrap&quot;, &quot;NPV|IRR&quot;, 500, &quot;resample&quot;, 0.9, 0, 42, True
 </code></pre></div>
 <h2 id="optimize">Optimize<a class="headerlink" href="#optimize" title="Permanent link">&para;</a></h2>
 <p>The Decision Table tries every value of one or two decisions. <strong>Optimize</strong> (Decide group) searches for the
@@ -1462,14 +1510,14 @@ exactly.</p>
 </div>
 <p>From VBA: <code>MC_Optimize Forecast, Statistic, Goal, Decisions, Requirements, Trials, ConfirmTrials,
 MaxEvals, Seed, Apply, Quiet</code>, for example</p>
-<div class="highlight"><pre><span></span><code>Application.Run &quot;MonteCarlo.xlam!MC_Optimize&quot;, &quot;Return&quot;, &quot;Mean&quot;, &quot;max&quot;, &quot;&quot;, _
-    &quot;SD &lt;= 0.12; Model!B3 &gt;= 0&quot;, 1000, 4000, 120, 42, True, True
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Application.Run &quot;MonteCarlo.xlam!MC_Optimize&quot;, &quot;Return&quot;, &quot;Mean&quot;, &quot;max&quot;, &quot;&quot;, _
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    &quot;SD &lt;= 0.12; Model!B3 &gt;= 0&quot;, 1000, 4000, 120, 42, True, True
 </code></pre></div>
 <h2 id="running-the-tools-from-vba">Running the tools from VBA<a class="headerlink" href="#running-the-tools-from-vba" title="Permanent link">&para;</a></h2>
 <p>Every tool can also be run from a macro, with its settings as arguments and no dialogs:</p>
-<div class="highlight"><pre><span></span><code>Application.Run &quot;MonteCarlo.xlam!MC_Run&quot;, 5000, 42             &#39; 5,000 trials, seed 42
-Application.Run &quot;MonteCarlo.xlam!MC_Tornado&quot;, &quot;NPV&quot;, 0.1, 0.9
-Application.Run &quot;MonteCarlo.xlam!MC_DecisionTable&quot;, &quot;1,2&quot;, &quot;Profit&quot;, 1000, 42
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Application.Run &quot;MonteCarlo.xlam!MC_Run&quot;, 5000, 42             &#39; 5,000 trials, seed 42
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>Application.Run &quot;MonteCarlo.xlam!MC_Tornado&quot;, &quot;NPV&quot;, 0.1, 0.9
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>Application.Run &quot;MonteCarlo.xlam!MC_DecisionTable&quot;, &quot;1,2&quot;, &quot;Profit&quot;, 1000, 42
 </code></pre></div>
 
 
@@ -1552,11 +1600,6 @@ Application.Run &quot;MonteCarlo.xlam!MC_DecisionTable&quot;, &quot;1,2&quot;, &
     </div>
   
   
-    Made with
-    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
-      Material for MkDocs
-    </a>
-  
 </div>
       
     </div>
@@ -1568,11 +1611,13 @@ Application.Run &quot;MonteCarlo.xlam!MC_DecisionTable&quot;, &quot;1,2&quot;, &
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
     
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "navigation.instant", "search.highlight", "content.code.copy", "content.tabs.link", "toc.follow"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "navigation.instant", "navigation.instant.progress", "navigation.tracking", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link", "content.tooltips", "toc.follow"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>

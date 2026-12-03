@@ -1,0 +1,160 @@
+/* Layout polish for the manual (the colours are in wfu.css) */
+
+:root {
+  --mc-radius: 8px;
+  --mc-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 6px 18px rgba(0, 0, 0, 0.07);
+  --mc-gold: #9E7E38;
+  --mc-gold-soft: rgba(158, 126, 56, 0.10);
+  --mc-gold-line: rgba(158, 126, 56, 0.35);
+}
+[data-md-color-scheme="slate"] {
+  --mc-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 18px rgba(0, 0, 0, 0.35);
+  --mc-gold: #CEAE5F;
+  --mc-gold-soft: rgba(206, 174, 95, 0.12);
+  --mc-gold-line: rgba(206, 174, 95, 0.4);
+}
+
+/* ---------- headings */
+.md-typeset h1 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--md-default-fg-color);
+}
+.md-typeset h2 {
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+}
+.md-typeset h3 {
+  font-weight: 600;
+}
+
+/* ---------- home page hero */
+.mc-hero {
+  margin: 0 0 1.6rem;
+}
+.mc-hero h1 {
+  font-size: 2.3rem;
+  line-height: 1.15;
+  margin-bottom: 0.4em;
+}
+.mc-hero .mc-tagline {
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--md-default-fg-color--light);
+  max-width: 40em;
+  margin-top: 0;
+}
+.mc-hero .md-button {
+  margin: 0.25em 0.4em 0.25em 0;
+}
+
+/* ---------- buttons */
+.md-typeset .md-button {
+  border-radius: 6px;
+  padding: 0.55em 1.4em;
+  font-weight: 600;
+}
+
+/* ---------- images and figures */
+.md-typeset img:not(.twemoji):not([src$=".svg"]) {
+  border-radius: var(--mc-radius);
+  box-shadow: var(--mc-shadow);
+  border: 1px solid var(--md-default-fg-color--lightest);
+}
+.md-typeset figure {
+  margin: 1.4em auto;
+}
+.md-typeset figcaption {
+  font-size: 0.68rem;
+  font-style: normal;
+  color: var(--md-default-fg-color--light);
+  max-width: 38rem;
+  margin-top: 0.6em;
+}
+
+/* ---------- tables */
+.md-typeset table:not([class]) {
+  border-radius: var(--mc-radius);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  box-shadow: none;
+  font-size: 0.72rem;
+}
+.md-typeset table:not([class]) th {
+  background-color: var(--mc-gold-soft);
+  border-bottom: 2px solid var(--mc-gold-line);
+  font-weight: 650;
+}
+.md-typeset table:not([class]) tbody tr:nth-child(even) {
+  background-color: rgba(0, 0, 0, 0.018);
+}
+[data-md-color-scheme="slate"] .md-typeset table:not([class]) tbody tr:nth-child(even) {
+  background-color: rgba(255, 255, 255, 0.025);
+}
+.md-typeset table:not([class]) tbody tr:hover {
+  background-color: var(--mc-gold-soft);
+  box-shadow: none;
+}
+
+/* ---------- admonitions: notes and info in gold, the others as Material has them */
+.md-typeset .admonition,
+.md-typeset details {
+  border-radius: var(--mc-radius);
+  box-shadow: none;
+  border-width: 0 0 0 4px;
+  font-size: 0.74rem;
+}
+.md-typeset .admonition.note,
+.md-typeset details.note,
+.md-typeset .admonition.info,
+.md-typeset details.info {
+  border-color: var(--mc-gold);
+}
+.md-typeset .note > .admonition-title,
+.md-typeset .note > summary,
+.md-typeset .info > .admonition-title,
+.md-typeset .info > summary {
+  background-color: var(--mc-gold-soft);
+}
+.md-typeset .note > .admonition-title::before,
+.md-typeset .note > summary::before,
+.md-typeset .info > .admonition-title::before,
+.md-typeset .info > summary::before {
+  background-color: var(--mc-gold);
+}
+
+/* ---------- grid cards */
+.md-typeset .grid.cards > ul > li,
+.md-typeset .grid > .card {
+  border-radius: var(--mc-radius);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+.md-typeset .grid.cards > ul > li:hover,
+.md-typeset .grid > .card:hover {
+  border-color: var(--mc-gold-line);
+  box-shadow: var(--mc-shadow);
+  transform: translateY(-1px);
+}
+.md-typeset .grid.cards .lg {
+  color: var(--mc-gold);
+}
+.md-typeset .grid.cards hr {
+  margin: 0.5em 0;
+}
+
+/* ---------- code */
+.md-typeset code {
+  border-radius: 4px;
+}
+.md-typeset pre > code {
+  border-radius: var(--mc-radius);
+}
+
+/* ---------- header logo a little larger */
+.md-header__button.md-logo img,
+.md-header__button.md-logo svg {
+  height: 1.6rem;
+  width: auto;
+}
