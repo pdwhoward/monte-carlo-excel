@@ -528,17 +528,6 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#cut-offs-truncation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Cut-offs (truncation)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#names" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1028,17 +1017,6 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#cut-offs-truncation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Cut-offs (truncation)
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#names" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1221,7 +1199,7 @@ The most common:</p>
 </tr>
 <tr>
 <td>a yes/no event with a probability</td>
-<td><code>MC_YesNo(Prob)</code></td>
+<td><code>MC_Bernoulli(Prob)</code> (Crystal Ball's <code>MC_YesNo</code> works too)</td>
 </tr>
 <tr>
 <td>a count of events per period</td>
@@ -1242,13 +1220,17 @@ The most common:</p>
 <p>Until you run a simulation, each assumption shows the mean of its distribution. Use <strong>Single
 Trial</strong> to see one random draw, and <strong>Reset to Base</strong> to go back.</p>
 </div>
-<h3 id="cut-offs-truncation">Cut-offs (truncation)<a class="headerlink" href="#cut-offs-truncation" title="Permanent link">&para;</a></h3>
-<p>Every distribution ends with three optional arguments, as in Crystal Ball: <code>LowCutoff</code>,
-<code>HighCutoff</code> and <code>NameOf</code>. Cut-offs limit the range: <code>=MC_Normal(0.08, 0.2, -0.5)</code> never goes
-below −50%. Draws stay within the cut-offs and keep the distribution's shape inside them.</p>
+<div class="admonition tip">
+<p class="admonition-title">A value that can't go below 0, or past a limit?</p>
+<p>Choose a distribution that stays in range rather than forcing one to: <code>MC_Lognormal</code> for a
+price or a cost, <code>MC_Triangular</code> or <code>MC_PERT</code> for an estimate with a minimum and a maximum.</p>
+</div>
 <h3 id="names">Names<a class="headerlink" href="#names" title="Permanent link">&para;</a></h3>
-<p>The name is shown on the report and the MC_Data sheet. With no <code>NameOf</code>, the label in the cell to
-the left is used. To name it yourself: <code>=MC_Normal(0.08, 0.2, , , "Stock return")</code>.</p>
+<p>The name is shown on the report and the MC_Data sheet. With no name, the label in the cell to
+the left is used. To name it yourself, put the name last, after two empty arguments:
+<code>=MC_Normal(0.08, 0.2, , , "Stock return")</code>. (The two empty places are Crystal Ball's optional
+cut-offs, kept so that converted Crystal Ball models work; see the
+<a href="../functions/">function reference</a>.)</p>
 <h3 id="paths-over-time">Paths over time<a class="headerlink" href="#paths-over-time" title="Permanent link">&para;</a></h3>
 <p>Chain cells to simulate a price or a rate over time:</p>
 <div class="highlight"><pre><span></span><code>C11:  =MC_GBM(C10, 8%, 25%, 1/12)                  stock price, one month on
@@ -1286,7 +1268,7 @@ row of a history table, so the columns move together as they did in the past.</p
 <p>A decision variable is an input you control, such as an order quantity or a price:</p>
 <div class="highlight"><pre><span></span><code>=MC_Decision(100, 60, 160, 20)
 </code></pre></div>
-<p>The cell shows 100. <strong>Decision Table</strong> (Analysis group) then runs a full simulation for each value
+<p>The cell shows 100. <strong>Decision Table</strong> (Decide group) then runs a full simulation for each value
 from 60 to 160, in steps of 20, and shows which one gives the best forecast. With two decision
 variables, it tries every pair. The <code>MC_Demo_Newsvendor.xlsx</code> demo shows this. See
 <a href="../tools/#decision-table">Charts and analysis tools</a>.</p>

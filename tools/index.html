@@ -1222,7 +1222,7 @@
 <code>MC_Trend</code>, ...). <strong>Clear Results</strong> deletes them all. Tools that need a choice of forecasts or
 assumptions show a tick list.</p>
 <h2 id="tornado-and-spider-charts">Tornado and spider charts<a class="headerlink" href="#tornado-and-spider-charts" title="Permanent link">&para;</a></h2>
-<p><strong>Tornado / Spider</strong> (Analysis group). It needs no simulation. It moves each assumption, one at a
+<p><strong>Charts &gt; Tornado / Spider</strong>. It needs no simulation. It moves each assumption, one at a
 time, from a low percentile to a high one (10th to 90th by default) with every other assumption at
 its base value, and records the forecast.</p>
 <p>The <strong>tornado chart</strong> sorts the assumptions by how far they swing the forecast:</p>
@@ -1232,7 +1232,7 @@ mean strong effects; curved lines mean the effect is not linear:</p>
 <p><img alt="Spider chart" src="../img/npv-spider.png" /></p>
 <p>The tornado moves assumptions only (not other inputs) and ignores correlations.</p>
 <h2 id="decision-table">Decision table<a class="headerlink" href="#decision-table" title="Permanent link">&para;</a></h2>
-<p><strong>Decision Table</strong> (Analysis group) needs at least one <code>MC_Decision</code> cell
+<p><strong>Decision Table</strong> (Decide group) needs at least one <code>MC_Decision</code> cell
 (<a href="../building-models/#decision-variables">Building a model</a>). It runs a full simulation for each
 value of one or two decision variables, using the same random numbers each time. Any differences
 come from the decision, not from luck.</p>
@@ -1246,7 +1246,7 @@ on both mean and risk:</p>
 <p>The sheet also reports the <strong>expected value of perfect information</strong> (EVPI): how much better you
 could do on average if you could pick the best option after seeing the uncertainty.</p>
 <h2 id="charts-menu">Charts menu<a class="headerlink" href="#charts-menu" title="Permanent link">&para;</a></h2>
-<p>These use the data from the last run.</p>
+<p>These use the data from the last run (except Tornado / Spider, at the top of the menu, which needs no run).</p>
 <table>
 <thead>
 <tr>
@@ -1362,10 +1362,6 @@ for two independent runs.</p>
 <td>fits every column of a table, measures the rank correlations between the columns, and writes an <code>MC_Correlate</code> formula with that matrix</td>
 </tr>
 <tr>
-<td><strong>Optimize…</strong></td>
-<td>the best values of up to 3 decision variables for a forecast statistic, with requirements such as "P(loss) at most 5%" (see <a href="#optimize">Optimize</a>)</td>
-</tr>
-<tr>
 <td><strong>Bootstrap…</strong></td>
 <td>how precise are the last run's statistics? Standard errors and confidence intervals for each forecast's mean, median, standard deviation, 5th and 95th percentiles, CVaR and P(below), on the sheet MC_Bootstrap (see <a href="#bootstrap">Bootstrap</a>)</td>
 </tr>
@@ -1425,7 +1421,7 @@ the statistics, and every sample's statistics. The standard error of the mean sh
 <div class="highlight"><pre><span></span><code>Application.Run &quot;MonteCarlo.xlam!MC_Bootstrap&quot;, &quot;NPV|IRR&quot;, 500, &quot;resample&quot;, 0.9, 0, 42, True
 </code></pre></div>
 <h2 id="optimize">Optimize<a class="headerlink" href="#optimize" title="Permanent link">&para;</a></h2>
-<p>The Decision Table tries every value of one or two decisions. <strong>Tools &gt; Optimize…</strong> searches for the
+<p>The Decision Table tries every value of one or two decisions. <strong>Optimize</strong> (Decide group) searches for the
 best values of up to three, which suits continuous decisions such as portfolio weights. Choose:</p>
 <ul>
 <li>the <strong>forecast</strong> and <strong>statistic</strong> to optimize, and whether to maximize or minimize it. The
