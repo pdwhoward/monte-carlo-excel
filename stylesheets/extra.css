@@ -3,15 +3,17 @@
 :root {
   --mc-radius: 8px;
   --mc-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 6px 18px rgba(0, 0, 0, 0.07);
-  --mc-gold: #9E7E38;
+  --mc-gold: var(--wfu-gold);
   --mc-gold-soft: rgba(158, 126, 56, 0.10);
   --mc-gold-line: rgba(158, 126, 56, 0.35);
+  --mc-table-stripe: rgba(0, 0, 0, 0.025);
 }
 [data-md-color-scheme="slate"] {
   --mc-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 18px rgba(0, 0, 0, 0.35);
-  --mc-gold: #CEAE5F;
+  --mc-gold: var(--wfu-gold-light);
   --mc-gold-soft: rgba(206, 174, 95, 0.12);
   --mc-gold-line: rgba(206, 174, 95, 0.4);
+  --mc-table-stripe: rgba(255, 255, 255, 0.035);
 }
 
 /* ---------- headings */
@@ -19,10 +21,12 @@
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--md-default-fg-color);
+  margin-bottom: 0.65em;
 }
 .md-typeset h2 {
   font-weight: 650;
   letter-spacing: -0.01em;
+  margin-top: 1.5em;
   padding-bottom: 0.25em;
   border-bottom: 1px solid var(--md-default-fg-color--lightest);
 }
@@ -32,22 +36,22 @@
 
 /* ---------- home page hero */
 .mc-hero {
-  margin: 0 0 1.6rem;
+  container-type: inline-size;
+  margin-bottom: 1.4rem;
 }
 .mc-hero h1 {
-  font-size: 2.3rem;
+  font-size: 1.9rem;
+  font-size: clamp(1.55rem, 1.15rem + 2.8cqi, 2.3rem);
   line-height: 1.15;
-  margin-bottom: 0.4em;
+  max-width: 24ch;
+  text-wrap: balance;
 }
 .mc-hero .mc-tagline {
-  font-size: 1.05rem;
+  font-size: 0.95rem;
   line-height: 1.55;
   color: var(--md-default-fg-color--light);
-  max-width: 40em;
+  max-width: 52ch;
   margin-top: 0;
-}
-.mc-hero .md-button {
-  margin: 0.25em 0.4em 0.25em 0;
 }
 
 /* ---------- buttons */
@@ -55,23 +59,45 @@
   border-radius: 6px;
   padding: 0.55em 1.4em;
   font-weight: 600;
+  max-width: 100%;
+  text-align: center;
+}
+.md-typeset .md-button:focus-visible {
+  outline: 2px solid var(--md-typeset-a-color);
+  outline-offset: 3px;
+}
+.md-typeset .mc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
 }
 
 /* ---------- images and figures */
-.md-typeset img:not(.twemoji):not([src$=".svg"]) {
-  border-radius: var(--mc-radius);
-  box-shadow: var(--mc-shadow);
-  border: 1px solid var(--md-default-fg-color--lightest);
-}
 .md-typeset figure {
-  margin: 1.4em auto;
+  display: block;
+  max-width: 100%;
+  margin: 1.35em 0;
 }
-.md-typeset figcaption {
-  font-size: 0.68rem;
+.md-typeset figure img,
+.md-typeset .mc-preview img {
+  display: block;
+  height: auto;
+  margin-inline: auto;
+  border-radius: var(--mc-radius);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  box-shadow: var(--mc-shadow);
+}
+.md-typeset figcaption,
+.md-typeset .mc-caption {
+  font-size: 0.72rem;
   font-style: normal;
   color: var(--md-default-fg-color--light);
-  max-width: 38rem;
-  margin-top: 0.6em;
+  max-width: 65ch;
+  margin: 0.7em auto 0;
+  text-align: center;
+}
+.md-typeset .mc-preview {
+  margin: 0.85em 0 0;
 }
 
 /* ---------- tables */
@@ -79,7 +105,15 @@
   border-radius: var(--mc-radius);
   border: 1px solid var(--md-default-fg-color--lightest);
   box-shadow: none;
-  font-size: 0.72rem;
+  font-size: 0.74rem;
+}
+.md-typeset table:not([class]) th,
+.md-typeset table:not([class]) td {
+  padding: 0.65em 0.85em;
+  vertical-align: top;
+}
+.md-typeset table:not([class]) code {
+  overflow-wrap: anywhere;
 }
 .md-typeset table:not([class]) th {
   background-color: var(--mc-gold-soft);
@@ -87,10 +121,7 @@
   font-weight: 650;
 }
 .md-typeset table:not([class]) tbody tr:nth-child(even) {
-  background-color: rgba(0, 0, 0, 0.018);
-}
-[data-md-color-scheme="slate"] .md-typeset table:not([class]) tbody tr:nth-child(even) {
-  background-color: rgba(255, 255, 255, 0.025);
+  background-color: var(--mc-table-stripe);
 }
 .md-typeset table:not([class]) tbody tr:hover {
   background-color: var(--mc-gold-soft);
@@ -103,7 +134,7 @@
   border-radius: var(--mc-radius);
   box-shadow: none;
   border-width: 0 0 0 4px;
-  font-size: 0.74rem;
+  font-size: 0.76rem;
 }
 .md-typeset .admonition.note,
 .md-typeset details.note,
@@ -123,8 +154,15 @@
 .md-typeset .info > summary::before {
   background-color: var(--mc-gold);
 }
+.md-typeset details.note > summary::after,
+.md-typeset details.info > summary::after {
+  background-color: var(--mc-gold);
+}
 
 /* ---------- grid cards */
+.md-typeset .grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+}
 .md-typeset .grid.cards > ul > li,
 .md-typeset .grid > .card {
   border-radius: var(--mc-radius);

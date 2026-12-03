@@ -922,7 +922,7 @@
   <span class="md-ellipsis">
     
   
-    Mac test checklist
+    Excel for Mac test checklist
   
 
     
@@ -1057,13 +1057,13 @@
 
 <h1 id="your-first-simulation">Your first simulation<a class="headerlink" href="#your-first-simulation" title="Permanent link">&para;</a></h1>
 <p>This walk-through uses <code>MC_Demo_NPV.xlsx</code> from the <a href="https://github.com/pdwhoward/monte-carlo-excel/releases/latest/download/MC_Demos.zip">demo models</a>.
-It takes about 10 minutes. Install the add-in first (<a href="../install/">Install</a>).</p>
+It takes about 10 minutes. <a href="../install/">Install the add-in</a> first.</p>
 <h2 id="the-model">The model<a class="headerlink" href="#the-model" title="Permanent link">&para;</a></h2>
 <p>The demo values a five-year project. Five inputs are uncertain:</p>
 <figure>
   <img alt="The NPV demo model" src="../img/npv-model.png" />
 <br />
-<figcaption>The NPV demo. Green cells are assumptions, blue cells forecasts; column F holds live statistics of the last run.</figcaption>
+<figcaption>Green cells are assumptions and blue cells are forecasts. Column F holds live statistics from the last run.</figcaption>
 </figure>
 <ul>
 <li><strong>Green cells are assumptions</strong>: uncertain inputs. Click cell B6 and look at the formula bar:
@@ -1104,14 +1104,14 @@ large share fall below zero:</p>
 <figure>
   <img alt="NPV histogram" src="../img/npv-histogram.png" />
 <br />
-<figcaption>The report's histogram of NPV. Red bars fall below the threshold (0), green bars are the top 5%; the lines mark the mean, the threshold and the 5th percentile.</figcaption>
+<figcaption>Red bars fall below the threshold (0) and green bars show the top 5%. The lines mark the mean, the threshold and the 5th percentile.</figcaption>
 </figure>
 <p>The <strong>sensitivity chart</strong> shows which assumptions drive the result. Year-1 revenue and the
 operating margin matter most. The salvage value hardly matters at all:</p>
 <figure>
   <img alt="NPV sensitivity chart" src="../img/npv-sensitivity.png" />
 <br />
-<figcaption>Sensitivity: the rank correlation of each assumption with NPV, and its share of NPV's variance.</figcaption>
+<figcaption>The sensitivity chart shows each assumption's rank correlation with NPV and its share of NPV's variance.</figcaption>
 </figure>
 <p>The report has a <strong>certainty threshold</strong> cell (0 by default). Change it, and the report shows the
 probability of the forecast falling below the new value.</p>
@@ -1156,13 +1156,13 @@ own charts or pivot tables, or to check a statistic by hand.</p>
 <h2 id="try-next">Try next<a class="headerlink" href="#try-next" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Tornado / Spider</strong> (top of the Charts menu) shows how far NPV moves when each assumption goes from its
-  10th to its 90th percentile, with no simulation needed. See <a href="../tools/">Charts and analysis tools</a>.</li>
+  10th to its 90th percentile, with no simulation needed. See <a href="../tools/#tornado-and-spider-charts">Tornado and spider charts</a>.</li>
 <li>Change an assumption: select B7, click <strong>Assumption</strong>, pick another distribution, and run again.</li>
 <li><strong>Single Trial</strong> draws one set of random values, so you can watch the model change.
   <strong>Reset to Base</strong> puts the means back.</li>
 <li><strong>Clear Results</strong> deletes the result sheets.</li>
 </ul>
-<p>Next: <a href="../building-models/">Building a model</a> shows how to set up your own.</p>
+<p><a href="../building-models/">Build your own model</a> when you are ready to move beyond the demo.</p>
 
 
 

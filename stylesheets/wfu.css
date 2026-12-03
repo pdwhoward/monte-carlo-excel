@@ -13,7 +13,7 @@
   --md-primary-bg-color: #FFFFFF;
   --md-primary-bg-color--light: rgba(255, 255, 255, 0.78);
 
-  --md-accent-fg-color: var(--wfu-gold);
+  --md-accent-fg-color: var(--wfu-gold-dark);
   --md-accent-fg-color--transparent: rgba(158, 126, 56, 0.12);
   --md-accent-bg-color: #FFFFFF;
   --md-accent-bg-color--light: rgba(255, 255, 255, 0.7);
@@ -44,56 +44,56 @@
 
 /* Signature Old Gold accent bar under the black header */
 .md-header {
-  border-bottom: 3px solid #9E7E38;
+  border-bottom: 3px solid var(--wfu-gold);
 }
 
 /* Primary download/action buttons in WFU Old Gold */
 [data-md-color-scheme="default"] .md-typeset .md-button--primary {
-  background-color: #9E7E38;
-  border-color: #9E7E38;
-  color: #FFFFFF;
+  background-color: var(--wfu-gold);
+  border-color: var(--wfu-gold);
+  color: var(--wfu-black);
 }
 
 [data-md-color-scheme="default"] .md-typeset .md-button--primary:hover,
 [data-md-color-scheme="default"] .md-typeset .md-button--primary:focus {
-  background-color: #7A5F24;
-  border-color: #7A5F24;
+  background-color: var(--wfu-gold-dark);
+  border-color: var(--wfu-gold-dark);
   color: #FFFFFF;
 }
 
 [data-md-color-scheme="default"] .md-typeset .md-button:not(.md-button--primary) {
-  border-color: #9E7E38;
-  color: #7A5F24;
+  border-color: var(--wfu-gold);
+  color: var(--wfu-gold-dark);
 }
 
 [data-md-color-scheme="default"] .md-typeset .md-button:not(.md-button--primary):hover,
 [data-md-color-scheme="default"] .md-typeset .md-button:not(.md-button--primary):focus {
-  background-color: #9E7E38;
-  border-color: #9E7E38;
-  color: #FFFFFF;
+  background-color: var(--wfu-gold);
+  border-color: var(--wfu-gold);
+  color: var(--wfu-black);
 }
 
 [data-md-color-scheme="slate"] .md-typeset .md-button--primary {
-  background-color: #CEAE5F;
-  border-color: #CEAE5F;
-  color: #000000;
+  background-color: var(--wfu-gold-light);
+  border-color: var(--wfu-gold-light);
+  color: var(--wfu-black);
 }
 
 [data-md-color-scheme="slate"] .md-typeset .md-button--primary:hover,
 [data-md-color-scheme="slate"] .md-typeset .md-button--primary:focus {
-  background-color: #DFC37B;
-  border-color: #DFC37B;
-  color: #000000;
+  background-color: var(--wfu-gold-hover);
+  border-color: var(--wfu-gold-hover);
+  color: var(--wfu-black);
 }
 
 [data-md-color-scheme="slate"] .md-typeset .md-button:not(.md-button--primary) {
-  border-color: #CEAE5F;
-  color: #CEAE5F;
+  border-color: var(--wfu-gold-light);
+  color: var(--wfu-gold-light);
 }
 
 [data-md-color-scheme="slate"] .md-typeset .md-button:not(.md-button--primary):hover,
 [data-md-color-scheme="slate"] .md-typeset .md-button:not(.md-button--primary):focus {
-  background-color: #CEAE5F;
-  border-color: #CEAE5F;
-  color: #000000;
+  background-color: var(--wfu-gold-light);
+  border-color: var(--wfu-gold-light);
+  color: var(--wfu-black);
 }

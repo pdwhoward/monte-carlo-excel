@@ -662,7 +662,7 @@
   <a href="#compare-runs" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Compare Runs
+        Compare runs
       
     </span>
   </a>
@@ -1005,7 +1005,7 @@
   <span class="md-ellipsis">
     
   
-    Mac test checklist
+    Excel for Mac test checklist
   
 
     
@@ -1139,7 +1139,7 @@
   <a href="#compare-runs" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Compare Runs
+        Compare runs
       
     </span>
   </a>
@@ -1245,7 +1245,7 @@ mean strong effects; curved lines mean the effect is not linear:</p>
 <p>The tornado moves assumptions only (not other inputs) and ignores correlations.</p>
 <h2 id="decision-table">Decision table<a class="headerlink" href="#decision-table" title="Permanent link">&para;</a></h2>
 <p><strong>Decision Table</strong> (Decide group) needs at least one <code>MC_Decision</code> cell
-(<a href="../building-models/#decision-variables">Building a model</a>). It runs a full simulation for each
+(<a href="../building-models/#decision-variables">Decision variables</a>). It runs a full simulation for each
 value of one or two decision variables, using the same random numbers each time. Any differences
 come from the decision, not from luck.</p>
 <p>The <code>MC_Decision</code> sheet has, for each option, the forecast's mean, standard deviation and
@@ -1261,7 +1261,7 @@ on both mean and risk:</p>
 <figure>
   <img alt="Risk-return chart" src="../img/newsvendor-risk-return.png" />
 <br />
-<figcaption>Risk against return for each option; the efficient ones are joined.</figcaption>
+<figcaption>The risk-return chart connects the efficient options.</figcaption>
 </figure>
 <p>The sheet also reports the <strong>expected value of perfect information</strong> (EVPI): how much better you
 could do on average if you could pick the best option after seeing the uncertainty.</p>
@@ -1348,7 +1348,7 @@ work the same on a Mac.</p>
 <figure>
   <img alt="Correlation heatmap" src="../img/portfolio-heatmap.png" />
 <br />
-<figcaption>Correlation heatmap: blue = rise together, red = move in opposite directions.</figcaption>
+<figcaption>Blue indicates series that rise together. Red indicates series that move in opposite directions.</figcaption>
 </figure>
 <h3 id="sensitivity-change-in-mean">Sensitivity: change in mean<a class="headerlink" href="#sensitivity-change-in-mean" title="Permanent link">&para;</a></h3>
 <p>The tornado chart moves one assumption at a time with the rest at base values. The change-in-mean
@@ -1386,7 +1386,7 @@ baseline, on a common scale. A taller, narrower ridge is a more concentrated dis
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>Application.Run &quot;MonteCarlo.xlam!MC_Forest&quot;, &quot;1-6&quot;, 0, True                &#39; reference line at 0
 <a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>Application.Run &quot;MonteCarlo.xlam!MC_Ridgeline&quot;, &quot;1-6&quot;, True
 </code></pre></div>
-<h2 id="compare-runs">Compare Runs<a class="headerlink" href="#compare-runs" title="Permanent link">&para;</a></h2>
+<h2 id="compare-runs">Compare runs<a class="headerlink" href="#compare-runs" title="Permanent link">&para;</a></h2>
 <p><strong>Save Current Run…</strong> keeps a copy of the last run under a name. <strong>Compare Two Runs…</strong> compares the
 same forecast in two saved runs, for example before and after a change to the model. When both
 runs used the same seed and number of trials, the comparison is <em>paired</em> trial by trial. It then
@@ -1419,7 +1419,7 @@ for two independent runs.</p>
 </tr>
 <tr>
 <td><strong>Check Model</strong></td>
-<td>looks for common modelling problems (see <a href="../building-models/#check-the-model">Building a model</a>)</td>
+<td>looks for common modelling problems (see <a href="../building-models/#check-the-model">Check the model</a>)</td>
 </tr>
 <tr>
 <td><strong>Convert Crystal Ball Formulas…</strong></td>
