@@ -1150,8 +1150,8 @@
 dialog (<em>fx</em>), under the <em>Monte Carlo</em> category, with a description of each argument.</p>
 <div class="admonition tip">
 <p class="admonition-title"><code>MC_</code> or <code>MC.</code> — both spellings work</p>
-<p>Every worksheet function below except <code>MC_CVaR</code> can be written with a dot instead of an
-underscore (VBA has a built-in <code>CVar</code>, so <code>MC.CVaR</code> is not possible): <code>=MC.Normal(100, 15)</code> is the same function as <code>=MC_Normal(100, 15)</code> and draws
+<p>Every worksheet function below except <code>MC_CVaR</code> and <code>MC_ModelFingerprint</code> can be written with a
+dot instead of an underscore (VBA has a built-in <code>CVar</code>, so <code>MC.CVaR</code> is not possible): <code>=MC.Normal(100, 15)</code> is the same function as <code>=MC_Normal(100, 15)</code> and draws
 the same numbers. Plain <code>=MIN(...)</code> and <code>=GAMMA(...)</code> remain Excel's own functions; only
 <code>MC.Min</code> and <code>MC.Gamma</code> call the add-in. Excel's formula AutoComplete lists <code>MC_</code> functions
 everywhere, and also lists <code>MC.</code> functions when the Windows accelerator is installed.</p>
