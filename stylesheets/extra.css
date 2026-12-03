@@ -237,3 +237,44 @@
   .md-nav--primary .md-nav__item--section > .md-nav > .md-nav__list > .md-nav__item { padding: 0; }
   .md-nav--primary .md-nav--secondary { border-left: 0.05rem solid var(--md-primary-fg-color); margin-left: 0.6rem; }
 }
+
+/* A slim footer: just the previous / next links on one thin bar */
+.md-footer .md-footer__inner { padding: 0 0.2rem; }
+.md-footer .md-footer__link { padding-top: 0.15rem; padding-bottom: 0.15rem; align-items: center; }
+.md-footer .md-footer__title { font-size: 0.75rem; margin-bottom: 0; max-width: none; padding: 0 0.6rem; }
+.md-footer .md-footer__direction { display: none; }   /* (the arrows say previous / next) */
+.md-footer .md-footer__button { margin: 0 0.2rem; padding: 0.15rem; }
+.md-footer-meta { display: none; }
+
+/* Where you are, in the left sidebar: the current page in bold, and the section or subsection
+   you are reading (it follows as you scroll) with a gold bar and a light tint */
+.md-nav--primary .md-nav__item--active > .md-nav__link { font-weight: 700; }
+.md-nav--secondary .md-nav__link { padding: 0.1rem 0.4rem; margin-top: 0.3rem; border-left: 0.15rem solid transparent; border-radius: 0 0.2rem 0.2rem 0; }
+.md-nav--secondary .md-nav__link--active,
+.md-nav--secondary .md-nav__link--passed.md-nav__link--active {
+  color: var(--md-accent-fg-color);
+  font-weight: 700;
+  border-left-color: var(--md-accent-fg-color);
+  background: color-mix(in srgb, var(--md-accent-fg-color) 12%, transparent);
+}
+
+/* Header: the GitHub link centred in the bar; the search box light grey so it stands out */
+@media screen and (min-width: 60em) {
+  .md-header__inner { position: relative; }
+  .md-header__source {
+    position: absolute; left: 50%; transform: translateX(-50%);
+    margin: 0; width: 12rem; max-width: none;
+  }
+  .md-search__form { background-color: #ECECEC; border-radius: 0.2rem; }
+  .md-search__form:hover { background-color: #F5F5F5; }
+  .md-search__input { color: #202020; }
+  .md-search__input::placeholder, .md-search__input + .md-search__icon { color: #555555; }
+  [data-md-toggle="search"]:checked ~ .md-header .md-search__form { background-color: #FFFFFF; }
+}
+
+/* The sidebar button (sidebar.js): only where the sidebar is a column, not a drawer */
+.mc-nav-toggle { display: none; }
+@media screen and (min-width: 60em) {
+  .mc-nav-toggle { display: inline-block; margin-right: 0.2rem; }
+  .mc-nav-collapsed .md-sidebar--primary { display: none; }
+}
