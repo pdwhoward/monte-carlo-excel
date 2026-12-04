@@ -1110,40 +1110,54 @@ The most common:</p>
 <table>
 <thead>
 <tr>
+<th>Shape</th>
 <th>You know...</th>
 <th>Use</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td><img alt="Triangular" class="mc-dist-thumb" src="../img/dist/triangular.svg" /></td>
 <td>a minimum, a most likely value and a maximum</td>
-<td><code>MC_Triangular(Min, Likeliest, Max)</code> or <code>MC_PERT(Min, Likeliest, Max)</code></td>
+<td><code>MC_Triangular(Min, Likeliest, Max)</code></td>
 </tr>
 <tr>
+<td><img alt="PERT" class="mc-dist-thumb" src="../img/dist/pert.svg" /></td>
+<td>min, most likely and max, with softer tails</td>
+<td><code>MC_PERT(Min, Likeliest, Max)</code></td>
+</tr>
+<tr>
+<td><img alt="Normal" class="mc-dist-thumb" src="../img/dist/normal.svg" /></td>
 <td>a mean and a standard deviation, symmetric</td>
 <td><code>MC_Normal(Mean, StdDev)</code></td>
 </tr>
 <tr>
+<td><img alt="Lognormal" class="mc-dist-thumb" src="../img/dist/lognormal.svg" /></td>
 <td>a mean and a standard deviation, can't go below 0</td>
 <td><code>MC_Lognormal(Mean, StdDev)</code></td>
 </tr>
 <tr>
+<td><img alt="Uniform" class="mc-dist-thumb" src="../img/dist/uniform.svg" /></td>
 <td>only a range</td>
 <td><code>MC_Uniform(Min, Max)</code></td>
 </tr>
 <tr>
+<td><img alt="Bernoulli" class="mc-dist-thumb" src="../img/dist/bernoulli.svg" /></td>
 <td>a yes/no event with a probability</td>
 <td><code>MC_Bernoulli(Prob)</code> (Crystal Ball's <code>MC_YesNo</code> works too)</td>
 </tr>
 <tr>
+<td><img alt="Poisson" class="mc-dist-thumb" src="../img/dist/poisson.svg" /></td>
 <td>a count of events per period</td>
 <td><code>MC_Poisson(Rate)</code></td>
 </tr>
 <tr>
+<td><img alt="Discrete" class="mc-dist-thumb" src="../img/dist/discrete.svg" /></td>
 <td>a few possible values with probabilities</td>
 <td><code>MC_Discrete({1,2,3}, {0.2,0.5,0.3})</code></td>
 </tr>
 <tr>
+<td><img alt="Sample" class="mc-dist-thumb" src="../img/dist/sample.svg" /></td>
 <td>historical data</td>
 <td><code>MC_Sample(DataRange)</code> (draws one of the past values)</td>
 </tr>

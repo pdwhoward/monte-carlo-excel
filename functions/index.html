@@ -1079,9 +1079,11 @@ everywhere, and also lists <code>MC.</code> functions when the Windows accelerat
 </ul>
 <p>Example: <code>=MC_Normal(0.08, 0.2, , , "Stock return")</code>.</p>
 <h3 id="continuous">Continuous<a class="headerlink" href="#continuous" title="Permanent link">&para;</a></h3>
+<p>Blue shapes take any value in a range.</p>
 <table>
 <thead>
 <tr>
+<th>Shape</th>
 <th>Function</th>
 <th>Crystal Ball</th>
 <th>Notes</th>
@@ -1089,96 +1091,115 @@ everywhere, and also lists <code>MC.</code> functions when the Windows accelerat
 </thead>
 <tbody>
 <tr>
+<td><img alt="Normal" class="mc-dist-thumb" src="../img/dist/normal.svg" /></td>
 <td><code>MC_Normal(Mean, StdDev)</code></td>
 <td>CB.Normal</td>
 <td></td>
 </tr>
 <tr>
+<td><img alt="Lognormal" class="mc-dist-thumb" src="../img/dist/lognormal.svg" /></td>
 <td><code>MC_Lognormal(Mean, StdDev)</code></td>
 <td>CB.Lognormal</td>
 <td>mean and SD of the variable itself; always positive</td>
 </tr>
 <tr>
+<td><img alt="Lognormal2" class="mc-dist-thumb" src="../img/dist/lognormal2.svg" /></td>
 <td><code>MC_Lognormal2(LogMean, LogStdDev)</code></td>
 <td>CB.Lognormal2</td>
 <td>mean and SD of ln(X)</td>
 </tr>
 <tr>
+<td><img alt="Triangular" class="mc-dist-thumb" src="../img/dist/triangular.svg" /></td>
 <td><code>MC_Triangular(Minimum, Likeliest, Maximum)</code></td>
 <td>CB.Triangular</td>
 <td></td>
 </tr>
 <tr>
+<td><img alt="PERT" class="mc-dist-thumb" src="../img/dist/pert.svg" /></td>
 <td><code>MC_BetaPERT(Minimum, Likeliest, Maximum)</code></td>
 <td>CB.BetaPert</td>
 <td>also <code>MC_PERT</code>; smoother than triangular</td>
 </tr>
 <tr>
+<td><img alt="Uniform" class="mc-dist-thumb" src="../img/dist/uniform.svg" /></td>
 <td><code>MC_Uniform(Minimum, Maximum)</code></td>
 <td>CB.Uniform</td>
 <td></td>
 </tr>
 <tr>
+<td><img alt="Beta" class="mc-dist-thumb" src="../img/dist/beta.svg" /></td>
 <td><code>MC_Beta(Alpha, Beta, Scale)</code></td>
 <td>CB.Beta</td>
 <td>on [0, Scale]</td>
 </tr>
 <tr>
+<td><img alt="Beta2" class="mc-dist-thumb" src="../img/dist/beta2.svg" /></td>
 <td><code>MC_Beta2(Minimum, Maximum, Alpha, Beta)</code></td>
 <td>CB.Beta2</td>
 <td></td>
 </tr>
 <tr>
+<td><img alt="Gamma" class="mc-dist-thumb" src="../img/dist/gamma.svg" /></td>
 <td><code>MC_Gamma(Location, Scale, Shape)</code></td>
 <td>CB.Gamma</td>
 <td>mean = Location + Shape × Scale</td>
 </tr>
 <tr>
+<td><img alt="Weibull" class="mc-dist-thumb" src="../img/dist/weibull.svg" /></td>
 <td><code>MC_Weibull(Location, Scale, Shape)</code></td>
 <td>CB.Weibull</td>
 <td></td>
 </tr>
 <tr>
+<td><img alt="Exponential" class="mc-dist-thumb" src="../img/dist/exponential.svg" /></td>
 <td><code>MC_Exponential(Rate)</code></td>
 <td>CB.Exponential</td>
 <td>mean = 1 / Rate</td>
 </tr>
 <tr>
+<td><img alt="Logistic" class="mc-dist-thumb" src="../img/dist/logistic.svg" /></td>
 <td><code>MC_Logistic(Mean, Scale)</code></td>
 <td>CB.Logistic</td>
 <td></td>
 </tr>
 <tr>
+<td><img alt="Student's t" class="mc-dist-thumb" src="../img/dist/studentt.svg" /></td>
 <td><code>MC_StudentT(Midpoint, Scale, Degrees)</code></td>
 <td>CB.StudentT</td>
 <td>fat tails</td>
 </tr>
 <tr>
+<td><img alt="Max extreme" class="mc-dist-thumb" src="../img/dist/maxextreme.svg" /></td>
 <td><code>MC_MaxExtreme(Likeliest, Scale)</code></td>
 <td>CB.MaxExtreme</td>
 <td>Gumbel, skewed right</td>
 </tr>
 <tr>
+<td><img alt="Min extreme" class="mc-dist-thumb" src="../img/dist/minextreme.svg" /></td>
 <td><code>MC_MinExtreme(Likeliest, Scale)</code></td>
 <td>CB.MinExtreme</td>
 <td>skewed left</td>
 </tr>
 <tr>
+<td><img alt="Pareto" class="mc-dist-thumb" src="../img/dist/pareto.svg" /></td>
 <td><code>MC_Pareto(Location, Shape)</code></td>
 <td>CB.Pareto</td>
 <td>Location is the minimum</td>
 </tr>
 <tr>
+<td><img alt="Laplace" class="mc-dist-thumb" src="../img/dist/laplace.svg" /></td>
 <td><code>MC_Laplace(Mean, StdDev)</code></td>
 <td></td>
 <td>double exponential</td>
 </tr>
 <tr>
+<td><img alt="Chi-square" class="mc-dist-thumb" src="../img/dist/chisquare.svg" /></td>
 <td><code>MC_ChiSquare(Degrees)</code></td>
 <td></td>
 <td></td>
 </tr>
 <tr>
+<td><img alt="Log-uniform" class="mc-dist-thumb" src="../img/dist/loguniform.svg" /></td>
 <td><code>MC_LogUniform(Minimum, Maximum)</code></td>
 <td></td>
 <td>ln(X) is uniform</td>
@@ -1186,9 +1207,11 @@ everywhere, and also lists <code>MC.</code> functions when the Windows accelerat
 </tbody>
 </table>
 <h3 id="discrete">Discrete<a class="headerlink" href="#discrete" title="Permanent link">&para;</a></h3>
+<p>Orange shapes take whole numbers only (counts, yes / no).</p>
 <table>
 <thead>
 <tr>
+<th>Shape</th>
 <th>Function</th>
 <th>Crystal Ball</th>
 <th>Notes</th>
@@ -1196,36 +1219,43 @@ everywhere, and also lists <code>MC.</code> functions when the Windows accelerat
 </thead>
 <tbody>
 <tr>
+<td><img alt="Discrete uniform" class="mc-dist-thumb" src="../img/dist/discreteuniform.svg" /></td>
 <td><code>MC_DiscreteUniform(Minimum, Maximum)</code></td>
 <td>CB.DiscreteUniform</td>
 <td>whole numbers, equally likely</td>
 </tr>
 <tr>
+<td><img alt="Poisson" class="mc-dist-thumb" src="../img/dist/poisson.svg" /></td>
 <td><code>MC_Poisson(Rate)</code></td>
 <td>CB.Poisson</td>
 <td></td>
 </tr>
 <tr>
+<td><img alt="Binomial" class="mc-dist-thumb" src="../img/dist/binomial.svg" /></td>
 <td><code>MC_Binomial(Prob, Trials)</code></td>
 <td>CB.Binomial</td>
 <td></td>
 </tr>
 <tr>
+<td><img alt="Geometric" class="mc-dist-thumb" src="../img/dist/geometric.svg" /></td>
 <td><code>MC_Geometric(Prob)</code></td>
 <td>CB.Geometric</td>
 <td><strong>failures</strong> before the first success (0, 1, 2, ...)</td>
 </tr>
 <tr>
+<td><img alt="Negative binomial" class="mc-dist-thumb" src="../img/dist/negbinomial.svg" /></td>
 <td><code>MC_NegBinomial(Prob, Shape)</code></td>
 <td>CB.NegBinomial</td>
 <td><strong>total trials</strong> to reach Shape successes</td>
 </tr>
 <tr>
+<td><img alt="Hypergeometric" class="mc-dist-thumb" src="../img/dist/hypergeometric.svg" /></td>
 <td><code>MC_Hypergeometric(Success, Trials, Population)</code></td>
 <td>CB.Hypergeometric2</td>
 <td>also <code>MC_Hypergeometric2</code></td>
 </tr>
 <tr>
+<td><img alt="Bernoulli" class="mc-dist-thumb" src="../img/dist/bernoulli.svg" /></td>
 <td><code>MC_Bernoulli(Prob)</code></td>
 <td>CB.YesNo</td>
 <td>1 with probability Prob, else 0 (a yes/no event); also <code>MC_YesNo</code></td>
@@ -1236,28 +1266,34 @@ everywhere, and also lists <code>MC.</code> functions when the Windows accelerat
 <table>
 <thead>
 <tr>
+<th>Shape</th>
 <th>Function</th>
 <th>Notes</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td><img alt="Custom" class="mc-dist-thumb" src="../img/dist/custom.svg" /></td>
 <td><code>MC_Custom(CellRange, [NameOf])</code></td>
 <td>like CB.Custom. Each row of the table is a <em>value</em>, a <em>value, probability</em>, a continuous range <em>min, max, probability</em>, or <em>min, max, probability, step</em></td>
 </tr>
 <tr>
+<td><img alt="Discrete" class="mc-dist-thumb" src="../img/dist/discrete.svg" /></td>
 <td><code>MC_Discrete(Values, Probs, [NameOf])</code></td>
 <td><code>=MC_Discrete({1,2,3}, {0.2,0.5,0.3})</code></td>
 </tr>
 <tr>
+<td><img alt="Cumulative" class="mc-dist-thumb" src="../img/dist/cumul.svg" /></td>
 <td><code>MC_Cumul(Minimum, Maximum, Values, CumProbs, [NameOf])</code></td>
 <td>a cumulative curve through the points, straight lines between them</td>
 </tr>
 <tr>
+<td><img alt="Sample" class="mc-dist-thumb" src="../img/dist/sample.svg" /></td>
 <td><code>MC_Sample(Data, [NameOf])</code></td>
 <td>bootstrap: draws one of the historical values</td>
 </tr>
 <tr>
+<td><img alt="SampleRow" class="mc-dist-thumb" src="../img/dist/samplerow.svg" /></td>
 <td><code>MC_SampleRow(Table, Column, [NameOf])</code></td>
 <td>joint bootstrap: one random row of a history table per trial, shared by every <code>MC_SampleRow</code> on that table, so the columns keep their historical relationship</td>
 </tr>
@@ -1268,16 +1304,19 @@ everywhere, and also lists <code>MC.</code> functions when the Windows accelerat
 <table>
 <thead>
 <tr>
+<th>Shape</th>
 <th>Function</th>
 <th>Notes</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td><img alt="Geometric Brownian motion" class="mc-dist-thumb" src="../img/dist/gbm.svg" /></td>
 <td><code>MC_GBM(Previous, Drift, Volatility, [TimeStep], [NameOf])</code></td>
 <td>geometric Brownian motion (stock prices): Previous × exp((μ − σ²/2)Δt + σ√Δt Z)</td>
 </tr>
 <tr>
+<td><img alt="Mean reversion" class="mc-dist-thumb" src="../img/dist/meanrevert.svg" /></td>
 <td><code>MC_MeanRevert(Previous, LongRunMean, Speed, Volatility, [TimeStep], [NameOf])</code></td>
 <td>Ornstein-Uhlenbeck / Vasicek (interest rates, commodity prices), exact step</td>
 </tr>

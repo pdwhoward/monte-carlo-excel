@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 42" width="112" height="42" role="img" aria-label="Binomial distribution">
+  <rect x="16.36" y="35.69" width="6.55" height="1.31" rx="1.00" fill="#DD8452"/>
+  <rect x="25.45" y="31.11" width="6.55" height="5.89" rx="1.00" fill="#DD8452"/>
+  <rect x="34.55" y="21.29" width="6.55" height="15.71" rx="1.00" fill="#DD8452"/>
+  <rect x="43.64" y="9.50" width="6.55" height="27.50" rx="1.00" fill="#DD8452"/>
+  <rect x="52.73" y="4.00" width="6.55" height="33.00" rx="1.00" fill="#DD8452"/>
+  <rect x="61.82" y="9.50" width="6.55" height="27.50" rx="1.00" fill="#DD8452"/>
+  <rect x="70.91" y="21.29" width="6.55" height="15.71" rx="1.00" fill="#DD8452"/>
+  <rect x="80.00" y="31.11" width="6.55" height="5.89" rx="1.00" fill="#DD8452"/>
+  <rect x="89.09" y="35.69" width="6.55" height="1.31" rx="1.00" fill="#DD8452"/>
+<line x1="6.0" y1="37.0" x2="106.0" y2="37.0" stroke="#9E9E9E" stroke-width="1" stroke-opacity="0.75"/>
+</svg>

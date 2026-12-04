@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 42" width="112" height="42" role="img" aria-label="Poisson distribution">
+  <rect x="7.08" y="33.91" width="5.54" height="3.09" rx="1.00" fill="#DD8452"/>
+  <rect x="14.77" y="24.62" width="5.54" height="12.38" rx="1.00" fill="#DD8452"/>
+  <rect x="22.46" y="12.25" width="5.54" height="24.75" rx="1.00" fill="#DD8452"/>
+  <rect x="30.15" y="4.00" width="5.54" height="33.00" rx="1.00" fill="#DD8452"/>
+  <rect x="37.85" y="4.00" width="5.54" height="33.00" rx="1.00" fill="#DD8452"/>
+  <rect x="45.54" y="10.60" width="5.54" height="26.40" rx="1.00" fill="#DD8452"/>
+  <rect x="53.23" y="19.40" width="5.54" height="17.60" rx="1.00" fill="#DD8452"/>
+  <rect x="60.92" y="26.94" width="5.54" height="10.06" rx="1.00" fill="#DD8452"/>
+  <rect x="68.62" y="31.97" width="5.54" height="5.03" rx="1.00" fill="#DD8452"/>
+  <rect x="76.31" y="34.77" width="5.54" height="2.23" rx="1.00" fill="#DD8452"/>
+  <rect x="84.00" y="36.11" width="5.54" height="0.89" rx="1.00" fill="#DD8452"/>
+<line x1="6.0" y1="37.0" x2="106.0" y2="37.0" stroke="#9E9E9E" stroke-width="1" stroke-opacity="0.75"/>
+</svg>

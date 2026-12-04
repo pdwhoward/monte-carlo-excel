@@ -128,6 +128,28 @@
   box-shadow: none;
 }
 
+/* ---------- inline distribution shape thumbnails in reference tables */
+.md-typeset img.mc-dist-thumb {
+  display: block;
+  width: 96px;
+  min-width: 96px;
+  height: 36px;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.md-typeset table:not([class]) td:has(img.mc-dist-thumb) {
+  width: 112px;
+  padding-top: 0.4em;
+  padding-bottom: 0.4em;
+  vertical-align: middle;
+}
+.md-typeset table:not([class]) tr:has(img.mc-dist-thumb) td {
+  vertical-align: middle;
+}
+
 /* ---------- admonitions, details, blockquotes & checkboxes: all in Wake Forest Old Gold & Black */
 .md-typeset .admonition,
 .md-typeset details {
