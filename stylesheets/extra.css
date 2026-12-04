@@ -345,39 +345,83 @@
    black syntax colours (and a near-black ground with light gold in dark mode) */
 :root, [data-md-color-scheme="default"] {
   --md-code-bg-color: #F8F4EA;
+  --md-code-bg-color--light: rgba(248, 244, 234, 0.85);
+  --md-code-bg-color--lighter: rgba(248, 244, 234, 0.54);
   --md-code-fg-color: #2B2418;
-  --md-code-hl-color: rgba(158, 126, 56, 0.18);
+  --md-code-hl-color: rgba(158, 126, 56, 0.22);
+  --md-code-hl-color--light: rgba(158, 126, 56, 0.12);
   --md-code-hl-keyword-color: #7A5F24;
   --md-code-hl-function-color: #000000;
   --md-code-hl-name-color: #2B2418;
   --md-code-hl-string-color: #6B5A2E;
   --md-code-hl-number-color: #7A5F24;
   --md-code-hl-constant-color: #7A5F24;
+  --md-code-hl-special-color: #7A5F24;
   --md-code-hl-operator-color: #7A5F24;
   --md-code-hl-punctuation-color: #5C5346;
   --md-code-hl-comment-color: #8A8070;
   --md-code-hl-generic-color: #8A8070;
   --md-code-hl-variable-color: #2B2418;
+  --md-typeset-mark-color: rgba(158, 126, 56, 0.28);
+  --md-typeset-kbd-color: #F8F4EA;
+  --md-typeset-kbd-accent-color: #FFFDF7;
+  --md-typeset-kbd-border-color: rgba(158, 126, 56, 0.45);
 }
 [data-md-color-scheme="slate"] {
   --md-code-bg-color: #17140E;
+  --md-code-bg-color--light: rgba(23, 20, 14, 0.88);
+  --md-code-bg-color--lighter: rgba(23, 20, 14, 0.54);
   --md-code-fg-color: #EDE4CC;
-  --md-code-hl-color: rgba(206, 174, 95, 0.2);
+  --md-code-hl-color: rgba(206, 174, 95, 0.24);
+  --md-code-hl-color--light: rgba(206, 174, 95, 0.14);
   --md-code-hl-keyword-color: #DFC37B;
   --md-code-hl-function-color: #FFFFFF;
   --md-code-hl-name-color: #EDE4CC;
   --md-code-hl-string-color: #CEAE5F;
   --md-code-hl-number-color: #DFC37B;
   --md-code-hl-constant-color: #DFC37B;
+  --md-code-hl-special-color: #DFC37B;
   --md-code-hl-operator-color: #CEAE5F;
   --md-code-hl-punctuation-color: #B8AE98;
   --md-code-hl-comment-color: #9C927E;
   --md-code-hl-generic-color: #9C927E;
   --md-code-hl-variable-color: #EDE4CC;
+  --md-typeset-mark-color: rgba(206, 174, 95, 0.30);
+  --md-typeset-kbd-color: #1F1B13;
+  --md-typeset-kbd-accent-color: #2B2418;
+  --md-typeset-kbd-border-color: rgba(206, 174, 95, 0.45);
 }
-.md-typeset pre > code { border-left: 0.2rem solid var(--wfu-gold); }
-[data-md-color-scheme="slate"] .md-typeset pre > code { border-left-color: var(--wfu-gold-light); }
-.md-typeset :not(pre) > code { box-shadow: inset 0 0 0 0.05rem rgba(158, 126, 56, 0.25); }
+.md-typeset pre > code,
+.md-typeset .highlight pre > code {
+  background-color: var(--md-code-bg-color);
+  color: var(--md-code-fg-color);
+  border: 1px solid var(--mc-gold-line);
+  border-left: 0.25rem solid var(--wfu-gold);
+}
+[data-md-color-scheme="slate"] .md-typeset pre > code,
+[data-md-color-scheme="slate"] .md-typeset .highlight pre > code {
+  border-left-color: var(--wfu-gold-light);
+}
+.md-typeset :not(pre) > code,
+.md-typeset .admonition-title code,
+.md-typeset summary code {
+  background-color: var(--md-code-bg-color);
+  color: var(--md-code-fg-color);
+  box-shadow: inset 0 0 0 0.05rem rgba(158, 126, 56, 0.30);
+}
+[data-md-color-scheme="slate"] .md-typeset :not(pre) > code,
+[data-md-color-scheme="slate"] .md-typeset .admonition-title code,
+[data-md-color-scheme="slate"] .md-typeset summary code {
+  box-shadow: inset 0 0 0 0.05rem rgba(206, 174, 95, 0.35);
+}
+.md-typeset .md-clipboard {
+  color: rgba(158, 126, 56, 0.55);
+}
+.md-typeset :hover > .md-clipboard,
+.md-typeset .md-clipboard:focus,
+.md-typeset .md-clipboard:hover {
+  color: var(--md-accent-fg-color);
+}
 
 /* A jump to a section puts its heading at the top of the window (header.js hides the header
    for the jump), not below a gap left for the header */
