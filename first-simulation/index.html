@@ -1041,7 +1041,7 @@ It takes about 10 minutes. <a href="../install/">Install the add-in</a> first.</
 <ol>
 <li>Click <strong>Monte Carlo &gt; Run</strong>.</li>
 <li>Leave the number of trials at the default, or type 5,000. Leave the sampling method on
-   <em>Monte Carlo</em>. To get the same numbers every time, fill in a <strong>seed</strong>, for example 42.</li>
+   <em>Monte Carlo</em>. To get the same numbers every time, choose <em>Fixed seed</em> and enter a number, for example 42.</li>
 <li>Click <strong>Run</strong>. A progress window shows how far it has got. <strong>Stop</strong> (or <span class="keys"><kbd class="key-escape">Esc</kbd></span>) ends the run
    early and keeps the trials so far.</li>
 </ol>
@@ -1071,8 +1071,9 @@ operating margin matter most. The salvage value hardly matters at all:</p>
 <br />
 <figcaption>The sensitivity chart shows each assumption's rank correlation with NPV and its share of NPV's variance.</figcaption>
 </figure>
-<p>The report has a <strong>certainty threshold</strong> cell (0 by default). Change it, and the report shows the
-probability of the forecast falling below the new value.</p>
+<p>The report has an editable <strong>certainty threshold</strong> (0 by default) and a two-sided <strong>certainty range</strong>
+(<em>Lower bound</em> and <em>Upper bound</em>). Change any of them to see the probability of falling below a
+target or landing inside a range.</p>
 <h2 id="statistics-in-the-model-itself">Statistics in the model itself<a class="headerlink" href="#statistics-in-the-model-itself" title="Permanent link">&para;</a></h2>
 <p>Look at column F of the model sheet. Before the run it showed <code>#N/A</code>. Now it shows live results:</p>
 <table>

@@ -1198,9 +1198,10 @@ could do on average if you could pick the best option after seeing the uncertain
 <figcaption>Trend chart of a price path: the middle 50% (dark) and 90% (light) of trials each month, the median, and 15 simulated paths.</figcaption>
 </figure>
 <h3 id="scatter-charts">Scatter charts<a class="headerlink" href="#scatter-charts" title="Permanent link">&para;</a></h3>
-<p>Each <strong>scatter chart</strong> is one forecast against one input, one dot per trial. The red dots are the
-trials with the lowest 5% of the forecast: if they bunch in one corner, that input drives the
-losses. The grey dashed lines split the trials at 0, or at the means when the values do not cross 0.
+<p>Each <strong>scatter chart</strong> is one forecast against one input, one dot per trial. The red dots highlight the
+extreme 5% tail of the forecast — the lowest 5% by default (for profit or return models), or the
+<strong>highest 5%</strong> via <strong>Charts &gt; Scatter Chart (Highest 5%)</strong> (for cost, loss, or delay models). If the
+red dots bunch in one corner, that input drives the tail outcomes. The grey dashed lines split the trials at 0, or at the means when the values do not cross 0.
 Each corner gives the share of <em>all</em> trials in that quarter, e.g. "18% of trials have both assets
 negative".</p>
 <figure>
@@ -1278,7 +1279,7 @@ for two independent runs.</p>
 <tbody>
 <tr>
 <td><strong>Fit Distribution to Data…</strong></td>
-<td>fits up to 17 distributions (12 continuous, 5 discrete) to a column of data, ranks them (Anderson-Darling, Kolmogorov-Smirnov or AIC; see <a href="#fitting-options">Fitting options</a>), shows each one's <code>MC_</code> formula, a histogram with the best fits and a Q-Q plot of the best one (points on the line = a good fit, including in the tails), and can write the best formula into a cell</td>
+<td>fits up to 18 distributions (12 continuous, 6 discrete) to a column of data, ranks them (Anderson-Darling, Kolmogorov-Smirnov or AIC; see <a href="#fitting-options">Fitting options</a>), shows each one's <code>MC_</code> formula, a histogram with the best fits and a Q-Q plot of the best one (points on the line = a good fit, including in the tails), and can write the best formula into a cell</td>
 </tr>
 <tr>
 <td><strong>Batch Fit (several columns)…</strong></td>
@@ -1297,6 +1298,10 @@ for two independent runs.</p>
 <td>looks for common modelling problems (see <a href="../building-models/#check-the-model">Check the model</a>)</td>
 </tr>
 <tr>
+<td><strong>Watch Live (Demo Mode)…</strong></td>
+<td>steps through a short sequence of trials live on screen with a pause between draws, ideal for demonstrating how simulation works in class</td>
+</tr>
+<tr>
 <td><strong>Convert Crystal Ball Formulas…</strong></td>
 <td>turns <code>CB.</code> formulas into <code>MC_</code> formulas (see <a href="../crystal-ball/">Coming from Crystal Ball</a>)</td>
 </tr>
@@ -1308,7 +1313,8 @@ for two independent runs.</p>
 <li><strong>Rank by</strong>: <em>Automatic</em> ranks by Anderson-Darling, or by AIC when every value is a whole number;
   <em>Anderson-Darling</em> or <em>Kolmogorov-Smirnov</em> use that statistic for any data.</li>
 <li><strong>Distributions</strong>: <em>All</em>, <em>Continuous only</em> or <em>Discrete only</em>. For whole numbers of 0 or more, the
-  discrete candidates are Poisson, Geometric, Negative binomial, Binomial and Discrete uniform.</li>
+  discrete candidates are Poisson, Geometric, Negative binomial, Binomial, Discrete uniform and
+  Bernoulli (for 0/1 data).</li>
 <li><strong>Header row</strong> (Batch Fit only): <em>Automatic</em> treats the first row as names when it has text;
   <em>Yes</em> or <em>No</em> decide for it.</li>
 </ul>

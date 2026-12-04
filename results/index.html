@@ -1015,8 +1015,9 @@ formulas you can put anywhere in your workbook.</p>
 <li><strong>Statistics</strong>: trials, mean, median, standard deviation, variance, skewness, kurtosis,
   minimum, maximum, and the mean's standard error.</li>
 <li><strong>Percentiles</strong> from 1% to 99%.</li>
-<li><strong>A certainty threshold</strong> you can edit: type a value and the report shows the probability of the
-  forecast falling below it.</li>
+<li><strong>A certainty threshold and certainty range</strong> you can edit: type a threshold to see the
+  probability of falling below or above it, or type <em>Lower bound</em> and <em>Upper bound</em> to see the
+  two-sided probability <code>P(lower &lt;= X &lt;= upper)</code> via <code>=MC_ProbBetween(...)</code>.</li>
 <li><strong>A histogram</strong> of each forecast. Bars below the threshold are red, bars in the top 5% are green,
   and lines mark the mean, the threshold and the 5th percentile (the 5% value at risk). Type a new
   threshold and the colours and the line move with it.</li>

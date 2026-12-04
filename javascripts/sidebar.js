@@ -62,13 +62,18 @@
     if (!t) { running = false; return; }
     var d = t.want - t.box.scrollTop;
     if (Math.abs(d) < 0.5) { running = false; return; }
-    var k = 1 - Math.exp(-Math.min(now - last, 500) / 120);   // by time, not frames: ~1/4 s to settle
+    var dt = last > 0 ? Math.max(0, Math.min(now - last, 500)) : 16;
     last = now;
-    t.box.scrollTop += Math.abs(d) < 2 ? d : d * k;
+    var k = 1 - Math.exp(-dt / 120);   // by time, not frames: ~1/4 s to settle
+    var delta = Math.abs(d) < 2 ? d : d * k;
+    if (Math.abs(delta) < 1) delta = d > 0 ? Math.min(1, d) : Math.max(-1, d);   // avoid integer-scrollTop spin (#182)
+    var before = t.box.scrollTop;
+    t.box.scrollTop = before + delta;
+    if (t.box.scrollTop === before) { running = false; return; }
     requestAnimationFrame(step);
   }
   function follow() {
-    if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); }
+    if (!running) { running = true; last = 0; requestAnimationFrame(step); }
   }
   window.addEventListener("scroll", follow, { passive: true });
   function update() {

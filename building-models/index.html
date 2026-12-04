@@ -1178,8 +1178,8 @@ cell's formula: <code>=B18+NPV(B11,C18:G18)</code> becomes <code>=MC_Output(B18+
 shows the same value as before.</p>
 <p>A model can have as many forecasts as you like. Each gets its own section of the report.</p>
 <h2 id="correlated-assumptions">Correlated assumptions<a class="headerlink" href="#correlated-assumptions" title="Permanent link">&para;</a></h2>
-<p>Some inputs move together: revenue and costs, or the returns of two stocks. Put
-<code>=MC_Correlate(Assumptions, Correlations)</code> in any spare cell:</p>
+<p>Some inputs move together: revenue and costs, or the returns of two stocks. Select a spare cell and
+click <strong>Correlation</strong> (Define group), or type <code>=MC_Correlate(Assumptions, Correlations)</code> directly:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>=MC_Correlate(B5:B8, F5:I8)
 </code></pre></div>
 <p><code>B5:B8</code> are the assumption cells. <code>F5:I8</code> is a matrix of <strong>rank</strong> correlations, one row and column
@@ -1202,10 +1202,11 @@ row of a history table, so the columns move together as they did in the past.</p
 <p>A decision variable is an input you control, such as an order quantity or a price:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>=MC_Decision(100, 60, 160, 20)
 </code></pre></div>
-<p>The cell shows 100. <strong>Decision Table</strong> (Decide group) then runs a full simulation for each value
-from 60 to 160, in steps of 20, and shows which one gives the best forecast. With two decision
-variables, it tries every pair. The <code>MC_Demo_Newsvendor.xlsx</code> demo shows this. See
-<a href="../tools/#decision-table">Decision table</a>.</p>
+<p>The cell shows 100. <strong>Decision Table</strong> (Decide group) runs a full simulation for each value
+from 60 to 160, in steps of 20, and shows which one gives the best forecast (with two decision
+variables, it tries every pair). For continuous decisions, up to three variables, or optimization
+with requirements, use <strong>Optimize</strong> (Decide group). The <code>MC_Demo_Newsvendor.xlsx</code> demo shows this.
+See <a href="../tools/#decision-table">Decision table</a> and <a href="../tools/#optimize">Optimize</a>.</p>
 <h2 id="run-settings">Run settings<a class="headerlink" href="#run-settings" title="Permanent link">&para;</a></h2>
 <p><strong>Run</strong> asks for:</p>
 <ul>
@@ -1214,8 +1215,8 @@ variables, it tries every pair. The <code>MC_Demo_Newsvendor.xlsx</code> demo sh
   each assumption's draws evenly over its range. Means settle with fewer trials; percentiles
   improve only a little.</li>
 <li><strong>Stop at precision</strong> (optional): stop early once every forecast's mean is known to within ±x%.</li>
-<li><strong>Seed</strong>: fill it in to get the same results every time, which is handy for assignments and
-  grading. Leave it blank for a different run each time.</li>
+<li><strong>Seed</strong>: choose <em>Fixed seed</em> and enter a number to get the same results every time, which is
+  handy for assignments and grading, or choose <em>Different random numbers every run</em>.</li>
 </ul>
 <p>The settings are saved with the workbook. <strong>Run Settings</strong> changes them without starting a run.</p>
 <h2 id="check-the-model">Check the model<a class="headerlink" href="#check-the-model" title="Permanent link">&para;</a></h2>

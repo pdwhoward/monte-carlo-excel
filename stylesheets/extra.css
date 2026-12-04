@@ -258,18 +258,20 @@
   background: color-mix(in srgb, var(--md-accent-fg-color) 12%, transparent);
 }
 
-/* Header: the GitHub link centred in the bar; the search box light grey so it stands out */
+/* Header: light-grey search box on desktop; centre the GitHub link only once the bar is wide enough */
 @media screen and (min-width: 60em) {
-  .md-header__inner { position: relative; }
-  .md-header__source {
-    position: absolute; left: 50%; transform: translateX(-50%);
-    margin: 0; width: 12rem; max-width: none;
-  }
   .md-search__form { background-color: #ECECEC; border-radius: 0.2rem; }
   .md-search__form:hover { background-color: #F5F5F5; }
   .md-search__input { color: #202020; }
   .md-search__input::placeholder, .md-search__input + .md-search__icon { color: #555555; }
   [data-md-toggle="search"]:checked ~ .md-header .md-search__form { background-color: #FFFFFF; }
+}
+@media screen and (min-width: 76.25em) {
+  .md-header__inner { position: relative; }
+  .md-header__source {
+    position: absolute; left: 50%; transform: translateX(-50%);
+    margin: 0; width: 12rem; max-width: none;
+  }
 }
 
 /* The sidebar button (sidebar.js): only where the sidebar is a column, not a drawer */
