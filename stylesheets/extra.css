@@ -331,14 +331,11 @@
   width: auto;
 }
 
-/* Header order, left to right: logo and title, GitHub, search, dark-mode toggle (far right) */
+/* Header order, left to right: logo and title, GitHub (centered on desktop), search, dark-mode toggle (far right) */
 .md-header__source { order: 1; margin-left: auto; }
 .md-header__button[for="__search"], .md-search { order: 2; }
 .md-header__option { order: 3; }
 .md-header__title { flex-grow: 1; }
-@media screen and (min-width: 60em) {
-  .md-header__source { margin-left: 0; margin-right: 0.8rem; }
-}
 
 /* Keep the left navigation on screen down to tablet width (the theme turns it into a drawer
    below 76.25em): a sticky column, not a slide-out panel */
@@ -392,19 +389,45 @@
   background: color-mix(in srgb, var(--md-accent-fg-color) 12%, transparent);
 }
 
-/* Header: light-grey search box on desktop; centre the GitHub link only once the bar is wide enough */
+/* Header: light-grey search box on desktop; center the GitHub link across all desktop widths */
 @media screen and (min-width: 60em) {
   .md-search__form { background-color: #ECECEC; border-radius: 0.2rem; }
   .md-search__form:hover { background-color: #F5F5F5; }
   .md-search__input { color: #202020; }
   .md-search__input::placeholder, .md-search__input + .md-search__icon { color: #555555; }
   [data-md-toggle="search"]:checked ~ .md-header .md-search__form { background-color: #FFFFFF; }
-}
-@media screen and (min-width: 76.25em) {
+
   .md-header__inner { position: relative; }
-  .md-header__source {
-    position: absolute; left: 50%; transform: translateX(-50%);
-    margin: 0; width: 12rem; max-width: none;
+  [dir] .md-header__inner .md-header__source {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    width: auto;
+    max-width: none;
+  }
+  .md-header__inner .md-source {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0 0.4rem;
+  }
+  .md-header__inner .md-source__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    height: 2.4rem;
+    flex-shrink: 0;
+  }
+  [dir] .md-header__inner .md-source__icon svg {
+    margin: 0;
+  }
+  [dir] .md-header__inner .md-source__repository {
+    margin: 0;
+    padding: 0;
+    max-width: none;
   }
 }
 
