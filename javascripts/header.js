@@ -13,9 +13,24 @@
     h.hidden = hide;
     document.body.classList.toggle("mc-header-hidden", hide);
   }
+  // A jump to a section (a sidebar or other link to #section, or opening / refreshing such a link)
+  // puts the heading at the very top, so the header gets out of the way for the jump
+  var jumping = false, jumpTimer = null;
+  function jump() {
+    jumping = true;
+    clearTimeout(jumpTimer);
+    jumpTimer = setTimeout(function () { jumping = false; last = window.scrollY; }, 700);
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest("a[href*='#']") : null;
+    if (a && a.hash && a.hostname === location.hostname) jump();
+  }, true);
+  window.addEventListener("hashchange", jump);
+  if (location.hash) jump();
   function update() {
     var h = header(), y = window.scrollY;
     if (!h) return;
+    if (jumping && y >= START && !busy()) { show(h, true); last = y; return; }
     if (y < START || busy()) { show(h, false); last = y; return; }
     if (y - last > STEP) { show(h, true); last = y; }
     else if (last - y > STEP) { show(h, false); last = y; }

@@ -347,3 +347,7 @@
 .md-typeset pre > code { border-left: 0.2rem solid var(--wfu-gold); }
 [data-md-color-scheme="slate"] .md-typeset pre > code { border-left-color: var(--wfu-gold-light); }
 .md-typeset :not(pre) > code { box-shadow: inset 0 0 0 0.05rem rgba(158, 126, 56, 0.25); }
+
+/* A jump to a section puts its heading at the top of the window (header.js hides the header
+   for the jump), not below a gap left for the header */
+.md-typeset :target { --md-scroll-margin: 0.8rem; }
