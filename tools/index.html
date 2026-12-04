@@ -716,6 +716,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#tradeoff-frontier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tradeoff frontier
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#running-the-tools-from-vba" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1351,54 +1362,83 @@ the statistics, and every sample's statistics. The standard error of the mean sh
 </code></pre></div>
 <h2 id="optimize">Optimize<a class="headerlink" href="#optimize" title="Permanent link">&para;</a></h2>
 <p>The Decision Table tries every value of one or two decisions. <strong>Optimize</strong> (Decide group) searches for the
-best values of up to three, which suits continuous decisions such as portfolio weights. Choose:</p>
+best values of <strong>up to 8 decision variables</strong>, which suits continuous or multi-decision problems such as
+staffing, capacity, pricing, inventory, or resource allocation. Choose:</p>
 <ul>
-<li>the <strong>forecast</strong> and <strong>statistic</strong> to optimize, and whether to maximize or minimize it. The
-  statistics are <code>Mean</code>, <code>Median</code>, <code>SD</code>, a percentile such as <code>P5</code> or <code>P95</code>, <code>CVaR 5</code> (the mean of the
-  worst 5%), <code>P(&lt;0)</code> (the share of trials below 0) and <code>P(&gt;100)</code>;</li>
-<li>the <strong>decision variables</strong> (<code>MC_Decision</code> cells), 1 to 3. Their lower and upper limits bound the
+<li>the <strong>forecast</strong> and <strong>statistic</strong> to optimize, and whether to maximize or minimize it. Supported
+  statistics include <code>Mean</code>, <code>Median</code>, <code>SD</code>, percentiles (<code>P5</code>, <code>P95</code>), <code>CVaR 5</code> (mean of the worst 5%
+  tail — lower tail when maximizing, upper tail when minimizing), strict or inclusive probabilities
+  (<code>P(&lt;0)</code>, <code>P(&lt;=0)</code>, <code>P(&gt;100)</code>, <code>P(&gt;=100)</code>), coefficient of variation (<code>CV</code>), interquartile range
+  (<code>IQR</code>), expected shortfall (<code>ExpectedLoss 0</code>), and <code>Mean/SD</code>;</li>
+<li>the <strong>decision variables</strong> (<code>MC_Decision</code> cells), 1 to 8. Their lower and upper limits bound the
   search, and a step such as 1 or 0.05 keeps it to multiples of the step;</li>
-<li>optional <strong>requirements</strong>, separated by <code>;</code>:<ul>
+<li>optional <strong>requirements</strong> (use the guided <strong>Add</strong> / <strong>Cell…</strong> builder or type them separated by <code>;</code>):<ul>
 <li><code>SD &lt;= 15</code>: a statistic of the same forecast;</li>
-<li><code>P(&lt;0) of NPV &lt;= 0.05</code> or <code>P5 of Cash &gt;= 0</code>: a statistic of another forecast;</li>
-<li><code>Model!B9 &lt;= 1</code>: a worksheet cell, checked at base values before simulating, which is
-  quick. Write the sheet name, so the cell is not read as a statistic (<code>P5</code> is both).</li>
+<li><code>P(&lt;=0) of Profit &lt;= 5%</code> or <code>P5 of Cash &gt;= 0</code>: a statistic of another forecast;</li>
+<li><code>Model!B9 &lt;= 100</code>: a worksheet cell, checked at base values before simulating, which is quick
+  and does not consume the simulation candidate budget. Write the sheet name (or click <strong>Cell…</strong>)
+  so the cell is not read as a statistic (<code>P5</code> is both).</li>
 </ul>
 </li>
 </ul>
+<p>Your last Optimize settings are saved with the workbook automatically.</p>
 <p><strong>How it searches.</strong> Every candidate is simulated with the same random numbers, so two candidates
 differ because of the decisions, not luck. When every decision has a step and there are few enough
-combinations, it tries them all. Otherwise it tries the model's current values, the centre and
-corners of the box and a spread of other points. It then moves one decision at a time from the best
-three, halving the moves until nothing improves. A candidate that meets every requirement beats one
-that does not. Between two that both fail, the one that misses by less wins.</p>
-<p><strong>Confirmation.</strong> The best result of any search is a little lucky. So the best three candidates are
-run again with more trials (2,000 by default) and new random numbers, and the best of those is the
-answer.</p>
+combinations, it tries them all. Otherwise it starts from the model's current values, the centre,
+corners (or extremes for 4–8 variables) and a Latin hypercube spread, then runs fair-budget
+multi-start pattern search (coordinate moves, Hooke-Jeeves extrapolation, and pairwise diagonal
+moves along coupled constraints) followed by Nelder-Mead simplex refinement for multi-variable
+problems. A candidate that meets every requirement beats one that does not. Between two that both
+fail, the one that misses by less wins.</p>
+<p><strong>Confirmation.</strong> The best result of any search is a little lucky. So the best three distinct
+candidates are run again with more trials (2,000 by default) and a fresh seed (<code>seed + 1</code>), and the
+best of those is the answer.</p>
 <p>The sheet <code>MC_Optimize</code> has:</p>
 <ul>
-<li>the best decision values, the confirmed statistic, and whether each requirement is met;</li>
-<li>the confirmed candidates;</li>
-<li>every candidate tried, with a chart of the best value found so far.</li>
+<li>the best decision values, the confirmed statistic (with a ±95% confidence interval for Mean and
+  probabilities), and whether each requirement is met;</li>
+<li>a <strong>near-optimal band</strong> showing all feasible candidates within 1% of the best, plus a
+  <strong>confirmation check</strong> noting whether Rank #1 changed (selection bias) or whether the top two
+  confirmed candidates fall within Monte Carlo noise;</li>
+<li>the confirmed candidates table and every candidate tried;</li>
+<li>a convergence chart (<em>best feasible value so far</em>) and, for 1- or 2-variable models, a <strong>response
+  curve / decision-space scatter</strong> showing feasible vs. infeasible candidates and the optimum.</li>
 </ul>
-<p>Tick <strong>Put the best values into the decision cells</strong> to write them into the <code>MC_Decision</code> formulas.
-Otherwise the model is not changed.</p>
+<p>Tick <strong>Put the best values into the decision cells</strong> to write them into the <code>MC_Decision</code> formulas,
+and optionally <strong>and run full simulation + report</strong> to build <code>MC_Report</code> at the optimal solution
+right away.</p>
 <div class="admonition tip">
-<p class="admonition-title">A budget that must add up</p>
-<p>For weights that must sum to 1, make the last weight a formula, e.g. <code>=1-B1-B2</code>, and require it
-to be at least 0 (<code>Model!B3 &gt;= 0</code>). An <code>=</code> requirement on a continuous decision is rarely met
-exactly.</p>
+<p class="admonition-title">A budget or allocation that must add up</p>
+<p>For values that must sum to a fixed total (such as weights summing to 1 or hours summing to 40),
+make the last variable a formula, e.g. <code>=40-B1-B2</code>, and require it to be at least 0
+(<code>Model!B3 &gt;= 0</code>). An <code>=</code> requirement on a continuous decision is rarely hit exactly.</p>
 </div>
 <p>From VBA: <code>MC_Optimize Forecast, Statistic, Goal, Decisions, Requirements, Trials, ConfirmTrials,
-MaxEvals, Seed, Apply, Quiet</code>, for example</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">Application</span><span class="p">.</span><span class="n">Run</span><span class="w"> </span><span class="s2">&quot;MonteCarlo.xlam!MC_Optimize&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Return&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Mean&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;max&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">_</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="s2">&quot;SD &lt;= 0.12; Model!B3 &gt;= 0&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">1000</span><span class="p">,</span><span class="w"> </span><span class="mi">4000</span><span class="p">,</span><span class="w"> </span><span class="mi">120</span><span class="p">,</span><span class="w"> </span><span class="mi">42</span><span class="p">,</span><span class="w"> </span><span class="no">True</span><span class="p">,</span><span class="w"> </span><span class="no">True</span>
+MaxEvals, Seed, Apply, Quiet, RunReport</code>, for example</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">Application</span><span class="p">.</span><span class="n">Run</span><span class="w"> </span><span class="s2">&quot;MonteCarlo.xlam!MC_Optimize&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Profit&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Mean&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;max&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">_</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="s2">&quot;P(&lt;=0) &lt;= 5%; Model!B3 &gt;= 0&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">500</span><span class="p">,</span><span class="w"> </span><span class="mi">2000</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="mi">42</span><span class="p">,</span><span class="w"> </span><span class="no">True</span><span class="p">,</span><span class="w"> </span><span class="no">True</span><span class="p">,</span><span class="w"> </span><span class="no">True</span>
+</code></pre></div>
+<h2 id="tradeoff-frontier">Tradeoff frontier<a class="headerlink" href="#tradeoff-frontier" title="Permanent link">&para;</a></h2>
+<p><strong>Tradeoff Frontier</strong> (Decide group) sweeps one constraint's limit across a range (for example,
+<code>Budget &lt;= 80</code> to <code>160</code> in 5 steps, or <code>P(Stockout) &lt;= 1%</code> to <code>15%</code>), runs confirmed optimization at
+each limit using common random numbers, and builds the sheet <code>MC_Tradeoff</code>:</p>
+<ul>
+<li>optimal decisions, confirmed objective (±95% CI), feasibility, and actual constraint value at each
+  step;</li>
+<li>the <strong>marginal (shadow) value</strong> between adjacent feasible steps (<code>delta objective / delta limit</code>),
+  showing what relaxing the constraint by one unit is worth;</li>
+<li>a <strong>tradeoff frontier chart</strong> plotting the confirmed optimal objective against the constraint limit.</li>
+</ul>
+<p>From VBA: <code>MC_Tradeoff Forecast, Statistic, Goal, Decisions, SweepLHS, SweepOp, SweepLow, SweepHigh,
+Steps, OtherReqs, Trials, ConfirmTrials, MaxEvals, Seed, Quiet</code>, for example</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">Application</span><span class="p">.</span><span class="n">Run</span><span class="w"> </span><span class="s2">&quot;MonteCarlo.xlam!MC_Tradeoff&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Profit&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Mean&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;max&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">_</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="s2">&quot;SD&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;&lt;=&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span><span class="w"> </span><span class="mi">60</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">300</span><span class="p">,</span><span class="w"> </span><span class="mi">1000</span><span class="p">,</span><span class="w"> </span><span class="mi">60</span><span class="p">,</span><span class="w"> </span><span class="mi">42</span><span class="p">,</span><span class="w"> </span><span class="no">True</span>
 </code></pre></div>
 <h2 id="running-the-tools-from-vba">Running the tools from VBA<a class="headerlink" href="#running-the-tools-from-vba" title="Permanent link">&para;</a></h2>
 <p>Every tool can also be run from a macro, with its settings as arguments and no dialogs:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">Application</span><span class="p">.</span><span class="n">Run</span><span class="w"> </span><span class="s2">&quot;MonteCarlo.xlam!MC_Run&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">5000</span><span class="p">,</span><span class="w"> </span><span class="mi">42</span><span class="w">             </span><span class="c1">&#39; 5,000 trials, seed 42</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">Application</span><span class="p">.</span><span class="n">Run</span><span class="w"> </span><span class="s2">&quot;MonteCarlo.xlam!MC_Tornado&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;NPV&quot;</span><span class="p">,</span><span class="w"> </span><span class="mf">0.1</span><span class="p">,</span><span class="w"> </span><span class="mf">0.9</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">Application</span><span class="p">.</span><span class="n">Run</span><span class="w"> </span><span class="s2">&quot;MonteCarlo.xlam!MC_DecisionTable&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;1,2&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Profit&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">1000</span><span class="p">,</span><span class="w"> </span><span class="mi">42</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">Application</span><span class="p">.</span><span class="n">Run</span><span class="w"> </span><span class="s2">&quot;MonteCarlo.xlam!MC_Run&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">5000</span><span class="p">,</span><span class="w"> </span><span class="mi">42</span><span class="w">             </span><span class="c1">&#39; 5,000 trials, seed 42</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">Application</span><span class="p">.</span><span class="n">Run</span><span class="w"> </span><span class="s2">&quot;MonteCarlo.xlam!MC_Tornado&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;NPV&quot;</span><span class="p">,</span><span class="w"> </span><span class="mf">0.1</span><span class="p">,</span><span class="w"> </span><span class="mf">0.9</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">Application</span><span class="p">.</span><span class="n">Run</span><span class="w"> </span><span class="s2">&quot;MonteCarlo.xlam!MC_DecisionTable&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;1,2&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Profit&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">1000</span><span class="p">,</span><span class="w"> </span><span class="mi">42</span>
 </code></pre></div>
 
 
