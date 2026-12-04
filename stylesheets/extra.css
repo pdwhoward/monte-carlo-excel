@@ -321,6 +321,88 @@
   .mc-nav-collapsed .md-sidebar--primary { display: none; }
 }
 
+/* Unified Home button: logo icon + site title act as one seamless button (header.js) */
+[dir="ltr"] .md-header__title {
+  margin-left: 0.4rem;
+}
+.md-header__topic {
+  height: 100%;
+  align-items: center;
+}
+.md-header__topic > .mc-home-link {
+  display: inline-flex;
+  align-items: center;
+  height: 2.0rem;
+  max-width: 100%;
+  padding: 0 0.45rem;
+  border-radius: 6px;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.md-header__topic > .mc-home-link .md-ellipsis {
+  min-width: 0;
+}
+.md-header__topic > .mc-home-link:hover,
+.md-header__topic > .mc-home-link:focus-visible {
+  background-color: #262012;
+  color: #F5E6BE;
+}
+.md-header__topic > .mc-home-link:active {
+  background-color: #362D18;
+  color: #F5E6BE;
+}
+.md-header__topic > .mc-home-link:focus-visible {
+  outline: 2px solid var(--wfu-gold-light);
+  outline-offset: 2px;
+}
+@media screen and (min-width: 60em) {
+  .md-header__inner .md-header__button.md-logo {
+    display: inline-flex;
+    align-items: center;
+    height: 2.0rem;
+    margin: 0.2rem 0 0.2rem 0.15rem;
+    padding: 0 0.25rem 0 0.45rem;
+    border-radius: 6px 0 0 6px;
+    transition: background-color 0.15s ease;
+  }
+  .md-header__inner .md-header__button.md-logo:hover {
+    opacity: 1;
+  }
+  [dir="ltr"] .md-header__title {
+    margin-left: -1px;
+  }
+  .md-header__topic > .mc-home-link {
+    padding: 0 0.55rem 0 calc(0.3rem + 1px);
+    border-radius: 0 6px 6px 0;
+  }
+  /* Hovering, pressing, or focusing either half lights up both icon and title together */
+  .md-header__inner:has(.md-logo:hover, .mc-home-link:hover) .md-logo,
+  .md-header__inner:has(.md-logo:hover, .mc-home-link:hover) .mc-home-link {
+    background-color: #262012;
+    color: #F5E6BE;
+  }
+  .md-header__inner:has(.md-logo:active, .mc-home-link:active) .md-logo,
+  .md-header__inner:has(.md-logo:active, .mc-home-link:active) .mc-home-link {
+    background-color: #362D18;
+    color: #F5E6BE;
+  }
+  .md-header__inner:has(.mc-home-link:focus-visible) .md-logo,
+  .md-header__inner:has(.mc-home-link:focus-visible) .mc-home-link {
+    background-color: #262012;
+    color: #F5E6BE;
+    box-shadow: 0 0 0 2px var(--wfu-gold-light);
+    outline: none;
+  }
+  .md-header__inner:has(.mc-home-link:focus-visible) .md-logo {
+    clip-path: inset(-4px 0 -4px -4px);
+  }
+  .md-header__inner:has(.mc-home-link:focus-visible) .mc-home-link {
+    clip-path: inset(-4px -4px -4px 0);
+  }
+}
+
 /* When the header slides away (header.js), the sidebar slides up into its space, but only
    after the header has gone (the delay), so the header never covers it; when the header comes
    back, the sidebar moves down at once, ahead of it */

@@ -44,3 +44,40 @@
     });
   }
 })();
+
+// Make the header logo icon and site title act as one Home button: wrap the title text in a link
+// synced with the theme's logo href across initial load and instant-navigation transitions.
+(function () {
+  function setup() {
+    var logo = document.querySelector(".md-header__button.md-logo");
+    var title = document.querySelector(".md-header__title");
+    if (!logo || !title) return;
+    var href = logo.getAttribute("href") || ".";
+    var label = logo.getAttribute("title") || logo.getAttribute("aria-label") || "Home";
+
+    // Single keyboard Tab stop for the unified Home button (the title link stays visible at all
+    // viewport widths, whereas the theme hides the logo icon on narrow screens).
+    logo.setAttribute("tabindex", "-1");
+    logo.setAttribute("aria-hidden", "true");
+
+    var topics = title.querySelectorAll(".md-header__topic");
+    for (var i = 0; i < topics.length; i++) {
+      var topic = topics[i];
+      var link = topic.querySelector("a.mc-home-link");
+      if (!link) {
+        var span = topic.querySelector(".md-ellipsis");
+        if (!span) continue;
+        link = document.createElement("a");
+        link.className = "mc-home-link";
+        span.parentNode.insertBefore(link, span);
+        link.appendChild(span);
+      }
+      link.setAttribute("href", href);
+      link.setAttribute("title", label);
+      link.setAttribute("aria-label", label);
+      if (i > 0) link.setAttribute("tabindex", "-1");
+    }
+  }
+  if (typeof document$ !== "undefined" && document$.subscribe) document$.subscribe(setup);
+  else document.addEventListener("DOMContentLoaded", setup);
+})();
