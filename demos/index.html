@@ -1059,31 +1059,31 @@ class of business model and pairs naturally with specific tools on the <strong>M
 <tr>
 <td><strong><a href="#real-option-valuation">Real Option Valuation</a></strong><br><code style="white-space:nowrap">MC_Demo_RealOption.xlsx</code></td>
 <td>2-year capital budgeting with Year-2 expansion (+40%) and abandonment floor</td>
-<td><code>MC.Triangular</code>, <code>MC.Uniform</code>, <code>MC.GBM</code>, <code>MC.Output</code></td>
+<td><code>MC.Triangular</code>, <code>MC.Uniform</code>, <code>MC.Normal</code>, <code>MC.Output</code></td>
 <td>Run Simulation, Trend Chart, Change in Mean, Compare Runs</td>
 </tr>
 <tr>
 <td><strong><a href="#capital-budgeting-npv">Capital Budgeting NPV</a></strong><br><code style="white-space:nowrap">MC_Demo_NPV.xlsx</code></td>
-<td>5-year capital budgeting NPV &amp; IRR with correlated revenue and margin</td>
-<td><code>MC.Normal</code>, <code>MC.Triangular</code>, <code>MC.PERT</code>, <code>MC.Uniform</code>, <code>MC.Correlate</code>, <code>MC.Output</code></td>
+<td>5-year capital budgeting NPV &amp; IRR with five uncertain inputs</td>
+<td><code>MC.Triangular</code>, <code>MC.Normal</code>, <code>MC.Uniform</code>, <code>MC.PERT</code>, <code>MC.Output</code></td>
 <td>Tornado / Spider, Run Simulation, Bootstrap, Scenarios</td>
 </tr>
 <tr>
 <td><strong><a href="#newsvendor-pricing-and-inventory">Newsvendor Pricing &amp; Inventory</a></strong><br><code style="white-space:nowrap">MC_Demo_Newsvendor.xlsx</code></td>
 <td>Joint order-quantity and price optimization under uncertain demand</td>
-<td><code>MC.Normal</code>, <code>MC.Decision</code>, <code>MC.Output</code></td>
+<td><code>MC.Decision</code>, <code>MC.Normal</code>, <code>MC.Uniform</code>, <code>MC.Triangular</code>, <code>MC.Output</code></td>
 <td>Decision Table, Optimize, Tradeoff Frontier</td>
 </tr>
 <tr>
 <td><strong><a href="#multi-asset-portfolio">Multi-Asset Portfolio</a></strong><br><code style="white-space:nowrap">MC_Demo_Portfolio.xlsx</code></td>
-<td>Multi-asset allocation with correlated returns and a budget constraint</td>
-<td><code>MC.Normal</code>, <code>MC.Correlate</code>, <code>MC.Decision</code>, <code>MC.Output</code></td>
-<td>Correlation Heatmap, Optimize, Tradeoff Frontier</td>
+<td>Four-asset portfolio with rank-correlated returns and downside risk metrics</td>
+<td><code>MC.Normal</code>, <code>MC.Correlate</code>, <code>MC.Output</code>, <code>MC.SemiStdDev</code>, <code>MC.Correlation</code></td>
+<td>Correlation Heatmap, Overlay, Scatter Matrix, Compare Runs</td>
 </tr>
 <tr>
 <td><strong><a href="#multi-period-price-path">Multi-Period Price Path</a></strong><br><code style="white-space:nowrap">MC_Demo_PricePath.xlsx</code></td>
 <td>12-month stock-price trajectory (geometric Brownian motion)</td>
-<td><code>MC.GBM</code>, <code>MC.Output</code></td>
+<td><code>MC.Normal</code>, <code>MC.Output</code></td>
 <td>Trend (Fan) Chart, Forest Chart, Ridgeline Chart, Convergence</td>
 </tr>
 </tbody>
@@ -1092,13 +1092,14 @@ class of business model and pairs naturally with specific tools on the <strong>M
 <h2 id="real-option-valuation">Real Option Valuation<a class="headerlink" href="#real-option-valuation" title="Permanent link">&para;</a></h2>
 <p><strong>File:</strong> <code>MC_Demo_RealOption.xlsx</code></p>
 <p>Models a 2-year capital budgeting project whose underlying project value evolves month by month
-over 24 months via geometric Brownian motion (<code>MC.GBM</code>), with uncertain growth, volatility, initial
-investment, Year-2 expansion cost, and discount rate. At Year 2, management observes the realized
-project value and chooses the best of three options: <strong>abandon</strong> for a $800,000 salvage floor,
-<strong>continue</strong> as-is, or <strong>expand</strong> capacity by 40% for an extra investment.</p>
+over 24 months via geometric Brownian motion (on the <code>Value Path</code> sheet), with uncertain growth,
+volatility, initial investment, Year-2 expansion cost, and discount rate. At Year 2, management
+observes the realized project value and chooses the best of three options: <strong>abandon</strong> for an
+$800,000 salvage floor, <strong>continue</strong> as-is, or <strong>expand</strong> capacity by 40% for an extra investment.</p>
 <ul>
-<li><strong>Key formulas:</strong> <code>MC.Triangular</code>, <code>MC.Uniform</code>, <code>MC.GBM</code> (24-month path), and two tracked
-  forecasts: <strong>NPV</strong> (with real options) and <strong>Static NPV</strong> (no flexibility).</li>
+<li><strong>Key formulas:</strong> <code>MC.Triangular</code>, <code>MC.Uniform</code>, <code>MC.Normal</code> (24-month path shocks inside
+  <code>MC.Output</code>), two tracked forecasts — <strong>NPV</strong> (with real options) and <strong>Static NPV</strong> (no
+  flexibility) — plus live <code>MC.Mean</code>, <code>MC.ProbBelow</code>, and <code>MC.Percentile</code> cells.</li>
 <li><strong>What it shows (2,000 trials, seed 42):</strong> Real-option flexibility lifts expected NPV from roughly
   $18,700 (Static NPV) to <strong>$84,800</strong> — an option value of about <strong>$66,100</strong> — while truncating
   the left tail via the abandonment floor.</li>
@@ -1108,12 +1109,13 @@ project value and chooses the best of three options: <strong>abandon</strong> fo
 </ul>
 <h2 id="capital-budgeting-npv">Capital Budgeting NPV<a class="headerlink" href="#capital-budgeting-npv" title="Permanent link">&para;</a></h2>
 <p><strong>File:</strong> <code>MC_Demo_NPV.xlsx</code></p>
-<p>A 5-year project cash-flow model with uncertain Year-1 revenue (<code>MC.Normal</code>), annual growth
-(<code>MC.Triangular</code>), operating margin (<code>MC.PERT</code>), initial investment (<code>MC.Triangular</code>), and salvage
-value (<code>MC.Uniform</code>), with positive rank correlation between revenue and margin (<code>MC.Correlate</code>).</p>
+<p>A 5-year project cash-flow model with uncertain initial investment (<code>MC.Triangular</code>), Year-1
+revenue (<code>MC.Normal</code>), annual revenue growth (<code>MC.Triangular</code>), operating margin (<code>MC.Uniform</code>),
+and Year-5 salvage value (<code>MC.PERT</code>).</p>
 <ul>
-<li><strong>Key formulas:</strong> <code>MC.Normal</code>, <code>MC.Triangular</code>, <code>MC.PERT</code>, <code>MC.Uniform</code>, <code>MC.Correlate</code>,
-  <code>MC.Output</code>, plus live summary formulas (<code>MC.Mean</code>, <code>MC.Percentile</code>, <code>MC.ProbBelow</code>).</li>
+<li><strong>Key formulas:</strong> <code>MC.Triangular</code>, <code>MC.Normal</code>, <code>MC.Uniform</code>, <code>MC.PERT</code>, <code>MC.Output</code> (<strong>NPV</strong>
+  and <strong>IRR</strong>), plus live summary formulas (<code>MC.Trials</code>, <code>MC.Mean</code>, <code>MC.StdDev</code>, <code>MC.ProbBelow</code>,
+  <code>MC.ProbAbove</code>, <code>MC.Percentile</code>).</li>
 <li><strong>What it shows:</strong> The base-case spreadsheet gives one point estimate of NPV, while simulation
   reveals the full upside/downside distribution, probability of a negative NPV, and which inputs
   explain the most variance.</li>
@@ -1124,11 +1126,13 @@ value (<code>MC.Uniform</code>), with positive rank correlation between revenue 
 <h2 id="newsvendor-pricing-and-inventory">Newsvendor Pricing and Inventory<a class="headerlink" href="#newsvendor-pricing-and-inventory" title="Permanent link">&para;</a></h2>
 <p><strong>File:</strong> <code>MC_Demo_Newsvendor.xlsx</code></p>
 <p>A classic operations model where you choose an <strong>order quantity</strong> and a <strong>selling price</strong>
-(<code>MC.Decision</code> cells) before observing random demand (<code>MC.Normal</code> truncated at 0). Ordering too
-little leaves margin on the table; ordering too much creates unsold inventory loss.</p>
+(<code>MC.Decision</code> cells) before observing random demand (<code>MC.Normal</code> truncated at 0), salvage value
+(<code>MC.Uniform</code>), and fixed cost (<code>MC.Triangular</code>). Ordering too little leaves margin on the table;
+ordering too much creates unsold inventory loss.</p>
 <ul>
-<li><strong>Key formulas:</strong> <code>MC.Normal(mean, sd, 0)</code> (demand truncated below at 0), <code>MC.Decision</code> (order
-  quantity and price), and <code>MC.Output</code> (Profit).</li>
+<li><strong>Key formulas:</strong> <code>MC.Decision</code> (order quantity and price), <code>MC.Normal(mean, sd, 0)</code> (demand
+  truncated below at 0), <code>MC.Uniform</code>, <code>MC.Triangular</code>, and <code>MC.Output</code> (<strong>Profit</strong> and
+  <strong>Stockout</strong>).</li>
 <li><strong>What it shows:</strong> How optimal decisions shift when you move from maximizing expected profit to
   controlling downside risk (such as limiting <code>SD</code> or <code>P(&lt;0)</code>).</li>
 <li><strong>Try this:</strong> Follow the <a href="../tools/#worked-example-optimize-and-tradeoff-frontier">4-step Optimize &amp; Tradeoff Frontier walkthrough</a>
@@ -1137,23 +1141,26 @@ little leaves margin on the table; ordering too much creates unsold inventory lo
 </ul>
 <h2 id="multi-asset-portfolio">Multi-Asset Portfolio<a class="headerlink" href="#multi-asset-portfolio" title="Permanent link">&para;</a></h2>
 <p><strong>File:</strong> <code>MC_Demo_Portfolio.xlsx</code></p>
-<p>Allocates a portfolio across correlated assets using <code>MC.Correlate</code> and <code>MC.Decision</code> weights with
-a budget constraint (<code>Cash = 1 - sum of risky weights &gt;= 0</code>).</p>
+<p>Models a four-asset portfolio (US stocks, International stocks, Bonds, and Real estate) with
+normally distributed returns (<code>MC.Normal</code>) linked through a rank-correlation matrix
+(<code>MC.Correlate</code>), plus live downside-risk and realized-correlation formulas.</p>
 <ul>
-<li><strong>Key formulas:</strong> <code>MC.Normal</code>, <code>MC.Correlate</code> (rank correlation matrix), <code>MC.Decision</code> (asset
-  weights), and <code>MC.Output</code> (portfolio return / ending wealth).</li>
-<li><strong>What it shows:</strong> Diversification lowers portfolio volatility (<code>SD</code>) and improves tail risk
-  (<code>CVaR 5</code>, <code>P(&lt;0)</code>), and sweeping a volatility or downside-risk constraint traces out the classic
-  Markowitz efficient frontier under simulation.</li>
-<li><strong>Try this:</strong> Run <strong>Charts &gt; Correlation Heatmap</strong> to verify the realized rank correlations, then
-  use <strong>Tradeoff Frontier</strong> to maximize Mean Return across a range of <code>SD &lt;=</code> limits.</li>
+<li><strong>Key formulas:</strong> <code>MC.Normal</code>, <code>MC.Correlate</code> (lower-triangle rank correlation matrix),
+  <code>MC.Output</code> (<strong>Portfolio return</strong> and <strong>Ending value</strong>), <code>MC.Percentile</code>, <code>MC_CVaR</code>,
+  <code>MC.SemiStdDev</code>, <code>MC.GetCertaintyFN</code>, and <code>MC.Correlation</code>.</li>
+<li><strong>What it shows:</strong> How asset correlations drive portfolio volatility and tail risk (<code>VaR</code>, <code>CVaR</code>,
+  downside semi-standard deviation) compared with independent returns.</li>
+<li><strong>Try this:</strong> Run <strong>Charts &gt; Correlation Heatmap</strong>, <strong>Overlay</strong>, and <strong>Scatter Matrix</strong> to inspect
+  the joint returns. Save a run, delete <code>B17</code> (<code>MC.Correlate</code>), and use <strong>Compare Runs</strong> to see how
+  much correlation widens the left tail.</li>
 </ul>
 <h2 id="multi-period-price-path">Multi-Period Price Path<a class="headerlink" href="#multi-period-price-path" title="Permanent link">&para;</a></h2>
 <p><strong>File:</strong> <code>MC_Demo_PricePath.xlsx</code></p>
-<p>Simulates a 12-month asset price trajectory using chained <code>MC.GBM</code> steps so each month compounds
-from the prior month's simulated price, tracking every month as a forecast.</p>
+<p>Simulates a 12-month stock-price trajectory using monthly standard-normal shocks (<code>MC.Normal</code>)
+compounded via geometric Brownian motion, tracking every month-end price as a forecast.</p>
 <ul>
-<li><strong>Key formulas:</strong> Chained <code>MC.GBM(prev, drift, vol, 1/12)</code> cells wrapped in <code>MC.Output</code>.</li>
+<li><strong>Key formulas:</strong> Monthly <code>MC.Normal(0, 1)</code> shocks compounded into <code>MC.Output</code> cells (<code>Month 1</code>
+  through <code>Month 12</code>).</li>
 <li><strong>What it shows:</strong> How uncertainty fans out over time (roughly with the square root of time) and
   how skewness grows over longer horizons.</li>
 <li><strong>Try this:</strong> After running a simulation, compare <strong>Charts &gt; Trend (Fan)</strong> (with sample paths),
