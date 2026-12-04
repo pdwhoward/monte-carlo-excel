@@ -285,3 +285,24 @@
   .mc-header-hidden .md-sidebar,
   .mc-header-hidden .md-sidebar--primary { transform: translateY(-2.4rem); }
 }
+
+/* Sidebar: the major sections (Getting started, Using the add-in, ...) stand apart from their
+   pages: small gold capitals over a rule, more space above; the pages indented under them */
+@media screen and (min-width: 60em) {
+  .md-nav--primary .md-nav__item--section { margin-top: 1.6em; }
+  .md-nav--primary .md-nav__item--section > .md-nav__link {
+    font-size: 0.62rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--md-accent-fg-color); opacity: 1;
+    padding-bottom: 0.3em; margin-bottom: 0.2em;
+    border-bottom: 0.05rem solid var(--md-default-fg-color--lightest);
+  }
+  .md-nav--primary .md-nav__item--section > .md-nav > .md-nav__list > .md-nav__item { padding-left: 0.6rem; }
+  .md-nav--primary .md-nav__item--section > .md-nav > .md-nav__list > .md-nav__item > .md-nav__link { color: var(--md-default-fg-color); }
+  .md-nav--primary .md-nav__item--section > .md-nav > .md-nav__list > .md-nav__item--active > .md-nav__link { color: var(--md-accent-fg-color); }
+}
+@media screen and (min-width: 60em) and (max-width: 76.234375em) {
+  .md-nav--primary .md-nav__item--section > .md-nav__link { box-shadow: none; }
+  .md-nav--primary .md-nav__list { box-shadow: none !important; }          /* (the drawer's inset line) */
+  .md-nav--primary .md-nav--secondary { margin-left: 0.2rem; }
+  .md-nav--primary .md-nav--secondary .md-nav__item { padding-left: 0.4rem; padding-right: 0; }
+}
