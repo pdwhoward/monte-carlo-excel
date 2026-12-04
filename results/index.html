@@ -1113,15 +1113,16 @@ it keeps the value from the previous run, so the model does not drift from trial
 </div>
 <h2 id="every-trial-mc_data">Every trial (MC_Data)<a class="headerlink" href="#every-trial-mc_data" title="Permanent link">&para;</a></h2>
 <p><strong>MC_Data</strong> has one row per trial and one column per forecast and assumption. Row 1 has the
-names and row 2 the cell addresses. Use it to:</p>
+names, row 2 the cell addresses, row 3 whether each column is a forecast or assumption, and trial
+values start in row 4. Use it to:</p>
 <ul>
 <li>check a statistic by hand, for example <code>=AVERAGE</code> of a column;</li>
 <li>build your own charts or pivot tables;</li>
 <li>copy the data into Python, R or another tool.</li>
 </ul>
 <h2 id="how-the-run-was-made">How the run was made<a class="headerlink" href="#how-the-run-was-made" title="Permanent link">&para;</a></h2>
-<p><code>=MC.RunInfo()</code> describes the last run: seed, trials, sampling, time, model fingerprint and the
-add-in version. <code>=MC.RunInfo("Seed")</code> returns one field. This is useful for grading: a student's
+<p><code>=MC.RunInfo()</code> describes the last run: seed, trials, sampling, time, model fingerprint, add-in
+version, and any early-stop note (<code>"stop"</code>). <code>=MC.RunInfo("Seed")</code> returns one field. This is useful for grading: a student's
 submission shows which seed and how many trials produced the numbers.</p>
 <h2 id="how-many-trials">How many trials?<a class="headerlink" href="#how-many-trials" title="Permanent link">&para;</a></h2>
 <p>More trials give more precise statistics. The precision of the mean shrinks with the square root of

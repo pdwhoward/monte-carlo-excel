@@ -1072,7 +1072,7 @@ directly; without it (including on Mac), AutoComplete lists the <code>MC_</code>
 work identically.</p>
 </div>
 <h2 id="distributions-assumptions">Distributions (assumptions)<a class="headerlink" href="#distributions-assumptions" title="Permanent link">&para;</a></h2>
-<p>Every distribution ends with three optional arguments, as in Crystal Ball:</p>
+<p>Every continuous and discrete distribution below (not the table/data functions <code>MC.Custom</code>, <code>MC.Discrete</code>, <code>MC.Cumul</code>, <code>MC.Sample</code>, <code>MC.SampleRow</code>) ends with three optional arguments, as in Crystal Ball:</p>
 <ul>
 <li><code>NameOf</code> (the last): the name on the report. The default is the label in the cell to the left.</li>
 <li><code>LowCutoff</code>, <code>HighCutoff</code> (before it): cut the distribution off (truncate it). They are kept so
@@ -1130,9 +1130,9 @@ work identically.</p>
 </tr>
 <tr>
 <td><img alt="Beta" class="mc-dist-thumb" src="../img/dist/beta.svg" /></td>
-<td><code>MC.Beta(Alpha, Beta, Scale)</code></td>
+<td><code>MC.Beta(Alpha, Beta, [Scale])</code></td>
 <td>CB.Beta</td>
-<td>on [0, Scale]</td>
+<td>on [0, Scale]; default Scale = 1</td>
 </tr>
 <tr>
 <td><img alt="Beta2" class="mc-dist-thumb" src="../img/dist/beta2.svg" /></td>
@@ -1281,7 +1281,7 @@ work identically.</p>
 </tr>
 <tr>
 <td><img alt="Discrete" class="mc-dist-thumb" src="../img/dist/discrete.svg" /></td>
-<td><code>MC.Discrete(Values, Probs, [NameOf])</code></td>
+<td><code>MC.Discrete(Values, Probabilities, [NameOf])</code></td>
 <td><code>=MC.Discrete({1,2,3}, {0.2,0.5,0.3})</code></td>
 </tr>
 <tr>
@@ -1428,7 +1428,7 @@ work identically.</p>
 </tr>
 <tr>
 <td><code>MC.RunInfo([field])</code>, <code>MC_ModelFingerprint()</code></td>
-<td>how the last run was made: seed, trials, sampling, time, fingerprint (underscore only), version</td>
+<td>how the last run was made: seed, trials, sampling, time, fingerprint (underscore only), version, stop</td>
 </tr>
 </tbody>
 </table>

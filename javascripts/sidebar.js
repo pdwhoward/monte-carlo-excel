@@ -86,7 +86,35 @@
     }
     follow();
   }
+  function setupSectionKeys() {
+    var labels = document.querySelectorAll(".md-nav--primary > .md-nav__list > .md-nav__item--section > label.md-nav__link");
+    for (var i = 0; i < labels.length; i++) {
+      (function (lbl) {
+        var forId = lbl.getAttribute("for");
+        var inp = forId ? document.getElementById(forId) : null;
+        if (!inp) return;
+        lbl.setAttribute("tabindex", "0");
+        lbl.setAttribute("role", "button");
+        lbl.setAttribute("aria-expanded", inp.checked ? "true" : "false");
+        if (!lbl.dataset.mcKeyBound) {
+          lbl.dataset.mcKeyBound = "1";
+          inp.addEventListener("change", function () {
+            lbl.setAttribute("aria-expanded", inp.checked ? "true" : "false");
+          });
+          lbl.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              e.stopPropagation();
+              inp.checked = !inp.checked;
+              inp.dispatchEvent(new Event("change", { bubbles: true }));
+            }
+          });
+        }
+      })(labels[i]);
+    }
+  }
   function setup() {
+    setupSectionKeys();
     if (observer) observer.disconnect();
     var toc = document.querySelector(".md-nav--secondary");
     if (!toc) return;

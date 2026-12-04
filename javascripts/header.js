@@ -36,10 +36,14 @@
     else if (last - y > STEP) { show(h, false); last = y; }
   }
   window.addEventListener("scroll", update, { passive: true });
+  document.addEventListener("focusin", function (e) {
+    var h = header();
+    if (h && h.hidden && e.target && h.contains(e.target)) show(h, false);
+  });
   if (typeof document$ !== "undefined" && document$.subscribe) {
     document$.subscribe(function () {
       var h = header();
-      if (h && !location.hash) show(h, false);
+      if (h && (!location.hash || window.scrollY < START)) show(h, false);
       last = window.scrollY;
     });
   }

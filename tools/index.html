@@ -1120,7 +1120,7 @@
 
 <h1 id="charts-and-analysis-tools">Charts and analysis tools<a class="headerlink" href="#charts-and-analysis-tools" title="Permanent link">&para;</a></h1>
 <p>Everything here is on the <strong>Monte Carlo</strong> ribbon tab. Each tool writes its own sheet (<code>MC_Tornado</code>,
-<code>MC_Trend</code>, ...). <strong>Clear Results</strong> deletes them all. Tools that need a choice of forecasts or
+<code>MC_Trend</code>, ...). <strong>Clear Results</strong> deletes them all (saved runs are kept). Tools that need a choice of forecasts or
 assumptions show a tick list.</p>
 <h2 id="tornado-and-spider-charts">Tornado and spider charts<a class="headerlink" href="#tornado-and-spider-charts" title="Permanent link">&para;</a></h2>
 <p><strong>Charts &gt; Tornado / Spider</strong>. It needs no simulation. It moves each assumption, one at a
@@ -1151,7 +1151,7 @@ or <strong>lower</strong> (cost) is better.</p>
 <figure>
   <img alt="Decision table chart" src="../img/newsvendor-decision.png" />
 <br />
-<figcaption>Decision table for the newsvendor: mean profit and its spread for each order quantity, the best highlighted.</figcaption>
+<figcaption>Decision table chart for the newsvendor: mean profit and its 5th–95th percentile spread for each order quantity.</figcaption>
 </figure>
 <p>It also draws a <strong>risk-return chart</strong>. The <em>efficient</em> options are those that no other option beats
 on both mean and risk:</p>
@@ -1182,7 +1182,7 @@ could do on average if you could pick the best option after seeing the uncertain
 </tr>
 <tr>
 <td><strong>Scatter Chart</strong></td>
-<td>a forecast against each chosen assumption, one dot per trial. The worst 5% of the forecast's trials are red, a straight line shows the trend, and the corners give the share of trials in each quarter.</td>
+<td>a forecast against each chosen assumption, one dot per trial. The worst 5% of the forecast's trials are red (or the highest 5% via <strong>Scatter Chart (highest 5% tail)</strong>), a straight line shows the trend, and the corners give the share of trials in each quarter.</td>
 </tr>
 <tr>
 <td><strong>Scatter Matrix</strong></td>
@@ -1235,7 +1235,7 @@ could do on average if you could pick the best option after seeing the uncertain
 <h3 id="scatter-charts">Scatter charts<a class="headerlink" href="#scatter-charts" title="Permanent link">&para;</a></h3>
 <p>Each <strong>scatter chart</strong> is one forecast against one input, one dot per trial. The red dots highlight the
 extreme 5% tail of the forecast — the lowest 5% by default (for profit or return models), or the
-<strong>highest 5%</strong> via <strong>Charts &gt; Scatter Chart (Highest 5%)</strong> (for cost, loss, or delay models). If the
+<strong>highest 5%</strong> via <strong>Charts &gt; Scatter Chart (highest 5% tail)</strong> (for cost, loss, or delay models). If the
 red dots bunch in one corner, that input drives the tail outcomes. The grey dashed lines split the trials at 0, or at the means when the values do not cross 0.
 Each corner gives the share of <em>all</em> trials in that quarter, e.g. "18% of trials have both assets
 negative".</p>
@@ -1318,7 +1318,7 @@ for two independent runs.</p>
 </tr>
 <tr>
 <td><strong>Batch Fit (several columns)…</strong></td>
-<td>fits every column of a table, measures the rank correlations between the columns, and writes an <code>MC.Correlate</code> formula with that matrix</td>
+<td>fits every column of a table, measures the rank correlations between the columns, and writes an <code>MC_Correlate</code> formula with that matrix</td>
 </tr>
 <tr>
 <td><strong>Bootstrap…</strong></td>
@@ -1333,7 +1333,7 @@ for two independent runs.</p>
 <td>looks for common modelling problems (see <a href="../building-models/#check-the-model">Check the model</a>)</td>
 </tr>
 <tr>
-<td><strong>Watch Live (Demo Mode)…</strong></td>
+<td><strong>Watch Live (Demo Mode)</strong></td>
 <td>steps through a short sequence of trials live on screen with a pause between draws, ideal for demonstrating how simulation works in class</td>
 </tr>
 <tr>
@@ -1464,7 +1464,7 @@ MaxEvals, Seed, Apply, Quiet, RunReport</code>, for example</p>
 </code></pre></div>
 <h2 id="tradeoff-frontier">Tradeoff frontier<a class="headerlink" href="#tradeoff-frontier" title="Permanent link">&para;</a></h2>
 <p><strong>Tradeoff Frontier</strong> (Decide group) sweeps one constraint's limit across a range (for example,
-<code>Budget &lt;= 80</code> to <code>160</code> in 5 steps, or <code>P(Stockout) &lt;= 1%</code> to <code>15%</code>), runs confirmed optimization at
+<code>Model!B9 &lt;= 80</code> to <code>160</code> in 5 steps, <code>P(&lt;0) &lt;= 1%</code> to <code>15%</code>, or <code>Mean of Stockout &lt;= 1%</code> to <code>15%</code>), runs confirmed optimization at
 each limit using common random numbers, and builds the sheet <code>MC_Tradeoff</code>:</p>
 <ul>
 <li>optimal decisions, confirmed objective (±95% CI), feasibility, and actual constraint value at each
