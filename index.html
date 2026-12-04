@@ -943,37 +943,57 @@
 <a class="md-button" href="https://github.com/pdwhoward/monte-carlo-excel/releases/latest/download/MC_Demos.zip"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 6h-8l-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2m0 12h-4v-2h-2v2H4V8h10v2h2V8h4zm-4-6v-2h2v2zm-2 0h2v2h-2zm4 4h-2v-2h2z"/></svg></span> Demo models</a>
 <a class="md-button" href="install/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21.5c-1.35-.85-3.8-1.5-5.5-1.5-1.65 0-3.35.3-4.75 1.05-.1.05-.15.05-.25.05-.25 0-.5-.25-.5-.5V6c.6-.45 1.25-.75 2-1 1.11-.35 2.33-.5 3.5-.5 1.95 0 4.05.4 5.5 1.5 1.45-1.1 3.55-1.5 5.5-1.5 1.17 0 2.39.15 3.5.5.75.25 1.4.55 2 1v14.6c0 .25-.25.5-.5.5-.1 0-.15 0-.25-.05-1.4-.75-3.1-1.05-4.75-1.05-1.7 0-4.15.65-5.5 1.5M12 8v11.5c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5V7c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5m1 3.5c1.11-.68 2.6-1 4.5-1 .91 0 1.76.09 2.5.28V9.23c-.87-.15-1.71-.23-2.5-.23q-2.655 0-4.5.84zm4.5.17c-1.71 0-3.21.26-4.5.79v1.69c1.11-.65 2.6-.99 4.5-.99 1.04 0 1.88.08 2.5.24v-1.5c-.87-.16-1.71-.23-2.5-.23m2.5 2.9c-.87-.16-1.71-.24-2.5-.24-1.83 0-3.33.27-4.5.8v1.69c1.11-.66 2.6-.99 4.5-.99 1.04 0 1.88.08 2.5.24z"/></svg></span> Install instructions</a></p>
 </div>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:4"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">The model</label><label for="__tabbed_1_2">The simulation</label><label for="__tabbed_1_3">The results</label><label for="__tabbed_1_4">Sensitivity</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<p><div class="mc-hero-split">
-  <div class="mc-hero-pane">
-    <img src="img/realoption-model.png" alt="Real Option Valuation spreadsheet model in Excel">
-  </div>
-  <div class="mc-hero-pane mc-hero-pane--svg">
-    <img class="mc-img-light" src="img/realoption-sim-compact-light.svg" alt="Simulated 2-year project value paths with 50% and 90% confidence intervals and ending distribution">
-    <img class="mc-img-dark" src="img/realoption-sim-compact-dark.svg" alt="Simulated 2-year project value paths with 50% and 90% confidence intervals and ending distribution">
-  </div>
-</div></p>
-<p class="mc-caption"><code>MC_Demo_RealOption.xlsx</code>: green cells are uncertain inputs and blue cells are tracked forecasts; the simulated 2-year project value path drives the Year-2 option to expand (+40%) or abandon.</p>
+<div class="mc-showcase-grid">
+  <figure class="mc-showcase-card">
+    <div class="mc-card-head">
+      <span class="mc-card-step">1</span>
+      <span class="mc-card-title">The model</span>
+      <span class="mc-card-sub">MC_Demo_RealOption.xlsx</span>
+    </div>
+    <div class="mc-card-body">
+      <img src="img/realoption-model.png" alt="Real Option Valuation spreadsheet model in Excel">
+    </div>
+    <figcaption class="mc-card-cap">Green cells are uncertain inputs; blue cells track Real Option NPV and Static NPV.</figcaption>
+  </figure>
+
+  <figure class="mc-showcase-card mc-showcase-card--sim">
+    <div class="mc-card-head">
+      <span class="mc-card-step">2</span>
+      <span class="mc-card-title">The simulation</span>
+      <span class="mc-card-sub">5,000 trials · 2 years</span>
+    </div>
+    <div class="mc-card-body mc-card-body--flush">
+      <img class="mc-img-light" src="img/realoption-sim-light.svg" alt="5,000 simulated 2-year project value paths with 50% and 90% confidence intervals and ending distribution">
+      <img class="mc-img-dark" src="img/realoption-sim-dark.svg" alt="5,000 simulated 2-year project value paths with 50% and 90% confidence intervals and ending distribution">
+    </div>
+    <figcaption class="mc-card-cap">Simulated project value paths, 50% and 90% confidence intervals, and the ending Year-2 distribution.</figcaption>
+  </figure>
+
+  <figure class="mc-showcase-card">
+    <div class="mc-card-head">
+      <span class="mc-card-step">3</span>
+      <span class="mc-card-title">The results</span>
+      <span class="mc-card-sub">MC_Report histogram</span>
+    </div>
+    <div class="mc-card-body">
+      <img src="img/realoption-histogram.png" alt="Real Option NPV distribution histogram in MC_Report">
+    </div>
+    <figcaption class="mc-card-cap">Abandonment limits downside losses (red), while expansion stretches upside returns (green top 5%).</figcaption>
+  </figure>
+
+  <figure class="mc-showcase-card">
+    <div class="mc-card-head">
+      <span class="mc-card-step">4</span>
+      <span class="mc-card-title">Sensitivity</span>
+      <span class="mc-card-sub">Change in mean NPV</span>
+    </div>
+    <div class="mc-card-body">
+      <img src="img/realoption-sensitivity.png" alt="Change-in-mean sensitivity chart for Real Option NPV">
+    </div>
+    <figcaption class="mc-card-cap">How expected NPV shifts when each input is low or high—including volatility lifting option value.</figcaption>
+  </figure>
 </div>
-<div class="tabbed-block">
-<p><div class="mc-preview mc-preview--svg">
-  <img class="mc-img-light" src="img/realoption-sim-wide-light.svg" alt="5,000 simulated 2-year project value paths with 50% and 90% confidence bands, expand/abandon thresholds, and Year-2 ending distribution">
-  <img class="mc-img-dark" src="img/realoption-sim-wide-dark.svg" alt="5,000 simulated 2-year project value paths with 50% and 90% confidence bands, expand/abandon thresholds, and Year-2 ending distribution">
-</div></p>
-<p class="mc-caption">5,000 simulated 2-year project value trajectories from $1.00M, showing the median path, 50% and 90% confidence intervals, option thresholds, and the ending Year-2 distribution.</p>
-</div>
-<div class="tabbed-block">
-<p class="mc-preview"><img alt="Real Option NPV distribution histogram in MC_Report" src="img/realoption-histogram.png" /></p>
-<p class="mc-caption">Distribution of Real Option NPV over 5,000 trials: the abandonment floor limits downside losses (red), while the expansion option stretches the right tail (green top 5%).</p>
-</div>
-<div class="tabbed-block">
-<p class="mc-preview"><img alt="Change-in-mean sensitivity chart for Real Option NPV" src="img/realoption-sensitivity.png" /></p>
-<p class="mc-caption">How far expected NPV shifts when each input is in its lowest or highest 10%—including volatility increasing real option value.</p>
-</div>
-</div>
-</div>
+
 <h2 id="everything-is-a-worksheet-formula">Everything is a worksheet formula<a class="headerlink" href="#everything-is-a-worksheet-formula" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>=MC.Triangular(830000, 955000, 1110000)          an uncertain input (an assumption)
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>=MC.Output(-B8 + B15/(1 + B11)^2, &quot;NPV&quot;)         a result to track (a forecast)
