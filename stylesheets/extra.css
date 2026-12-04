@@ -279,9 +279,12 @@
   .mc-nav-collapsed .md-sidebar--primary { display: none; }
 }
 
-/* When the header slides away (header.js), the sidebar slides up with it */
+/* When the header slides away (header.js), the sidebar slides up into its space, but only
+   after the header has gone (the delay), so the header never covers it; when the header comes
+   back, the sidebar moves down at once, ahead of it */
 @media screen and (min-width: 60em) {
-  .md-sidebar { transition: transform 0.25s cubic-bezier(0.1, 0.7, 0.1, 1); }
+  .md-sidebar { transition: transform 0.2s ease-out; }
+  .mc-header-hidden .md-sidebar { transition: transform 0.2s ease-out 0.25s; }
   .mc-header-hidden .md-sidebar,
   .mc-header-hidden .md-sidebar--primary { transform: translateY(-2.4rem); }
 }
@@ -306,3 +309,41 @@
   .md-nav--primary .md-nav--secondary { margin-left: 0.2rem; }
   .md-nav--primary .md-nav--secondary .md-nav__item { padding-left: 0.4rem; padding-right: 0; }
 }
+
+/* ---------- code in Wake Forest colours: a pale Old Gold ground, a gold edge, gold and
+   black syntax colours (and a near-black ground with light gold in dark mode) */
+:root, [data-md-color-scheme="default"] {
+  --md-code-bg-color: #F8F4EA;
+  --md-code-fg-color: #2B2418;
+  --md-code-hl-color: rgba(158, 126, 56, 0.18);
+  --md-code-hl-keyword-color: #7A5F24;
+  --md-code-hl-function-color: #000000;
+  --md-code-hl-name-color: #2B2418;
+  --md-code-hl-string-color: #6B5A2E;
+  --md-code-hl-number-color: #7A5F24;
+  --md-code-hl-constant-color: #7A5F24;
+  --md-code-hl-operator-color: #7A5F24;
+  --md-code-hl-punctuation-color: #5C5346;
+  --md-code-hl-comment-color: #8A8070;
+  --md-code-hl-generic-color: #8A8070;
+  --md-code-hl-variable-color: #2B2418;
+}
+[data-md-color-scheme="slate"] {
+  --md-code-bg-color: #17140E;
+  --md-code-fg-color: #EDE4CC;
+  --md-code-hl-color: rgba(206, 174, 95, 0.2);
+  --md-code-hl-keyword-color: #DFC37B;
+  --md-code-hl-function-color: #FFFFFF;
+  --md-code-hl-name-color: #EDE4CC;
+  --md-code-hl-string-color: #CEAE5F;
+  --md-code-hl-number-color: #DFC37B;
+  --md-code-hl-constant-color: #DFC37B;
+  --md-code-hl-operator-color: #CEAE5F;
+  --md-code-hl-punctuation-color: #B8AE98;
+  --md-code-hl-comment-color: #9C927E;
+  --md-code-hl-generic-color: #9C927E;
+  --md-code-hl-variable-color: #EDE4CC;
+}
+.md-typeset pre > code { border-left: 0.2rem solid var(--wfu-gold); }
+[data-md-color-scheme="slate"] .md-typeset pre > code { border-left-color: var(--wfu-gold-light); }
+.md-typeset :not(pre) > code { box-shadow: inset 0 0 0 0.05rem rgba(158, 126, 56, 0.25); }
