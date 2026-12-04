@@ -612,6 +612,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#overlay-and-scenario-charts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overlay and scenario charts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#scatter-charts" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1208,6 +1219,19 @@ could do on average if you could pick the best option after seeing the uncertain
 <br />
 <figcaption>Trend chart of a price path: the middle 50% (dark) and 90% (light) of trials each month, the median, and 15 simulated paths.</figcaption>
 </figure>
+<h3 id="overlay-and-scenario-charts">Overlay and scenario charts<a class="headerlink" href="#overlay-and-scenario-charts" title="Permanent link">&para;</a></h3>
+<p>The <strong>overlay chart</strong> plots the smoothed densities and cumulative curves of several series on one common axis, making it easy to compare risk and spread across alternatives or assets:</p>
+<figure>
+  <img alt="Overlay density chart" src="../img/portfolio-overlay.png" />
+<br />
+<figcaption>Overlay chart comparing the portfolio return with three of its underlying assets on the same scale.</figcaption>
+</figure>
+<p>The <strong>scenario analysis</strong> chart isolates the trials where a forecast landed in an extreme range (such as its worst 10%) and shows how many standard deviations each assumption shifted in those trials:</p>
+<figure>
+  <img alt="Scenario analysis chart" src="../img/npv-scenario.png" width="640" />
+<br />
+<figcaption>Scenario analysis for the worst 10% of NPV trials: low revenue, low margin, and high initial investment drive bad outcomes.</figcaption>
+</figure>
 <h3 id="scatter-charts">Scatter charts<a class="headerlink" href="#scatter-charts" title="Permanent link">&para;</a></h3>
 <p>Each <strong>scatter chart</strong> is one forecast against one input, one dot per trial. The red dots highlight the
 extreme 5% tail of the forecast — the lowest 5% by default (for profit or return models), or the
@@ -1332,6 +1356,11 @@ for two independent runs.</p>
 <p>From VBA: <code>MC_Fit Data, Target, Quiet, Criterion, Families</code> and
 <code>MC_BatchFit Data, Target, Quiet, Header, Criterion, Families</code>, with <code>Criterion</code> <code>"auto"</code>, <code>"AD"</code> or
 <code>"KS"</code>, <code>Families</code> <code>"auto"</code>, <code>"continuous"</code> or <code>"discrete"</code>, and <code>Header</code> <code>"auto"</code>, <code>"yes"</code> or <code>"no"</code>:</p>
+<figure>
+  <img alt="Fit Distribution and Q-Q plot" src="../img/fit-distribution.png" />
+<br />
+<figcaption>Fit Distribution overlays the top three fitted curves on the data histogram alongside a Q-Q plot of the best fit.</figcaption>
+</figure>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">Application</span><span class="p">.</span><span class="n">Run</span><span class="w"> </span><span class="s2">&quot;MonteCarlo.xlam!MC_BatchFit&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;History!A1:D61&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Model!B5&quot;</span><span class="p">,</span><span class="w"> </span><span class="no">True</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;yes&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;KS&quot;</span>
 </code></pre></div>
 <h2 id="bootstrap">Bootstrap<a class="headerlink" href="#bootstrap" title="Permanent link">&para;</a></h2>
@@ -1357,6 +1386,11 @@ forecasts and a method:</p>
 <p>Below the table are a histogram of the first forecast's bootstrapped mean, the correlations between
 the statistics, and every sample's statistics. The standard error of the mean should be close to
 <code>MC_StdError</code>, which is the standard deviation divided by the square root of the number of trials.</p>
+<figure>
+  <img alt="Bootstrap distribution of the mean" src="../img/npv-bootstrap.png" width="640" />
+<br />
+<figcaption>Bootstrap distribution of mean NPV across 400 resamples, illustrating the sampling uncertainty around the estimated mean.</figcaption>
+</figure>
 <p>From VBA: <code>MC_Bootstrap Forecasts, Samples, Method, Confidence, Threshold, Seed, Quiet</code>, for example</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">Application</span><span class="p">.</span><span class="n">Run</span><span class="w"> </span><span class="s2">&quot;MonteCarlo.xlam!MC_Bootstrap&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;NPV|IRR&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">500</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;resample&quot;</span><span class="p">,</span><span class="w"> </span><span class="mf">0.9</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">42</span><span class="p">,</span><span class="w"> </span><span class="no">True</span>
 </code></pre></div>
@@ -1382,6 +1416,11 @@ staffing, capacity, pricing, inventory, or resource allocation. Choose:</p>
 </li>
 </ul>
 <p>Your last Optimize settings are saved with the workbook automatically.</p>
+<figure>
+  <img alt="Optimize dialog" src="../img/optimize-dialog.png" width="500" />
+<br />
+<figcaption>The Optimize dialog sets the objective, decision variables, requirements (with the guided Add / Cell… builder), and simulation budget.</figcaption>
+</figure>
 <p><strong>How it searches.</strong> Every candidate is simulated with the same random numbers, so two candidates
 differ because of the decisions, not luck. When every decision has a step and there are few enough
 combinations, it tries them all. Otherwise it starts from the model's current values, the centre,
@@ -1404,6 +1443,11 @@ best of those is the answer.</p>
 <li>a convergence chart (<em>best feasible value so far</em>) and, for 1- or 2-variable models, a <strong>response
   curve / decision-space scatter</strong> showing feasible vs. infeasible candidates and the optimum.</li>
 </ul>
+<figure>
+  <img alt="Optimize explored decision space" src="../img/newsvendor-optimize.png" width="600" />
+<br />
+<figcaption>Two-variable optimization of order quantity and selling price: infeasible points (×), feasible points (blue), top 20% (green), and the confirmed optimum (orange).</figcaption>
+</figure>
 <p>Tick <strong>Put the best values into the decision cells</strong> to write them into the <code>MC_Decision</code> formulas,
 and optionally <strong>and run full simulation + report</strong> to build <code>MC_Report</code> at the optimal solution
 right away.</p>
@@ -1429,6 +1473,11 @@ each limit using common random numbers, and builds the sheet <code>MC_Tradeoff</
   showing what relaxing the constraint by one unit is worth;</li>
 <li>a <strong>tradeoff frontier chart</strong> plotting the confirmed optimal objective against the constraint limit.</li>
 </ul>
+<figure>
+  <img alt="Tradeoff frontier chart" src="../img/newsvendor-tradeoff.png" width="640" />
+<br />
+<figcaption>Tradeoff frontier sweeping the profit standard-deviation limit from 40 to 80, showing how much expected profit each unit of extra risk buys.</figcaption>
+</figure>
 <p>From VBA: <code>MC_Tradeoff Forecast, Statistic, Goal, Decisions, SweepLHS, SweepOp, SweepLow, SweepHigh,
 Steps, OtherReqs, Trials, ConfirmTrials, MaxEvals, Seed, Quiet</code>, for example</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">Application</span><span class="p">.</span><span class="n">Run</span><span class="w"> </span><span class="s2">&quot;MonteCarlo.xlam!MC_Tradeoff&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Profit&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Mean&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;max&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">_</span>

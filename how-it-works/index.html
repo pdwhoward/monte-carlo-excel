@@ -1048,6 +1048,11 @@
   every cell. Decision tables and run comparisons use this, so differences come from the model
   change rather than from luck.</li>
 </ul>
+<figure>
+  <img alt="Monte Carlo versus Latin hypercube sampling" src="../img/mc-vs-lhs.svg" />
+<br />
+<figcaption>Plain Monte Carlo can leave clusters and gaps in small samples; Latin hypercube places exactly one draw inside every equal-probability slice.</figcaption>
+</figure>
 <h2 id="distribution-maths">Distribution maths<a class="headerlink" href="#distribution-maths" title="Permanent link">&para;</a></h2>
 <p>The normal CDF, the beta, gamma and t inverses, and the binomial and Poisson CDFs are computed by
 the add-in itself, not by Excel's worksheet functions. They are faster and give the same numbers
