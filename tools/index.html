@@ -1141,7 +1141,7 @@ mean strong effects; curved lines mean the effect is not linear:</p>
 </figure>
 <p>The tornado moves assumptions only (not other inputs) and ignores correlations.</p>
 <h2 id="decision-table">Decision table<a class="headerlink" href="#decision-table" title="Permanent link">&para;</a></h2>
-<p><strong>Decision Table</strong> (Decide group) needs at least one <code>MC_Decision</code> cell
+<p><strong>Decision Table</strong> (Decide group) needs at least one <code>MC.Decision</code> cell
 (<a href="../building-models/#decision-variables">Decision variables</a>). It runs a full simulation for each
 value of one or two decision variables, using the same random numbers each time. Any differences
 come from the decision, not from luck.</p>
@@ -1253,7 +1253,7 @@ correlation <em>r</em>, in red when it is 0.5 or more either way.</p>
 </figure>
 <h3 id="correlation-heatmap">Correlation heatmap<a class="headerlink" href="#correlation-heatmap" title="Permanent link">&para;</a></h3>
 <p>Rank correlations between every forecast and assumption of the last run ([a] = assumption, [f] =
-forecast). Use it to check that <code>MC_Correlate</code> did what you meant, and to see which inputs move a
+forecast). Use it to check that <code>MC.Correlate</code> did what you meant, and to see which inputs move a
 forecast. It lists all the series up to 60. The colours are Excel conditional formatting, so they
 work the same on a Mac.</p>
 <figure>
@@ -1318,7 +1318,7 @@ for two independent runs.</p>
 </tr>
 <tr>
 <td><strong>Batch Fit (several columns)…</strong></td>
-<td>fits every column of a table, measures the rank correlations between the columns, and writes an <code>MC_Correlate</code> formula with that matrix</td>
+<td>fits every column of a table, measures the rank correlations between the columns, and writes an <code>MC.Correlate</code> formula with that matrix</td>
 </tr>
 <tr>
 <td><strong>Bootstrap…</strong></td>
@@ -1385,7 +1385,7 @@ forecasts and a method:</p>
 </ul>
 <p>Below the table are a histogram of the first forecast's bootstrapped mean, the correlations between
 the statistics, and every sample's statistics. The standard error of the mean should be close to
-<code>MC_StdError</code>, which is the standard deviation divided by the square root of the number of trials.</p>
+<code>MC.StdError</code>, which is the standard deviation divided by the square root of the number of trials.</p>
 <figure>
   <img alt="Bootstrap distribution of the mean" src="../img/npv-bootstrap.png" width="640" />
 <br />
@@ -1404,7 +1404,7 @@ staffing, capacity, pricing, inventory, or resource allocation. Choose:</p>
   tail — lower tail when maximizing, upper tail when minimizing), strict or inclusive probabilities
   (<code>P(&lt;0)</code>, <code>P(&lt;=0)</code>, <code>P(&gt;100)</code>, <code>P(&gt;=100)</code>), coefficient of variation (<code>CV</code>), interquartile range
   (<code>IQR</code>), expected shortfall (<code>ExpectedLoss 0</code>), and <code>Mean/SD</code>;</li>
-<li>the <strong>decision variables</strong> (<code>MC_Decision</code> cells), 1 to 8. Their lower and upper limits bound the
+<li>the <strong>decision variables</strong> (<code>MC.Decision</code> cells), 1 to 8. Their lower and upper limits bound the
   search, and a step such as 1 or 0.05 keeps it to multiples of the step;</li>
 <li>optional <strong>requirements</strong> (use the guided <strong>Add</strong> / <strong>Cell…</strong> builder or type them separated by <code>;</code>):<ul>
 <li><code>SD &lt;= 15</code>: a statistic of the same forecast;</li>
@@ -1448,7 +1448,7 @@ best of those is the answer.</p>
 <br />
 <figcaption>Two-variable optimization of order quantity and selling price: infeasible points (×), feasible points (blue), top 20% (green), and the confirmed optimum (orange).</figcaption>
 </figure>
-<p>Tick <strong>Put the best values into the decision cells</strong> to write them into the <code>MC_Decision</code> formulas,
+<p>Tick <strong>Put the best values into the decision cells</strong> to write them into the <code>MC.Decision</code> formulas,
 and optionally <strong>and run full simulation + report</strong> to build <code>MC_Report</code> at the optimal solution
 right away.</p>
 <div class="admonition tip">

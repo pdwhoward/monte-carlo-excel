@@ -1017,7 +1017,7 @@ formulas you can put anywhere in your workbook.</p>
 <li><strong>Percentiles</strong> from 1% to 99%.</li>
 <li><strong>A certainty threshold and certainty range</strong> you can edit: type a threshold to see the
   probability of falling below or above it, or type <em>Lower bound</em> and <em>Upper bound</em> to see the
-  two-sided probability <code>P(lower &lt;= X &lt;= upper)</code> via <code>=MC_ProbBetween(...)</code>.</li>
+  two-sided probability <code>P(lower &lt;= X &lt;= upper)</code> via <code>=MC.ProbBetween(...)</code>.</li>
 <li><strong>A histogram</strong> of each forecast. Bars below the threshold are red, bars in the top 5% are green,
   and lines mark the mean, the threshold and the 5th percentile (the 5% value at risk). Type a new
   threshold and the colours and the line move with it.</li>
@@ -1056,11 +1056,11 @@ your effort, such as better estimates or hedging, on the top few.</p>
 <h2 id="statistic-formulas">Statistic formulas<a class="headerlink" href="#statistic-formulas" title="Permanent link">&para;</a></h2>
 <p>These work anywhere in the workbook and update after every run. Before the first run they show
 <code>#N/A</code>. The first argument is the forecast's name, or its cell:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>=MC_Mean(&quot;NPV&quot;)              =MC_Mean(B21)
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>=MC_Percentile(&quot;NPV&quot;, 0.05)  the 5th percentile (0.05 or 5 both work)
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>=MC_ProbBelow(&quot;NPV&quot;, 0)      chance of a loss
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>=MC_ProbBetween(&quot;NPV&quot;, 0, 100000)
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>=MC_CVaR(&quot;NPV&quot;, 0.05)        average of the worst 5% of trials
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>=MC.Mean(&quot;NPV&quot;)              =MC.Mean(B21)
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>=MC.Percentile(&quot;NPV&quot;, 0.05)  the 5th percentile (0.05 or 5 both work)
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>=MC.ProbBelow(&quot;NPV&quot;, 0)      chance of a loss
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>=MC.ProbBetween(&quot;NPV&quot;, 0, 100000)
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>=MC_CVaR(&quot;NPV&quot;, 0.05)        average of the worst 5% of trials (underscore only)
 </code></pre></div>
 <table>
 <thead>
@@ -1072,43 +1072,43 @@ your effort, such as better estimates or hedging, on the top few.</p>
 <tbody>
 <tr>
 <td>What's the average outcome?</td>
-<td><code>MC_Mean</code>, <code>MC_Median</code></td>
+<td><code>MC.Mean</code>, <code>MC.Median</code></td>
 </tr>
 <tr>
 <td>How spread out is it?</td>
-<td><code>MC_StdDev</code>, <code>MC_Variance</code>, <code>MC_Min</code>, <code>MC_Max</code></td>
+<td><code>MC.StdDev</code>, <code>MC.Variance</code>, <code>MC.Min</code>, <code>MC.Max</code></td>
 </tr>
 <tr>
 <td>How precise is the mean?</td>
-<td><code>MC_StdError</code>, <code>MC_CIMean(f, 0.95)</code></td>
+<td><code>MC.StdError</code>, <code>MC.CIMean(f, 0.95)</code></td>
 </tr>
 <tr>
 <td>What's the chance of ...?</td>
-<td><code>MC_ProbBelow</code>, <code>MC_ProbAbove</code>, <code>MC_ProbBetween</code></td>
+<td><code>MC.ProbBelow</code>, <code>MC.ProbAbove</code>, <code>MC.ProbBetween</code></td>
 </tr>
 <tr>
 <td>How bad is a bad outcome?</td>
-<td><code>MC_Percentile</code>, <code>MC_VaR</code>, <code>MC_CVaR</code>, <code>MC_ExpectedLoss</code></td>
+<td><code>MC.Percentile</code>, <code>MC.VaR</code>, <code>MC_CVaR</code>, <code>MC.ExpectedLoss</code></td>
 </tr>
 <tr>
 <td>Risk-adjusted performance</td>
-<td><code>MC_Sortino</code>, <code>MC_Omega</code>, <code>MC_DownsideDev</code></td>
+<td><code>MC.Sortino</code>, <code>MC.Omega</code>, <code>MC.DownsideDev</code></td>
 </tr>
 <tr>
 <td>Did the correlation work?</td>
-<td><code>MC_Correlation(cell1, cell2)</code></td>
+<td><code>MC.Correlation(cell1, cell2)</code></td>
 </tr>
 <tr>
 <td>A summary table</td>
-<td><code>MC_Summary("NPV")</code> (12 rows by 2 columns)</td>
+<td><code>MC.Summary("NPV")</code> (12 rows by 2 columns)</td>
 </tr>
 </tbody>
 </table>
 <p>The <a href="../functions/#results">function reference</a> has the full list, including the Crystal
-Ball-compatible ones (<code>MC_GetForeStatFN</code>, <code>MC_GetForePercentFN</code>, <code>MC_GetCertaintyFN</code>, ...).</p>
+Ball-compatible ones (<code>MC.GetForeStatFN</code>, <code>MC.GetForePercentFN</code>, <code>MC.GetCertaintyFN</code>, ...).</p>
 <div class="admonition tip">
 <p class="admonition-title">Statistics inside the model</p>
-<p>A statistic can feed the model itself, for example <code>=MC_Mean("Demand") * Price</code>. During a run
+<p>A statistic can feed the model itself, for example <code>=MC.Mean("Demand") * Price</code>. During a run
 it keeps the value from the previous run, so the model does not drift from trial to trial.</p>
 </div>
 <h2 id="every-trial-mc_data">Every trial (MC_Data)<a class="headerlink" href="#every-trial-mc_data" title="Permanent link">&para;</a></h2>
@@ -1120,8 +1120,8 @@ names and row 2 the cell addresses. Use it to:</p>
 <li>copy the data into Python, R or another tool.</li>
 </ul>
 <h2 id="how-the-run-was-made">How the run was made<a class="headerlink" href="#how-the-run-was-made" title="Permanent link">&para;</a></h2>
-<p><code>=MC_RunInfo()</code> describes the last run: seed, trials, sampling, time, model fingerprint and the
-add-in version. <code>=MC_RunInfo("Seed")</code> returns one field. This is useful for grading: a student's
+<p><code>=MC.RunInfo()</code> describes the last run: seed, trials, sampling, time, model fingerprint and the
+add-in version. <code>=MC.RunInfo("Seed")</code> returns one field. This is useful for grading: a student's
 submission shows which seed and how many trials produced the numbers.</p>
 <h2 id="how-many-trials">How many trials?<a class="headerlink" href="#how-many-trials" title="Permanent link">&para;</a></h2>
 <p>More trials give more precise statistics. The precision of the mean shrinks with the square root of

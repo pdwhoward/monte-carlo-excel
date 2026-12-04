@@ -1024,11 +1024,11 @@ It takes about 10 minutes. <a href="../install/">Install the add-in</a> first.</
 <figcaption>Green cells are assumptions and blue cells are forecasts. Column F holds live statistics from the last run.</figcaption>
 </figure>
 <ul>
-<li><strong>Green cells are assumptions</strong>: uncertain inputs. Click cell B6 and look at the formula bar:
-  <code>=MC_Normal(850000,120000)</code>. Year-1 revenue is normally distributed with mean 850,000 and
-  standard deviation 120,000.</li>
-<li><strong>Blue cells are forecasts</strong>: the results we care about. B21 holds
-  <code>=MC_Output(B18+NPV(B11,C18:G18),"NPV")</code>. <code>MC_Output</code> passes the NPV through unchanged and tells
+<li><strong>Green cells are assumptions</strong>: uncertain inputs. Cell B6 uses a normal distribution,
+  <code>=MC.Normal(850000, 120000)</code>: Year-1 revenue with mean 850,000 and standard deviation 120,000.
+  (Both <code>MC.</code> and <code>MC_</code> work identically; the demo workbooks and ribbon dialogs use the <code>MC_</code> form.)</li>
+<li><strong>Blue cells are forecasts</strong>: the results we care about. B21 wraps the NPV formula with
+  <code>=MC.Output(B18+NPV(B11,C18:G18), "NPV")</code>. <code>MC.Output</code> passes the NPV through unchanged and tells
   the add-in to record it in every trial, under the name "NPV".</li>
 <li>The cash-flow rows are ordinary Excel formulas that use the assumptions.</li>
 </ul>
@@ -1092,22 +1092,22 @@ target or landing inside a range.</p>
 <tbody>
 <tr>
 <td>F6</td>
-<td><code>=MC_Mean("NPV")</code></td>
+<td><code>=MC.Mean("NPV")</code></td>
 <td>mean NPV over all trials</td>
 </tr>
 <tr>
 <td>F8</td>
-<td><code>=MC_ProbBelow("NPV",0)</code></td>
+<td><code>=MC.ProbBelow("NPV",0)</code></td>
 <td>share of trials with NPV below 0</td>
 </tr>
 <tr>
 <td>F9</td>
-<td><code>=MC_Percentile("NPV",0.05)</code></td>
+<td><code>=MC.Percentile("NPV",0.05)</code></td>
 <td>the 5th percentile</td>
 </tr>
 <tr>
 <td>F12</td>
-<td><code>=MC_ProbAbove("IRR",0.12)</code></td>
+<td><code>=MC.ProbAbove("IRR",0.12)</code></td>
 <td>chance the IRR beats 12%</td>
 </tr>
 </tbody>

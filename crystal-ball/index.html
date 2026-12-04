@@ -993,9 +993,9 @@
 
 <h1 id="coming-from-crystal-ball">Coming from Crystal Ball<a class="headerlink" href="#coming-from-crystal-ball" title="Permanent link">&para;</a></h1>
 <p>The add-in follows Crystal Ball's workflow and its worksheet functions. Every distribution takes
-<strong>the same arguments in the same order</strong> as Crystal Ball's: replace <code>CB.</code> with <code>MC_</code> or <code>MC.</code>.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>=CB.Gamma(0, 2, 3, , , &quot;Demand&quot;)    becomes    =MC_Gamma(0, 2, 3, , , &quot;Demand&quot;)
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>                                        or     =MC.Gamma(0, 2, 3, , , &quot;Demand&quot;)
+<strong>the same arguments in the same order</strong> as Crystal Ball's: replace <code>CB.</code> with <code>MC.</code> (or <code>MC_</code>).</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>=CB.Gamma(0, 2, 3, , , &quot;Demand&quot;)    becomes    =MC.Gamma(0, 2, 3, , , &quot;Demand&quot;)
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>                                        or     =MC_Gamma(0, 2, 3, , , &quot;Demand&quot;)
 </code></pre></div>
 <h2 id="converting-a-workbook">Converting a workbook<a class="headerlink" href="#converting-a-workbook" title="Permanent link">&para;</a></h2>
 <p><strong>Tools &gt; Convert Crystal Ball Formulas…</strong> changes every <code>CB.</code> function the add-in supports into its
@@ -1019,7 +1019,7 @@ See <a href="../building-models/">Building a model</a> for both steps.</p>
 <tbody>
 <tr>
 <td>Define Assumption</td>
-<td><strong>Assumption</strong> button, or type <code>=MC_Triangular(900000, 1000000, 1250000)</code></td>
+<td><strong>Assumption</strong> button, or type <code>=MC.Triangular(900000, 1000000, 1250000)</code></td>
 </tr>
 <tr>
 <td>Distribution Gallery</td>
@@ -1031,15 +1031,15 @@ See <a href="../building-models/">Building a model</a> for both steps.</p>
 </tr>
 <tr>
 <td>Define Correlation</td>
-<td><code>=MC_Correlate(B5:B8, F5:I8)</code> in any spare cell (rank correlations)</td>
+<td><code>=MC.Correlate(B5:B8, F5:I8)</code> in any spare cell (rank correlations)</td>
 </tr>
 <tr>
 <td>Define Forecast</td>
-<td><strong>Forecast</strong> button, or <code>=MC_Output(formula, "NPV")</code></td>
+<td><strong>Forecast</strong> button, or <code>=MC.Output(formula, "NPV")</code></td>
 </tr>
 <tr>
 <td>Define Decision Variable</td>
-<td><strong>Decision</strong> button, or <code>=MC_Decision(100, 60, 160, 20)</code></td>
+<td><strong>Decision</strong> button, or <code>=MC.Decision(100, 60, 160, 20)</code></td>
 </tr>
 <tr>
 <td>Run Preferences (trials, seed, sampling, precision control)</td>
@@ -1103,7 +1103,7 @@ See <a href="../building-models/">Building a model</a> for both steps.</p>
 </tr>
 <tr>
 <td><code>CB.GetForeStatFN</code>, <code>CB.GetForePercentFN</code>, <code>CB.GetCertaintyFN</code>, ...</td>
-<td><code>MC_GetForeStatFN</code>, <code>MC_GetForePercentFN</code>, <code>MC_GetCertaintyFN</code>, ... (same arguments)</td>
+<td><code>MC.GetForeStatFN</code>, <code>MC.GetForePercentFN</code>, <code>MC.GetCertaintyFN</code>, ... (same arguments)</td>
 </tr>
 </tbody>
 </table>
@@ -1112,11 +1112,11 @@ See <a href="../building-models/">Building a model</a> for both steps.</p>
 <li><strong>Kurtosis</strong> of a normal distribution is 3, not 0.</li>
 <li><strong>Geometric</strong> counts the <em>failures</em> before the first success (0, 1, 2, ...).</li>
 <li><strong>Negative binomial</strong> counts the <em>total trials</em> needed to reach the given number of successes.</li>
-<li><strong>Lognormal</strong> takes the mean and standard deviation of the variable itself; <code>MC_Lognormal2</code>
+<li><strong>Lognormal</strong> takes the mean and standard deviation of the variable itself; <code>MC.Lognormal2</code>
   takes those of ln(X).</li>
 <li><strong>Assumption cells show their mean</strong> until you run (like Crystal Ball after a reset). With
   cut-offs, they show the mean of the truncated distribution.</li>
-<li>The CB-style result functions (<code>MC_GetForeStatFN</code>, ...) return <strong>0 before a run</strong>, as in
+<li>The CB-style result functions (<code>MC.GetForeStatFN</code>, ...) return <strong>0 before a run</strong>, as in
   Crystal Ball. The other result functions return <code>#N/A</code>.</li>
 </ul>
 <h2 id="what-is-different-or-missing">What is different or missing<a class="headerlink" href="#what-is-different-or-missing" title="Permanent link">&para;</a></h2>
@@ -1126,13 +1126,13 @@ See <a href="../building-models/">Building a model</a> for both steps.</p>
   <strong>Tradeoff Frontier</strong> sweeps.</li>
 <li><strong>No Predictor</strong> (time-series forecasting).</li>
 <li>The tornado moves assumptions only and ignores correlations.</li>
-<li><code>MC_GetAssumStatFN</code> and <code>MC_GetAssumPercentFN</code> return <em>simulated</em> values, not Crystal Ball's
-  theoretical option. For theoretical values, use <code>MC_DistMean</code>, <code>MC_DistPercentile</code> and the other
-  <code>MC_Dist</code> functions.</li>
+<li><code>MC.GetAssumStatFN</code> and <code>MC.GetAssumPercentFN</code> return <em>simulated</em> values, not Crystal Ball's
+  theoretical option. For theoretical values, use <code>MC.DistMean</code>, <code>MC.DistPercentile</code> and the other
+  <code>MC.Dist</code> functions.</li>
 <li><strong>Extras Crystal Ball doesn't have:</strong><ul>
-<li>bootstrapping from historical data (<code>MC_Sample</code>, <code>MC_SampleRow</code>);</li>
-<li>stochastic processes (<code>MC_GBM</code>, <code>MC_MeanRevert</code>);</li>
-<li>risk measures (<code>MC_CVaR</code>, <code>MC_Sortino</code>, <code>MC_Omega</code>, ...);</li>
+<li>bootstrapping from historical data (<code>MC.Sample</code>, <code>MC.SampleRow</code>);</li>
+<li>stochastic processes (<code>MC.GBM</code>, <code>MC.MeanRevert</code>);</li>
+<li>risk measures (<code>MC_CVaR</code>, <code>MC.Sortino</code>, <code>MC.Omega</code>, ...);</li>
 <li>plain-English report summaries;</li>
 <li>paired run comparison;</li>
 <li>a convergence chart;</li>

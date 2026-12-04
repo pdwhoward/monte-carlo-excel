@@ -1067,19 +1067,19 @@
 <tr>
 <td><strong>Assumption</strong></td>
 <td>an uncertain input</td>
-<td><code>=MC_Triangular(900000, 1000000, 1250000)</code></td>
+<td><code>=MC.Triangular(900000, 1000000, 1250000)</code></td>
 <td>green</td>
 </tr>
 <tr>
 <td><strong>Forecast</strong></td>
 <td>a result to track</td>
-<td><code>=MC_Output(B18 + NPV(B11, C18:G18), "NPV")</code></td>
+<td><code>=MC.Output(B18 + NPV(B11, C18:G18), "NPV")</code></td>
 <td>blue</td>
 </tr>
 <tr>
 <td><strong>Decision variable</strong></td>
 <td>an input you control</td>
-<td><code>=MC_Decision(100, 60, 160, 20)</code></td>
+<td><code>=MC.Decision(100, 60, 160, 20)</code></td>
 <td>yellow</td>
 </tr>
 </tbody>
@@ -1102,7 +1102,7 @@ in a range; orange ones take whole numbers only. Double-click a tile to use it.<
 <p>In the Define Assumption dialog, type the distribution's parameters,
 as numbers or cell references. <strong>Gallery of shapes...</strong> opens the gallery again. The dialog draws the distribution's shape and redraws it as you
 type. It also shows the mean, the standard deviation and the 90% range. Click <strong>OK</strong> to write the
-formula, for example <code>=MC_Normal(B10, 30, , , "Demand")</code>.</p>
+formula, for example <code>=MC.Normal(B10, 30, , , "Demand")</code> (the dialogs write the equivalent <code>MC_</code> form).</p>
 <figure>
   <img alt="Define Assumption dialog" src="../img/assumption-dialog.png" />
 <br />
@@ -1124,47 +1124,47 @@ The most common:</p>
 <tr>
 <td><img alt="Triangular" class="mc-dist-thumb" src="../img/dist/triangular.svg" /></td>
 <td>a minimum, a most likely value and a maximum</td>
-<td><code>MC_Triangular(Min, Likeliest, Max)</code></td>
+<td><code>MC.Triangular(Min, Likeliest, Max)</code></td>
 </tr>
 <tr>
 <td><img alt="PERT" class="mc-dist-thumb" src="../img/dist/pert.svg" /></td>
 <td>min, most likely and max, with softer tails</td>
-<td><code>MC_PERT(Min, Likeliest, Max)</code></td>
+<td><code>MC.PERT(Min, Likeliest, Max)</code></td>
 </tr>
 <tr>
 <td><img alt="Normal" class="mc-dist-thumb" src="../img/dist/normal.svg" /></td>
 <td>a mean and a standard deviation, symmetric</td>
-<td><code>MC_Normal(Mean, StdDev)</code></td>
+<td><code>MC.Normal(Mean, StdDev)</code></td>
 </tr>
 <tr>
 <td><img alt="Lognormal" class="mc-dist-thumb" src="../img/dist/lognormal.svg" /></td>
 <td>a mean and a standard deviation, can't go below 0</td>
-<td><code>MC_Lognormal(Mean, StdDev)</code></td>
+<td><code>MC.Lognormal(Mean, StdDev)</code></td>
 </tr>
 <tr>
 <td><img alt="Uniform" class="mc-dist-thumb" src="../img/dist/uniform.svg" /></td>
 <td>only a range</td>
-<td><code>MC_Uniform(Min, Max)</code></td>
+<td><code>MC.Uniform(Min, Max)</code></td>
 </tr>
 <tr>
 <td><img alt="Bernoulli" class="mc-dist-thumb" src="../img/dist/bernoulli.svg" /></td>
 <td>a yes/no event with a probability</td>
-<td><code>MC_Bernoulli(Prob)</code> (Crystal Ball's <code>MC_YesNo</code> works too)</td>
+<td><code>MC.Bernoulli(Prob)</code> (Crystal Ball's <code>MC.YesNo</code> works too)</td>
 </tr>
 <tr>
 <td><img alt="Poisson" class="mc-dist-thumb" src="../img/dist/poisson.svg" /></td>
 <td>a count of events per period</td>
-<td><code>MC_Poisson(Rate)</code></td>
+<td><code>MC.Poisson(Rate)</code></td>
 </tr>
 <tr>
 <td><img alt="Discrete" class="mc-dist-thumb" src="../img/dist/discrete.svg" /></td>
 <td>a few possible values with probabilities</td>
-<td><code>MC_Discrete({1,2,3}, {0.2,0.5,0.3})</code></td>
+<td><code>MC.Discrete({1,2,3}, {0.2,0.5,0.3})</code></td>
 </tr>
 <tr>
 <td><img alt="Sample" class="mc-dist-thumb" src="../img/dist/sample.svg" /></td>
 <td>historical data</td>
-<td><code>MC_Sample(DataRange)</code> (draws one of the past values)</td>
+<td><code>MC.Sample(DataRange)</code> (draws one of the past values)</td>
 </tr>
 </tbody>
 </table>
@@ -1175,51 +1175,51 @@ Trial</strong> to see one random draw, and <strong>Reset to Base</strong> to go 
 </div>
 <div class="admonition tip">
 <p class="admonition-title">A value that can't go below 0, or past a limit?</p>
-<p>Choose a distribution that stays in range rather than forcing one to: <code>MC_Lognormal</code> for a
-price or a cost, <code>MC_Triangular</code> or <code>MC_PERT</code> for an estimate with a minimum and a maximum.</p>
+<p>Choose a distribution that stays in range rather than forcing one to: <code>MC.Lognormal</code> for a
+price or a cost, <code>MC.Triangular</code> or <code>MC.PERT</code> for an estimate with a minimum and a maximum.</p>
 </div>
 <h3 id="names">Names<a class="headerlink" href="#names" title="Permanent link">&para;</a></h3>
 <p>The name is shown on the report and the MC_Data sheet. With no name, the label in the cell to
 the left is used. To name it yourself, put the name last, after two empty arguments:
-<code>=MC_Normal(0.08, 0.2, , , "Stock return")</code>. (The two empty places are Crystal Ball's optional
+<code>=MC.Normal(0.08, 0.2, , , "Stock return")</code>. (The two empty places are Crystal Ball's optional
 cut-offs, kept so that converted Crystal Ball models work; see the
 <a href="../functions/">function reference</a>.)</p>
 <h3 id="paths-over-time">Paths over time<a class="headerlink" href="#paths-over-time" title="Permanent link">&para;</a></h3>
 <p>Chain cells to simulate a price or a rate over time:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>C11:  =MC_GBM(C10, 8%, 25%, 1/12)                  stock price, one month on
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>C11:  =MC_MeanRevert(C10, 4%, 0.5, 1%, 1/4)        interest rate, one quarter on
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>C11:  =MC.GBM(C10, 8%, 25%, 1/12)                  stock price, one month on
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>C11:  =MC.MeanRevert(C10, 4%, 0.5, 1%, 1/4)        interest rate, one quarter on
 </code></pre></div>
 <p>Fill the formula down for as many periods as you need. The <code>MC_Demo_PricePath.xlsx</code> demo shows a
 12-month stock price path.</p>
 <h2 id="forecasts">Forecasts<a class="headerlink" href="#forecasts" title="Permanent link">&para;</a></h2>
 <p>Select the cell that holds the result and click <strong>Forecast</strong>. Give it a name. The add-in wraps the
-cell's formula: <code>=B18+NPV(B11,C18:G18)</code> becomes <code>=MC_Output(B18+NPV(B11,C18:G18), "NPV")</code>. The cell
+cell's formula: <code>=B18+NPV(B11,C18:G18)</code> becomes <code>=MC.Output(B18+NPV(B11,C18:G18), "NPV")</code>. The cell
 shows the same value as before.</p>
 <p>A model can have as many forecasts as you like. Each gets its own section of the report.</p>
 <h2 id="correlated-assumptions">Correlated assumptions<a class="headerlink" href="#correlated-assumptions" title="Permanent link">&para;</a></h2>
 <p>Some inputs move together: revenue and costs, or the returns of two stocks. Select a spare cell and
-click <strong>Correlation</strong> (Define group), or type <code>=MC_Correlate(Assumptions, Correlations)</code> directly:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>=MC_Correlate(B5:B8, F5:I8)
+click <strong>Correlation</strong> (Define group), or type <code>=MC.Correlate(Assumptions, Correlations)</code> directly:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>=MC.Correlate(B5:B8, F5:I8)
 </code></pre></div>
 <p><code>B5:B8</code> are the assumption cells. <code>F5:I8</code> is a matrix of <strong>rank</strong> correlations, one row and column
 per assumption, with 1s on the diagonal (you may leave one triangle blank). A single number, such
-as <code>=MC_Correlate(B5:B6, 0.7)</code>, gives every pair the same correlation.</p>
+as <code>=MC.Correlate(B5:B6, 0.7)</code>, gives every pair the same correlation.</p>
 <p>The cell shows a status message, such as <em>Correlated 4 assumptions</em>. If the matrix is inconsistent
 (not positive definite), the correlations are scaled down until it is, and the message says by how
 much. Each assumption keeps its own distribution; only the way they move together changes. After a
-run, <code>=MC_Correlation(B5, B6)</code> shows the correlation the simulation actually produced. The
+run, <code>=MC.Correlation(B5, B6)</code> shows the correlation the simulation actually produced. The
 <code>MC_Demo_Portfolio.xlsx</code> demo has a four-asset example.</p>
 <div class="admonition tip">
 <p class="admonition-title">Estimating correlations from data</p>
 <p><strong>Tools &gt; Batch Fit</strong> fits a distribution to every column of a table of historical data,
-measures the rank correlations between the columns, and writes the <code>MC_Correlate</code> formula
+measures the rank correlations between the columns, and writes the <code>MC.Correlate</code> formula
 for you.</p>
 </div>
-<p>To keep historical relationships without a matrix, use <code>MC_SampleRow</code>: each trial draws one whole
+<p>To keep historical relationships without a matrix, use <code>MC.SampleRow</code>: each trial draws one whole
 row of a history table, so the columns move together as they did in the past.</p>
 <h2 id="decision-variables">Decision variables<a class="headerlink" href="#decision-variables" title="Permanent link">&para;</a></h2>
 <p>A decision variable is an input you control, such as an order quantity or a price:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>=MC_Decision(100, 60, 160, 20)
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>=MC.Decision(100, 60, 160, 20)
 </code></pre></div>
 <p>The cell shows 100. <strong>Decision Table</strong> (Decide group) runs a full simulation for each value
 from 60 to 160, in steps of 20, and shows which one gives the best forecast (with two decision
@@ -1247,7 +1247,7 @@ The <code>MC_Demo_Newsvendor.xlsx</code> demo shows this. See <a href="../tools/
 <h2 id="check-the-model">Check the model<a class="headerlink" href="#check-the-model" title="Permanent link">&para;</a></h2>
 <p><strong>Tools &gt; Check Model</strong> looks for common problems:</p>
 <ul>
-<li>Excel's own <code>RAND()</code> or <code>RANDBETWEEN()</code> in the model: use <code>MC_Uniform</code> instead, so seeds work.</li>
+<li>Excel's own <code>RAND()</code> or <code>RANDBETWEEN()</code> in the model: use <code>MC.Uniform</code> instead, so seeds work.</li>
 <li>Cells that show errors.</li>
 <li>Forecasts that never change, or that fail in some trials.</li>
 <li>Assumptions that don't feed any forecast.</li>

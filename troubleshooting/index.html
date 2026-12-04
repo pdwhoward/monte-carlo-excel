@@ -798,10 +798,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#mc_correlate-reports-an-inconsistent-matrix" class="md-nav__link">
+  <a href="#mccorrelate-reports-an-inconsistent-matrix" class="md-nav__link">
     <span class="md-ellipsis">
       
-        MC_Correlate reports an inconsistent matrix
+        MC.Correlate reports an inconsistent matrix
       
     </span>
   </a>
@@ -1077,7 +1077,7 @@
   loaded. You can also use <strong>Data &gt; Edit Links &gt; Change Source</strong> and pick your <code>MonteCarlo.xlam</code>.</li>
 </ul>
 <h2 id="statistic-cells-show-na">Statistic cells show <code>#N/A</code><a class="headerlink" href="#statistic-cells-show-na" title="Permanent link">&para;</a></h2>
-<p>That's expected before the first simulation: <code>MC_Mean</code>, <code>MC_Percentile</code> and the others need a
+<p>That's expected before the first simulation: <code>MC.Mean</code>, <code>MC.Percentile</code> and the others need a
 run. Click <strong>Run</strong>. A misspelled forecast name shows <code>#REF!</code> instead. See
 <a href="../results/#statistic-formulas">Statistic formulas</a>.</p>
 <h2 id="my-results-are-different-from-a-classmates">My results are different from a classmate's<a class="headerlink" href="#my-results-are-different-from-a-classmates" title="Permanent link">&para;</a></h2>
@@ -1087,7 +1087,7 @@ The same seed gives the same results on Windows and Mac, with or without the acc
 <h2 id="the-results-change-every-time-i-press-f9">The results change every time I press F9<a class="headerlink" href="#the-results-change-every-time-i-press-f9" title="Permanent link">&para;</a></h2>
 <p>They shouldn't: outside a run, assumption cells show their mean. If something changes with
 F9, the model probably uses Excel's <code>RAND()</code> or <code>RANDBETWEEN()</code>. <strong>Tools &gt; Check Model</strong> finds
-them. Replace them with <code>MC_Uniform</code> or <code>MC_DiscreteUniform</code>, so that seeds work.</p>
+them. Replace them with <code>MC.Uniform</code> or <code>MC.DiscreteUniform</code>, so that seeds work.</p>
 <h2 id="the-simulation-is-slow">The simulation is slow<a class="headerlink" href="#the-simulation-is-slow" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Close other big workbooks, or let the add-in skip them (it recalculates only the model's
@@ -1106,7 +1106,7 @@ them. Replace them with <code>MC_Uniform</code> or <code>MC_DiscreteUniform</cod
 <li>It needs .NET Framework 4.8, which comes with Windows 10 and 11.</li>
 <li><strong>Run</strong> shows which engine is in use. The add-in works fine without the accelerator, just slower.</li>
 </ul>
-<h2 id="mc_correlate-reports-an-inconsistent-matrix"><code>MC_Correlate</code> reports an inconsistent matrix<a class="headerlink" href="#mc_correlate-reports-an-inconsistent-matrix" title="Permanent link">&para;</a></h2>
+<h2 id="mccorrelate-reports-an-inconsistent-matrix"><code>MC.Correlate</code> reports an inconsistent matrix<a class="headerlink" href="#mccorrelate-reports-an-inconsistent-matrix" title="Permanent link">&para;</a></h2>
 <p>Some combinations of correlations are impossible. For example, A and B can't both be strongly
 correlated with C while being negatively correlated with each other. The add-in scales the
 correlations down until the matrix is consistent and says by how much. Check the matrix for

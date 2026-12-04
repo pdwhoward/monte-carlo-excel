@@ -1021,7 +1021,7 @@
   recalculates. A global flag says whether a simulation is running. If not, the function returns
   the distribution's mean; if so, it returns a random draw.</li>
 <li><strong>Run</strong> first recalculates once in a "registration" mode: forecasts report their names and
-  <code>MC_Correlate</code> registers its groups. It then finds every forecast and assumption cell.</li>
+  <code>MC.Correlate</code> registers its groups. It then finds every forecast and assumption cell.</li>
 <li>For each trial, it recalculates the workbook and records every forecast and assumption in
   memory. At the end it writes <strong>MC_Data</strong>, puts the model back to its base values, and builds
   <strong>MC_Report</strong>.</li>

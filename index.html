@@ -976,9 +976,9 @@ function arguments, and no Windows virtual machine for Mac users.</p>
 </div>
 </div>
 <h2 id="everything-is-a-worksheet-formula">Everything is a worksheet formula<a class="headerlink" href="#everything-is-a-worksheet-formula" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>=MC_Triangular(830000, 955000, 1110000)          an uncertain input (an assumption)
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>=MC_Output(-B8 + B15/(1 + B11)^2, &quot;NPV&quot;)         a result to track (a forecast)
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>=MC_Mean(&quot;NPV&quot;)                                  a statistic from the last simulation
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>=MC.Triangular(830000, 955000, 1110000)          an uncertain input (an assumption)
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>=MC.Output(-B8 + B15/(1 + B11)^2, &quot;NPV&quot;)         a result to track (a forecast)
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>=MC.Mean(&quot;NPV&quot;)                                  a statistic from the last simulation
 </code></pre></div>
 <p>Click <strong>Run</strong> on the <strong>Monte Carlo</strong> tab. The add-in recalculates the model thousands of times with
 random draws, then writes a report with statistics, percentiles, charts and the inputs that drive
@@ -995,7 +995,7 @@ Brownian motion, mean reversion). Correlate any of them.</p>
 <li>
 <p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m21 9-4-4v3h-7v2h7v3M7 11l-4 4 4 4v-3h7v-2H7z"/></svg></span> <strong>Crystal Ball compatible</strong></p>
 <hr />
-<p>The same arguments in the same order: change <code>CB.</code> to <code>MC_</code> or <code>MC.</code>. A built-in tool converts
+<p>The same arguments in the same order: change <code>CB.</code> to <code>MC.</code> (or <code>MC_</code>). A built-in tool converts
 a whole workbook.</p>
 </li>
 <li>
@@ -1039,7 +1039,7 @@ demo (about 10 minutes).</p>
 </li>
 <li>
 <p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12.42 5.29c-1.1-.1-2.07.71-2.17 1.82L10 10h2.82v2h-3l-.44 5.07A4.001 4.001 0 0 1 2 18.83l1.5-1.5c.33 1.05 1.46 1.64 2.5 1.3.78-.24 1.33-.93 1.4-1.74L7.82 12h-3v-2H8l.27-3.07a4.01 4.01 0 0 1 4.33-3.65c1.26.11 2.4.81 3.06 1.89l-1.5 1.5c-.25-.77-.93-1.31-1.74-1.38M22 13.65l-1.41-1.41-2.83 2.83-2.83-2.83-1.43 1.41 2.85 2.85-2.85 2.81 1.43 1.41 2.83-2.83 2.83 2.83L22 19.31l-2.83-2.81z"/></svg></span> <strong>Looking up a function?</strong></p>
-<p>The <a href="functions/">function reference</a> lists every <code>MC_</code> function.</p>
+<p>The <a href="functions/">function reference</a> lists every <code>MC.</code> function.</p>
 </li>
 <li>
 <p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19.79 15.41c.95-2.17.95-4.66 0-6.82l-2.74 1.24c.6 1.38.6 2.95.01 4.34zm-4.37-11.2a8.54 8.54 0 0 0-6.83 0l1.24 2.73c1.39-.59 2.96-.59 4.35.01zM4.21 8.58a8.56 8.56 0 0 0 0 6.84l2.74-1.25c-.6-1.38-.6-2.96 0-4.35zm4.38 11.21a8.5 8.5 0 0 0 6.83-.01l-1.24-2.73a5.5 5.5 0 0 1-4.34.01zM12 2a10 10 0 0 1 10 10 10 10 0 0 1-10 10A10 10 0 0 1 2 12 10 10 0 0 1 12 2m0 6a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4"/></svg></span> <strong>Something not working?</strong></p>
