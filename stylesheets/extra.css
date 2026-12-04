@@ -434,6 +434,16 @@
 [data-md-color-scheme="slate"] .md-typeset summary code {
   box-shadow: inset 0 0 0 0.05rem rgba(206, 174, 95, 0.35);
 }
+.md-typeset a > code {
+  color: var(--md-typeset-a-color);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.md-typeset a:hover > code,
+.md-typeset a:focus > code {
+  background-color: var(--mc-gold-soft);
+  box-shadow: inset 0 0 0 0.06rem var(--mc-gold);
+}
 .md-typeset .md-clipboard {
   color: rgba(158, 126, 56, 0.55);
 }
