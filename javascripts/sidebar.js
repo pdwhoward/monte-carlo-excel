@@ -33,29 +33,44 @@
 
 // Only the part of the sidebar you are in is open: the major section holding the current page
 // (the theme ticks its box; click another section's title to open it too), and on the page, the
-// section holding the subsection you are reading. The sidebar follows you smoothly, scrolling
-// only when the highlighted line would leave its view (the theme's toc.follow re-centred it
-// at every heading, instantly while you scrolled, so it jumped).
+// section holding the subsection you are reading. The sidebar glides along as you scroll, so the
+// highlighted line stays in view (the theme's toc.follow snapped it at every heading).
 (function () {
-  var timer = null, observer = null;
-  function scroller(el) {
-    for (var e = el.parentElement; e; e = e.parentElement) {
-      var o = getComputedStyle(e).overflowY;
-      if ((o === "auto" || o === "scroll") && e.scrollHeight > e.clientHeight) return e;
-    }
-    return null;
+  var observer = null;
+  function scroller(el) {   // the sidebar's own scrolling box, never the page
+    var e = el.closest(".md-sidebar__scrollwrap");
+    return e && e.scrollHeight > e.clientHeight ? e : null;
   }
-  function follow() {
+  // Each frame, ease the sidebar a little toward the place where the highlighted line sits a
+  // third of the way down it; this runs while you scroll and while a section slides open, so
+  // the sidebar glides along with you rather than jumping
+  var running = false;
+  function target() {
     var links = document.querySelectorAll(".md-nav--secondary .md-nav__link--active");
     var a = links[links.length - 1];
-    if (!a || !a.offsetHeight) return;
+    if (!a || !a.offsetHeight) return null;
     var box = scroller(a);
-    if (!box) return;
-    var r = a.getBoundingClientRect(), b = box.getBoundingClientRect(), pad = 48, dy = 0;
-    if (r.top < b.top + pad) dy = r.top - (b.top + pad);
-    else if (r.bottom > b.bottom - pad) dy = r.bottom - (b.bottom - pad);
-    if (Math.abs(dy) > 1) box.scrollBy({ top: dy, behavior: "smooth" });
+    if (!box) return null;
+    var r = a.getBoundingClientRect(), b = box.getBoundingClientRect();
+    var want = box.scrollTop + (r.top - b.top) - b.height / 3;
+    want = Math.max(0, Math.min(want, box.scrollHeight - box.clientHeight));
+    return { box: box, want: want };
   }
+  var last = 0;
+  function step(now) {
+    var t = target();
+    if (!t) { running = false; return; }
+    var d = t.want - t.box.scrollTop;
+    if (Math.abs(d) < 0.5) { running = false; return; }
+    var k = 1 - Math.exp(-Math.min(now - last, 500) / 120);   // by time, not frames: ~1/4 s to settle
+    last = now;
+    t.box.scrollTop += Math.abs(d) < 2 ? d : d * k;
+    requestAnimationFrame(step);
+  }
+  function follow() {
+    if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); }
+  }
+  window.addEventListener("scroll", follow, { passive: true });
   function update() {
     var toc = document.querySelector(".md-nav--secondary");
     if (!toc) return;
@@ -64,8 +79,7 @@
       var it = items[i];
       it.classList.toggle("mc-open", !!it.querySelector(".md-nav__link--active"));
     }
-    clearTimeout(timer);
-    timer = setTimeout(follow, 320);   // after a section has finished opening (extra.css)
+    follow();
   }
   function setup() {
     if (observer) observer.disconnect();
