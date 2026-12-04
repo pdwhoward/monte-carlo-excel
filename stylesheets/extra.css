@@ -310,6 +310,37 @@
   .md-nav--primary .md-nav--secondary .md-nav__item { padding-left: 0.4rem; padding-right: 0; }
 }
 
+/* Only the part of the sidebar you are in is open (sidebar.js). A section opens and closes by
+   sliding (the grid row grows from 0 to its full height), so nothing jumps */
+@media screen and (min-width: 60em) {
+  .md-nav--primary > .md-nav__list > .md-nav__item--section > .md-nav,
+  .md-nav--secondary .md-nav__item > .md-nav {
+    display: grid !important; grid-template-rows: 0fr; opacity: 0; visibility: hidden;
+    max-height: none !important; transform: none !important;
+    transition: grid-template-rows 0.3s ease, opacity 0.3s ease, visibility 0s linear 0.3s;
+  }
+  .md-nav--primary > .md-nav__list > .md-nav__item--section > .md-nav > .md-nav__list,
+  .md-nav--secondary .md-nav__item > .md-nav > .md-nav__list { overflow: hidden; min-height: 0; }
+  .md-nav--primary > .md-nav__list > .md-nav__item--section > .md-nav__toggle:checked ~ .md-nav,
+  .md-nav--secondary .md-nav__item.mc-open > .md-nav {
+    grid-template-rows: 1fr; opacity: 1; visibility: visible;
+    transition: grid-template-rows 0.3s ease, opacity 0.3s ease, visibility 0s;
+  }
+  /* a closed section's title can be clicked to open it; a small arrow shows which way it is */
+  .md-nav--primary > .md-nav__list > .md-nav__item--section > .md-nav__link {
+    cursor: pointer; pointer-events: auto !important; display: flex; align-items: center;
+  }
+  .md-nav--primary > .md-nav__list > .md-nav__item--section > .md-nav__link::after {
+    content: ""; margin-left: auto; width: 0.3rem; height: 0.3rem;
+    border-right: 0.08rem solid currentColor; border-bottom: 0.08rem solid currentColor;
+    transform: rotate(-45deg); transition: transform 0.3s ease;
+  }
+  .md-nav--primary > .md-nav__list > .md-nav__item--section > .md-nav__toggle:checked + .md-nav__link::after {
+    transform: rotate(45deg);
+  }
+  .md-nav--primary > .md-nav__list > .md-nav__item--section > .md-nav__link .md-nav__icon { display: none; }
+}
+
 /* ---------- code in Wake Forest colours: a pale Old Gold ground, a gold edge, gold and
    black syntax colours (and a near-black ground with light gold in dark mode) */
 :root, [data-md-color-scheme="default"] {
