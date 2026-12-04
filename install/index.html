@@ -440,17 +440,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#optional-argument-tooltips-windows" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Optional: argument tooltips (Windows)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#trying-it-without-installing" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1043,7 +1032,7 @@
 <tr>
 <td><strong>Windows + accelerator</strong></td>
 <td><a href="https://github.com/pdwhoward/monte-carlo-excel/releases/latest/download/MonteCarlo.xlam"><code>MonteCarlo.xlam</code></a> and <a href="https://github.com/pdwhoward/monte-carlo-excel/releases/latest/download/MonteCarloAccel64.xll"><code>64-bit .xll</code></a> / <a href="https://github.com/pdwhoward/monte-carlo-excel/releases/latest/download/MonteCarloAccel32.xll"><code>32-bit .xll</code></a></td>
-<td>Optional: 2 to 4 times faster simulations</td>
+<td>Optional: 2 to 4 times faster simulations and argument tooltips</td>
 </tr>
 <tr>
 <td><strong>Mac</strong></td>
@@ -1097,8 +1086,10 @@ keep, such as <em>Documents/MonteCarlo</em>, not in <em>Downloads</em>.</p>
 </div>
 <h2 id="optional-the-windows-accelerator">Optional: the Windows accelerator<a class="headerlink" href="#optional-the-windows-accelerator" title="Permanent link">&para;</a></h2>
 <p>The accelerator is a second add-in (an <code>.xll</code> file) that computes the random draws in compiled code
-instead of VBA. Simulations run about 2 times faster on the demos and up to 4 times faster on large
-models. The results do not change. It is <strong>Windows only</strong> and entirely optional.</p>
+instead of VBA and adds live argument tooltips while you type <code>=MC_</code> or <code>=MC.</code> formulas (for
+example, <code>=MC_Triangular(10,</code> shows <code>MC_Triangular(Minimum, Likeliest, Maximum, ...)</code> with the
+current argument in bold). Simulations run about 2 times faster on the demos and up to 4 times
+faster on large models. The results do not change. It is <strong>Windows only</strong> and entirely optional.</p>
 <ol>
 <li>Install <code>MonteCarlo.xlam</code> first (the Windows steps above). The accelerator works alongside it.</li>
 <li>Find out whether your Office is 64-bit or 32-bit: <strong>File &gt; Account &gt; About Excel</strong>. The first
@@ -1117,7 +1108,8 @@ models. The results do not change. It is <strong>Windows only</strong> and entir
    <em>Engine: VBA</em>.</li>
 </ol>
 <p>It needs .NET Framework 4.8, which comes with Windows 10 and 11. To stop using it, untick it in
-the same Add-ins list.</p>
+the same Add-ins list. Without the accelerator (or on a Mac), Excel's <strong>Insert Function</strong> button
+(<em>fx</em>) still shows the same argument descriptions.</p>
 <details class="info">
 <summary>Workbooks saved without the accelerator</summary>
 <p>Workbooks made without the accelerator (the demos, or files from Mac users) still call the VBA
@@ -1125,12 +1117,6 @@ functions. The first simulation on such a workbook in each Excel session re-ente
 assumption and forecast formulas, so the accelerator answers them. The formulas and results do
 not change, and the saved file still works everywhere.</p>
 </details>
-<h2 id="optional-argument-tooltips-windows">Optional: argument tooltips (Windows)<a class="headerlink" href="#optional-argument-tooltips-windows" title="Permanent link">&para;</a></h2>
-<p>Excel lists the <code>MC_</code> functions as you type <code>=MC_</code>, but it shows argument hints only for its own
-functions. The free <a href="https://github.com/Excel-DNA/IntelliSense">Excel-DNA IntelliSense</a> add-in adds
-them: typing <code>=MC_Triangular(10,</code> shows <code>MC_Triangular(Minimum, Likeliest, Maximum, ...)</code> with the
-current argument in bold. Install its <code>.xll</code> the same way as the accelerator. On a Mac, the
-<strong>Insert Function</strong> button (<em>fx</em>) shows the same argument descriptions.</p>
 <h2 id="trying-it-without-installing">Trying it without installing<a class="headerlink" href="#trying-it-without-installing" title="Permanent link">&para;</a></h2>
 <p>Double-click <code>MonteCarlo.xlam</code>, enable macros if asked, then open your workbook. The Monte Carlo tab
 disappears when you quit Excel.</p>
