@@ -36,4 +36,11 @@
     else if (last - y > STEP) { show(h, false); last = y; }
   }
   window.addEventListener("scroll", update, { passive: true });
+  if (typeof document$ !== "undefined" && document$.subscribe) {
+    document$.subscribe(function () {
+      var h = header();
+      if (h && !location.hash) show(h, false);
+      last = window.scrollY;
+    });
+  }
 })();
