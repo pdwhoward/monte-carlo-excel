@@ -100,6 +100,161 @@
   margin: 0.85em 0 0;
 }
 
+/* ---------- interactive hero stock-price simulator (hero-sim.js, #193) */
+.mc-sim-card {
+  margin: 0.85em 0 0;
+  border-radius: var(--mc-radius);
+  border: 1px solid var(--mc-gold-line);
+  background: #FFFFFF;
+  box-shadow: var(--mc-shadow);
+  overflow: hidden;
+}
+[data-md-color-scheme="slate"] .mc-sim-card {
+  background: #14120E;
+}
+.mc-sim-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 0.75rem;
+  padding: 0.58rem 0.9rem;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+  background: var(--mc-gold-soft);
+}
+.mc-sim-title-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.55rem;
+}
+.mc-sim-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--md-default-fg-color);
+  letter-spacing: -0.01em;
+}
+.mc-sim-sub {
+  font-weight: 400;
+  font-size: 0.68rem;
+  color: var(--md-default-fg-color--light);
+  white-space: nowrap;
+}
+.md-typeset .mc-sim-formula {
+  font-size: 0.66rem;
+  padding: 0.1rem 0.42rem;
+}
+.mc-sim-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-left: auto;
+  padding: 0.28rem 0.68rem;
+  border: 1px solid var(--mc-gold);
+  border-radius: 5px;
+  background: var(--mc-gold);
+  color: #000000;
+  font: 600 0.68rem/1.2 Inter, system-ui, -apple-system, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.mc-sim-btn svg {
+  width: 0.85rem;
+  height: 0.85rem;
+  fill: currentColor;
+}
+.mc-sim-btn:hover,
+.mc-sim-btn:focus-visible {
+  background: var(--wfu-gold-dark);
+  border-color: var(--wfu-gold-dark);
+  color: #FFFFFF;
+}
+[data-md-color-scheme="slate"] .mc-sim-btn:hover,
+[data-md-color-scheme="slate"] .mc-sim-btn:focus-visible {
+  background: var(--wfu-gold-hover);
+  border-color: var(--wfu-gold-hover);
+  color: #000000;
+}
+.mc-sim-stage {
+  position: relative;
+  width: 100%;
+  line-height: 0;
+  cursor: crosshair;
+}
+.mc-sim-stage canvas {
+  display: block;
+  width: 100%;
+}
+.mc-sim-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1.2rem;
+  padding: 0.6rem 0.95rem 0.68rem;
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+  background: var(--mc-table-stripe);
+}
+.mc-sim-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.15rem;
+}
+.mc-sim-control {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  min-width: 7.4rem;
+  font-size: 0.66rem;
+  color: var(--md-default-fg-color--light);
+}
+.mc-sim-control span {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.mc-sim-control strong {
+  color: var(--md-default-fg-color);
+  font-variant-numeric: tabular-nums;
+}
+.mc-sim-control input[type="range"] {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--mc-gold);
+  cursor: pointer;
+}
+.mc-sim-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.1rem;
+  margin-left: auto;
+}
+.mc-sim-stats > div {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+.mc-stat-lbl {
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--md-default-fg-color--light);
+}
+.mc-sim-stats strong {
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--md-default-fg-color);
+}
+@media screen and (max-width: 44.9375em) {
+  .mc-sim-stats { margin-left: 0; width: 100%; justify-content: space-between; }
+  .mc-sim-controls { width: 100%; }
+  .mc-sim-control { flex: 1 1 6.5rem; }
+}
+
 /* ---------- tables */
 .md-typeset table:not([class]) {
   border-radius: var(--mc-radius);
