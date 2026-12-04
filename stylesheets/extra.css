@@ -698,3 +698,13 @@
 /* A jump to a section puts its heading at the top of the window (header.js hides the header
    for the jump), not below a gap left for the header */
 .md-typeset :target { --md-scroll-margin: 0.8rem; }
+
+/* Respect OS reduced-motion preference (#196) */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

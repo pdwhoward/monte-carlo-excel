@@ -72,7 +72,13 @@
     if (t.box.scrollTop === before) { running = false; return; }
     requestAnimationFrame(step);
   }
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
   function follow() {
+    if (reduceMotion && reduceMotion.matches) {
+      var t = target();
+      if (t) t.box.scrollTop = t.want;
+      return;
+    }
     if (!running) { running = true; last = 0; requestAnimationFrame(step); }
   }
   window.addEventListener("scroll", follow, { passive: true });

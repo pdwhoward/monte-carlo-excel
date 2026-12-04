@@ -16,7 +16,7 @@
         <link rel="prev" href="../results/">
       
       
-        <link rel="next" href="../crystal-ball/">
+        <link rel="next" href="../demos/">
       
       
         
@@ -735,6 +735,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Tradeoff frontier">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#worked-example-optimize-and-tradeoff-frontier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Worked example: Optimize and Tradeoff Frontier
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -752,6 +769,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Demo models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1437,8 +1482,8 @@ best of those is the answer.</p>
 <li>the best decision values, the confirmed statistic (with a ±95% confidence interval for Mean and
   probabilities), and whether each requirement is met;</li>
 <li>a <strong>near-optimal band</strong> showing all feasible candidates within 1% of the best, plus a
-  <strong>confirmation check</strong> noting whether Rank #1 changed (selection bias) or whether the top two
-  confirmed candidates fall within Monte Carlo noise;</li>
+  <strong>confirmation check</strong> noting whether Rank #1 changed (selection bias) and testing the gap
+  between Ranks #1 and #2 using paired common-random-numbers standard errors;</li>
 <li>the confirmed candidates table and every candidate tried;</li>
 <li>a convergence chart (<em>best feasible value so far</em>) and, for 1- or 2-variable models, a <strong>response
   curve / decision-space scatter</strong> showing feasible vs. infeasible candidates and the optimum.</li>
@@ -1450,7 +1495,8 @@ best of those is the answer.</p>
 </figure>
 <p>Tick <strong>Put the best values into the decision cells</strong> to write them into the <code>MC.Decision</code> formulas,
 and optionally <strong>and run full simulation + report</strong> to build <code>MC_Report</code> at the optimal solution
-right away.</p>
+right away. If no candidate met all requirements, the add-in warns you and asks for confirmation
+before overwriting your decision cells with an infeasible solution.</p>
 <div class="admonition tip">
 <p class="admonition-title">A budget or allocation that must add up</p>
 <p>For values that must sum to a fixed total (such as weights summing to 1 or hours summing to 40),
@@ -1473,11 +1519,28 @@ each limit using common random numbers, and builds the sheet <code>MC_Tradeoff</
   showing what relaxing the constraint by one unit is worth;</li>
 <li>a <strong>tradeoff frontier chart</strong> plotting the confirmed optimal objective against the constraint limit.</li>
 </ul>
+<p>Your last Tradeoff Frontier settings are saved with the workbook automatically.</p>
 <figure>
   <img alt="Tradeoff frontier chart" src="../img/newsvendor-tradeoff.png" width="640" />
 <br />
 <figcaption>Tradeoff frontier sweeping the profit standard-deviation limit from 40 to 80, showing how much expected profit each unit of extra risk buys.</figcaption>
 </figure>
+<h3 id="worked-example-optimize-and-tradeoff-frontier">Worked example: Optimize and Tradeoff Frontier<a class="headerlink" href="#worked-example-optimize-and-tradeoff-frontier" title="Permanent link">&para;</a></h3>
+<p>Try this 4-step workflow on <code>MC_Demo_Newsvendor.xlsx</code> (included in <a href="../demos/">Demo models</a>):</p>
+<ol>
+<li><strong>Check the decisions.</strong> Open <code>MC_Demo_Newsvendor.xlsx</code> and confirm the yellow decision cells
+   use <code>=MC.Decision(value, lower, upper, step, name)</code> for Order quantity and Selling price.</li>
+<li><strong>Optimize with a risk limit.</strong> Click <strong>Optimize</strong> in the <strong>Decide</strong> group. Choose Forecast =
+   <code>Profit</code>, Statistic = <code>Mean</code>, Goal = <code>Maximize</code>, and tick both decision variables. In the
+   requirement builder, add <code>SD &lt;= 60</code> (or <code>P(&lt;0) &lt;= 5%</code>) and click <strong>Optimize</strong>.</li>
+<li><strong>Read the confirmation diagnostics.</strong> On <code>MC_Optimize</code>, check the <strong>Best solution</strong> block, the
+   <strong>Near-optimal band</strong> (how flat or sharp the peak is), and the <strong>Confirmation check</strong> (whether
+   Rank #1 stayed #1 on fresh trials and whether the gap over Rank #2 exceeds paired CRN noise).</li>
+<li><strong>Trace the risk–return frontier.</strong> Click <strong>Tradeoff Frontier</strong>, set the swept constraint to
+   <code>SD &lt;=</code> from <code>40</code> to <code>80</code> in <code>5</code> steps, and click <strong>Run Sweep</strong>. Inspect <code>MC_Tradeoff</code> to see
+   the optimal decisions at every risk budget, the marginal shadow value of relaxing the risk limit,
+   and the plotted efficient frontier.</li>
+</ol>
 <p>From VBA: <code>MC_Tradeoff Forecast, Statistic, Goal, Decisions, SweepLHS, SweepOp, SweepLow, SweepHigh,
 Steps, OtherReqs, Trials, ConfirmTrials, MaxEvals, Seed, Quiet</code>, for example</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">Application</span><span class="p">.</span><span class="n">Run</span><span class="w"> </span><span class="s2">&quot;MonteCarlo.xlam!MC_Tradeoff&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Profit&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Mean&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;max&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">_</span>
@@ -1543,13 +1606,13 @@ Steps, OtherReqs, Trials, ConfirmTrials, MaxEvals, Seed, Quiet</code>, for examp
         
         
           
-          <a href="../crystal-ball/" class="md-footer__link md-footer__link--next" aria-label="Next: Coming from Crystal Ball">
+          <a href="../demos/" class="md-footer__link md-footer__link--next" aria-label="Next: Demo models">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Coming from Crystal Ball
+                Demo models
               </div>
             </div>
             <div class="md-footer__button md-icon">
