@@ -1079,7 +1079,7 @@ See <a href="../building-models/">Building a model</a> for both steps.</p>
 </tr>
 <tr>
 <td>OptQuest</td>
-<td><strong>Optimize</strong> (Decide group): up to 3 decision variables, with requirements</td>
+<td><strong>Optimize</strong> (Decide group): up to 8 decision variables, with requirements and <strong>Tradeoff Frontier</strong> sweeps</td>
 </tr>
 <tr>
 <td>Bootstrap</td>
@@ -1121,8 +1121,9 @@ See <a href="../building-models/">Building a model</a> for both steps.</p>
 </ul>
 <h2 id="what-is-different-or-missing">What is different or missing<a class="headerlink" href="#what-is-different-or-missing" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Optimize is smaller than OptQuest.</strong> It handles up to three decision variables (OptQuest takes
-  many more), with requirements on forecast statistics and on worksheet cells.</li>
+<li><strong>Optimize is smaller than OptQuest.</strong> It handles up to eight decision variables (OptQuest takes
+  many more), with requirements on forecast statistics and on worksheet cells, plus parametric
+  <strong>Tradeoff Frontier</strong> sweeps.</li>
 <li><strong>No Predictor</strong> (time-series forecasting).</li>
 <li>The tornado moves assumptions only and ignores correlations.</li>
 <li><code>MC_GetAssumStatFN</code> and <code>MC_GetAssumPercentFN</code> return <em>simulated</em> values, not Crystal Ball's
