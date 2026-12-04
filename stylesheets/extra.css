@@ -128,34 +128,52 @@
   box-shadow: none;
 }
 
-/* ---------- admonitions: notes and info in gold, the others as Material has them */
+/* ---------- admonitions, details, blockquotes & checkboxes: all in Wake Forest Old Gold & Black */
 .md-typeset .admonition,
 .md-typeset details {
   border-radius: var(--mc-radius);
   box-shadow: none;
-  border-width: 0 0 0 4px;
+  border: 1px solid var(--mc-gold-line);
+  border-left: 4px solid var(--mc-gold);
   font-size: 0.76rem;
 }
-.md-typeset .admonition.note,
-.md-typeset details.note,
-.md-typeset .admonition.info,
-.md-typeset details.info {
-  border-color: var(--mc-gold);
+[data-md-color-scheme] .md-typeset .admonition[class],
+[data-md-color-scheme] .md-typeset details[class] {
+  border-color: var(--mc-gold-line);
+  border-left-color: var(--mc-gold);
 }
-.md-typeset .note > .admonition-title,
-.md-typeset .note > summary,
-.md-typeset .info > .admonition-title,
-.md-typeset .info > summary {
+[data-md-color-scheme] .md-typeset .admonition[class]:focus-within,
+[data-md-color-scheme] .md-typeset details[class]:focus-within {
+  box-shadow: 0 0 0 0.2rem var(--mc-gold-soft);
+}
+[data-md-color-scheme] .md-typeset .admonition[class] > .admonition-title,
+[data-md-color-scheme] .md-typeset details[class] > summary {
   background-color: var(--mc-gold-soft);
 }
-.md-typeset .note > .admonition-title::before,
-.md-typeset .note > summary::before,
-.md-typeset .info > .admonition-title::before,
-.md-typeset .info > summary::before {
+[data-md-color-scheme] .md-typeset .admonition[class] > .admonition-title::before,
+[data-md-color-scheme] .md-typeset details[class] > summary::before {
   background-color: var(--mc-gold);
 }
-.md-typeset details.note > summary::after,
-.md-typeset details.info > summary::after {
+[data-md-color-scheme] .md-typeset details[class] > summary::after {
+  background-color: var(--mc-gold);
+}
+/* Warning / caution callouts: WFU Black accent with Old Gold tint (distinct, still WFU-branded) */
+[data-md-color-scheme="default"] .md-typeset .admonition.warning,
+[data-md-color-scheme="default"] .md-typeset details.warning,
+[data-md-color-scheme="default"] .md-typeset .admonition.caution,
+[data-md-color-scheme="default"] .md-typeset details.caution {
+  border-left-color: var(--wfu-black);
+}
+[data-md-color-scheme="default"] .md-typeset .admonition.warning > .admonition-title::before,
+[data-md-color-scheme="default"] .md-typeset details.warning > summary::before,
+[data-md-color-scheme="default"] .md-typeset .admonition.caution > .admonition-title::before,
+[data-md-color-scheme="default"] .md-typeset details.caution > summary::before {
+  background-color: var(--wfu-black);
+}
+.md-typeset blockquote {
+  border-left: 0.25rem solid var(--mc-gold);
+}
+.md-typeset .task-list-control [type="checkbox"]:checked + .task-list-indicator::before {
   background-color: var(--mc-gold);
 }
 
